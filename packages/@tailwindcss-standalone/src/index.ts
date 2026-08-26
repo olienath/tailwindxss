@@ -12,7 +12,9 @@ globalThis.__tw_resolve = (id, baseDir) => {
   let isEmbeddedFileBase = baseDir === '/$bunfs/root' || baseDir?.includes(':/~BUN/root')
   const likelyEmbeddedFile =
     id === 'tailwindxss' ||
+    id === 'tailwindcss' ||
     id.startsWith('tailwindxss/') ||
+    id.startsWith('tailwindcss/') ||
     id.startsWith('@tailwindxss/') ||
     isEmbeddedFileBase
 
@@ -20,16 +22,18 @@ globalThis.__tw_resolve = (id, baseDir) => {
     return false
   }
 
-  id = id.startsWith('tailwindxss/')
-    ? id.slice(12)
-    : isEmbeddedFileBase && id.startsWith('./')
-      ? id.slice(2)
-      : id
+  id =
+    id.startsWith('tailwindxss/') || id.startsWith('tailwindcss/')
+      ? id.slice(12)
+      : isEmbeddedFileBase && id.startsWith('./')
+        ? id.slice(2)
+        : id
 
   switch (id) {
     case 'index':
     case 'index.css':
     case 'tailwindxss':
+    case 'tailwindcss':
       return localResolve(indexCss)
     case 'theme':
     case 'theme.css':
@@ -68,19 +72,39 @@ Bun.plugin({
   target: 'bun',
   async setup(build) {
     // These imports must be static strings otherwise they won't be bundled
+    let core = {
+      index: await import('tailwindxss'),
+      colors: await import('tailwindxss/colors'),
+      plugin: await import('tailwindxss/plugin'),
+      packageJson: await import('tailwindxss/package.json'),
+      flattenColorPalette: await import('tailwindxss/lib/util/flattenColorPalette'),
+      defaultTheme: await import('tailwindxss/defaultTheme'),
+    }
+
+    // Official plugins still require('tailwindcss/plugin') etc. Alias both names
+    // so the standalone binary can bundle @tailwindcss/forms, typography, and
+    // aspect-ratio.
     let bundled = {
-      tailwindxss: await import('tailwindxss'),
-      'tailwindxss/colors': await import('tailwindxss/colors'),
-      'tailwindxss/colors.js': await import('tailwindxss/colors'),
-      'tailwindxss/plugin': await import('tailwindxss/plugin'),
-      'tailwindxss/plugin.js': await import('tailwindxss/plugin'),
-      'tailwindxss/package.json': await import('tailwindxss/package.json'),
-      'tailwindxss/lib/util/flattenColorPalette':
-        await import('tailwindxss/lib/util/flattenColorPalette'),
-      'tailwindxss/lib/util/flattenColorPalette.js':
-        await import('tailwindxss/lib/util/flattenColorPalette'),
-      'tailwindxss/defaultTheme': await import('tailwindxss/defaultTheme'),
-      'tailwindxss/defaultTheme.js': await import('tailwindxss/defaultTheme'),
+      tailwindxss: core.index,
+      'tailwindxss/colors': core.colors,
+      'tailwindxss/colors.js': core.colors,
+      'tailwindxss/plugin': core.plugin,
+      'tailwindxss/plugin.js': core.plugin,
+      'tailwindxss/package.json': core.packageJson,
+      'tailwindxss/lib/util/flattenColorPalette': core.flattenColorPalette,
+      'tailwindxss/lib/util/flattenColorPalette.js': core.flattenColorPalette,
+      'tailwindxss/defaultTheme': core.defaultTheme,
+      'tailwindxss/defaultTheme.js': core.defaultTheme,
+      tailwindcss: core.index,
+      'tailwindcss/colors': core.colors,
+      'tailwindcss/colors.js': core.colors,
+      'tailwindcss/plugin': core.plugin,
+      'tailwindcss/plugin.js': core.plugin,
+      'tailwindcss/package.json': core.packageJson,
+      'tailwindcss/lib/util/flattenColorPalette': core.flattenColorPalette,
+      'tailwindcss/lib/util/flattenColorPalette.js': core.flattenColorPalette,
+      'tailwindcss/defaultTheme': core.defaultTheme,
+      'tailwindcss/defaultTheme.js': core.defaultTheme,
     }
 
     for (let [id, exports] of Object.entries(bundled)) {

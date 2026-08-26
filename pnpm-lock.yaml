@@ -332,13 +332,13 @@ importers:
     dependencies:
       '@tailwindcss/aspect-ratio':
         specifier: ^0.4.2
-        version: 0.4.2
+        version: 0.4.2(tailwindcss@packages+tailwindcss)
       '@tailwindcss/forms':
         specifier: ^0.5.11
-        version: 0.5.11
+        version: 0.5.11(tailwindcss@packages+tailwindcss)
       '@tailwindcss/typography':
         specifier: ^0.5.20
-        version: 0.5.20
+        version: 0.5.20(tailwindcss@packages+tailwindcss)
       '@tailwindxss/cli':
         specifier: workspace:*
         version: link:../@tailwindcss-cli
@@ -348,6 +348,9 @@ importers:
       enhanced-resolve:
         specifier: 'catalog:'
         version: 5.24.5
+      tailwindcss:
+        specifier: workspace:tailwindxss@*
+        version: link:../tailwindcss
       tailwindxss:
         specifier: workspace:*
         version: link:../tailwindcss
@@ -4572,15 +4575,19 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
-  '@tailwindcss/aspect-ratio@0.4.2': {}
+  '@tailwindcss/aspect-ratio@0.4.2(tailwindcss@packages+tailwindcss)':
+    dependencies:
+      tailwindcss: link:packages/tailwindcss
 
-  '@tailwindcss/forms@0.5.11':
+  '@tailwindcss/forms@0.5.11(tailwindcss@packages+tailwindcss)':
     dependencies:
       mini-svg-data-uri: 1.4.4
+      tailwindcss: link:packages/tailwindcss
 
-  '@tailwindcss/typography@0.5.20':
+  '@tailwindcss/typography@0.5.20(tailwindcss@packages+tailwindcss)':
     dependencies:
       postcss-selector-parser: 6.0.10
+      tailwindcss: link:packages/tailwindcss
 
   '@turbo/darwin-64@2.10.8':
     optional: true

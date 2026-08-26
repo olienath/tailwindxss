@@ -1,9 +1,11 @@
+import { createRequire } from 'node:module'
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import * as path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
+const requireFromStandalone = createRequire(path.resolve(__dirname, '../package.json'))
 
 // Workaround for Bun binary downloads failing on Windows CI when
 // USERPROFILE is passed through by Turborepo.
@@ -77,6 +79,13 @@ for (let { target, name } of builds) {
       {
         name: 'tailwindxss-plugin',
         setup(build) {
+          // Official plugins (@tailwindcss/forms, typography, aspect-ratio)
+          // still import from `tailwindcss/*`. Map those to this fork.
+          build.onResolve({ filter: /^tailwindcss(\/|$)/ }, (args) => {
+            let aliased = args.path.replace(/^tailwindcss(?=\/|$)/, 'tailwindxss')
+            return { path: requireFromStandalone.resolve(aliased) }
+          })
+
           build.onLoad({ filter: /tailwindcss-oxide\.wasi\.cjs$/ }, async (args) => {
             return { contents: '' }
           })
