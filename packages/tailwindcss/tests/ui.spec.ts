@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { Scanner } from '@tailwindcss/oxide'
+import { Scanner } from '@tailwindxss/oxide'
 import fs from 'node:fs'
 import path from 'node:path'
 import { optimize } from '../../@tailwindcss-node/src/optimize'
@@ -1979,7 +1979,7 @@ test('scale can be a number or percentage', async ({ page }) => {
   expect(await getPropertyValue('#x', 'scale')).toEqual('1.5')
 })
 
-// https://github.com/tailwindlabs/tailwindcss/issues/13185
+// https://github.com/olienath/tailwindxss/issues/13185
 test('content-none persists when conditionally styling a pseudo-element', async ({ page }) => {
   let { getPropertyValue } = await render(
     page,
@@ -2212,7 +2212,7 @@ test('shadow DOM has access to variables', async ({ page }) => {
   }) => {
     // Render the same structure twice:
     // - Once styled by authored CSS using `@scope`, like the "normal CSS"
-    //   reference in https://github.com/tailwindlabs/tailwindcss/issues/18961
+    //   reference in https://github.com/olienath/tailwindxss/issues/18961
     // - Once styled by utilities using an equivalent custom variant
     function structure(prefix: string, probe: string) {
       return html`

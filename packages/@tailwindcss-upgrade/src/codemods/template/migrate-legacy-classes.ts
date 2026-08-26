@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import path from 'node:path'
 import url from 'node:url'
 import { cloneCandidate, type Candidate } from '../../../../tailwindcss/src/candidate'
@@ -64,7 +64,7 @@ const THEME_KEYS = new Map([
 ])
 
 const DESIGN_SYSTEMS = new DefaultMap((base) => {
-  return __unstable__loadDesignSystem('@import "tailwindcss";', { base })
+  return __unstable__loadDesignSystem('@import "tailwindxss";', { base })
 })
 
 export async function migrateLegacyClasses(

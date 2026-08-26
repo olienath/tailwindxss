@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import dedent from 'dedent'
 import postcss from 'postcss'
 import { expect, it, vi } from 'vitest'
@@ -13,7 +13,7 @@ const css = dedent
 async function migrate(input: string) {
   let designSystem = await __unstable__loadDesignSystem(
     css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
     `,
     { base: __dirname },
   )
@@ -26,13 +26,13 @@ async function migrate(input: string) {
     .then((result) => result.css)
 }
 
-it("should add compatibility CSS after the `@import 'tailwindcss'`", async () => {
+it("should add compatibility CSS after the `@import 'tailwindxss'`", async () => {
   expect(
     await migrate(css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
     `),
   ).toMatchInlineSnapshot(`
-    "@import 'tailwindcss';
+    "@import 'tailwindxss';
 
     /*
       The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -57,12 +57,12 @@ it("should add compatibility CSS after the `@import 'tailwindcss'`", async () =>
 it('should add the compatibility CSS after the last `@import`', async () => {
   expect(
     await migrate(css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
       @import './foo.css';
       @import './bar.css';
     `),
   ).toMatchInlineSnapshot(`
-    "@import 'tailwindcss';
+    "@import 'tailwindxss';
     @import './foo.css';
     @import './bar.css';
 
@@ -96,7 +96,7 @@ it('should add the compatibility CSS after the last import, even if a body-less 
        * License header
        */
 
-      @import 'tailwindcss';
+      @import 'tailwindxss';
       @import './foo.css';
       @import './bar.css';
     `),
@@ -108,7 +108,7 @@ it('should add the compatibility CSS after the last import, even if a body-less 
      * License header
      */
 
-    @import 'tailwindcss';
+    @import 'tailwindxss';
     @import './foo.css';
     @import './bar.css';
 
@@ -132,10 +132,10 @@ it('should add the compatibility CSS after the last import, even if a body-less 
   `)
 })
 
-it('should add the compatibility CSS before the first `@layer base` (if the "tailwindcss" import exists)', async () => {
+it('should add the compatibility CSS before the first `@layer base` (if the "tailwindxss" import exists)', async () => {
   expect(
     await migrate(css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @custom-variant foo {
       }
@@ -153,7 +153,7 @@ it('should add the compatibility CSS before the first `@layer base` (if the "tai
       }
     `),
   ).toMatchInlineSnapshot(`
-    "@import 'tailwindcss';
+    "@import 'tailwindxss';
 
     @custom-variant foo {
     }
@@ -190,10 +190,10 @@ it('should add the compatibility CSS before the first `@layer base` (if the "tai
   `)
 })
 
-it('should add the compatibility CSS before the first `@layer base` (if the "tailwindcss/preflight" import exists)', async () => {
+it('should add the compatibility CSS before the first `@layer base` (if the "tailwindxss/preflight" import exists)', async () => {
   expect(
     await migrate(css`
-      @import 'tailwindcss/preflight';
+      @import 'tailwindxss/preflight';
 
       @custom-variant foo {
       }
@@ -211,7 +211,7 @@ it('should add the compatibility CSS before the first `@layer base` (if the "tai
       }
     `),
   ).toMatchInlineSnapshot(`
-    "@import 'tailwindcss/preflight';
+    "@import 'tailwindxss/preflight';
 
     @custom-variant foo {
     }
@@ -248,7 +248,7 @@ it('should add the compatibility CSS before the first `@layer base` (if the "tai
   `)
 })
 
-it('should not add the backwards compatibility CSS when no `@import "tailwindcss"` or `@import "tailwindcss/preflight"` exists', async () => {
+it('should not add the backwards compatibility CSS when no `@import "tailwindxss"` or `@import "tailwindxss/preflight"` exists', async () => {
   expect(
     await migrate(css`
       @custom-variant foo {
@@ -284,10 +284,10 @@ it('should not add the backwards compatibility CSS when no `@import "tailwindcss
   `)
 })
 
-it('should not add the backwards compatibility CSS when another `@import "tailwindcss"` import exists such as theme or utilities', async () => {
+it('should not add the backwards compatibility CSS when another `@import "tailwindxss"` import exists such as theme or utilities', async () => {
   expect(
     await migrate(css`
-      @import 'tailwindcss/theme';
+      @import 'tailwindxss/theme';
 
       @custom-variant foo {
       }
@@ -305,7 +305,7 @@ it('should not add the backwards compatibility CSS when another `@import "tailwi
       }
     `),
   ).toMatchInlineSnapshot(`
-    "@import 'tailwindcss/theme';
+    "@import 'tailwindxss/theme';
 
     @custom-variant foo {
     }

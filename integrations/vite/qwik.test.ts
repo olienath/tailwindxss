@@ -11,8 +11,8 @@ test(
             "@builder.io/qwik": "^1",
             "@builder.io/qwik-city": "^1",
             "vite": "^5",
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           }
         }
       `,
@@ -20,11 +20,11 @@ test(
         import { defineConfig } from 'vite'
         import { qwikVite } from '@builder.io/qwik/optimizer'
         import { qwikCity } from '@builder.io/qwik-city/vite'
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
 
         export default defineConfig(() => {
           return {
-            plugins: [tailwindcss(), qwikCity(), qwikVite()],
+            plugins: [tailwindxss(), qwikCity(), qwikVite()],
           }
         })
       `,
@@ -45,7 +45,7 @@ test(
           )
         })
       `,
-      'src/global.css': css`@import 'tailwindcss/utilities.css';`,
+      'src/global.css': css`@import 'tailwindxss/utilities.css';`,
       'src/entry.ssr.tsx': ts`
         import { renderToStream, type RenderToStreamOptions } from '@builder.io/qwik/server'
         import Root from './root'

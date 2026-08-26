@@ -1068,7 +1068,7 @@ describe('theme', async () => {
     `)
   })
 
-  test('spreading `tailwindcss/defaultTheme` exports keeps bare values', async () => {
+  test('spreading `tailwindxss/defaultTheme` exports keeps bare values', async () => {
     expect(
       await run(
         [
@@ -4593,7 +4593,7 @@ describe('config()', () => {
     expect(fn).toHaveBeenCalledWith('defaultvalue')
   })
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/19721
+  // https://github.com/olienath/tailwindxss/issues/19721
   test('matchUtilities does not match Object.prototype properties as values', async ({
     expect,
   }) => {

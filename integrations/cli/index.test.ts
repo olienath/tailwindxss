@@ -21,7 +21,7 @@ const STANDALONE_BINARY = (() => {
 })()
 
 describe.each([
-  ['CLI', 'pnpm tailwindcss'],
+  ['CLI', 'pnpm tailwindxss'],
   [
     'Standalone CLI',
     path.resolve(__dirname, `../../packages/@tailwindcss-standalone/dist/${STANDALONE_BINARY}`),
@@ -40,8 +40,8 @@ describe.each([
         'project-a/package.json': json`
           {
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^"
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^"
             }
           }
         `,
@@ -62,7 +62,7 @@ describe.each([
           }
         `,
         'project-a/src/index.css': css`
-          @import 'tailwindcss/utilities';
+          @import 'tailwindxss/utilities';
           @config '../tailwind.config.js';
           @source '../../project-b/src/**/*.html';
           @plugin '../plugin.js';
@@ -111,8 +111,8 @@ describe.each([
         'project-a/package.json': json`
           {
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^"
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^"
             }
           }
         `,
@@ -151,7 +151,7 @@ describe.each([
         { cwd: path.join(root, 'project-a') },
         {
           stdin: css`
-            @import 'tailwindcss/utilities';
+            @import 'tailwindxss/utilities';
             @config './tailwind.config.js';
             @source '../project-b/src/**/*.html';
             @plugin './plugin.js';
@@ -185,8 +185,8 @@ describe.each([
         'project-a/package.json': json`
           {
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^"
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^"
             }
           }
         `,
@@ -207,7 +207,7 @@ describe.each([
           }
         `,
         'project-a/src/index.css': css`
-          @import 'tailwindcss/utilities';
+          @import 'tailwindxss/utilities';
           @config '../tailwind.config.js';
           @source '../../project-b/src/**/*.html';
           @plugin '../plugin.js';
@@ -254,8 +254,8 @@ describe.each([
         'project-a/package.json': json`
           {
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^"
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^"
             }
           }
         `,
@@ -276,7 +276,7 @@ describe.each([
           }
         `,
         'project-a/src/index.css': css`
-          @import 'tailwindcss/utilities';
+          @import 'tailwindxss/utilities';
           @import './custom-theme.css';
           @config '../tailwind.config.js';
           @source '../../project-b/src/**/*.html';
@@ -364,7 +364,7 @@ describe.each([
       await fs.write(
         'project-a/src/index.css',
         css`
-          @import 'tailwindcss/utilities';
+          @import 'tailwindxss/utilities';
           @theme {
             --color-*: initial;
           }
@@ -382,12 +382,12 @@ describe.each([
         'package.json': json`
           {
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^"
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^"
             }
           }
         `,
-        'src/index.css': css`@import 'tailwindcss/utilities';`,
+        'src/index.css': css`@import 'tailwindxss/utilities';`,
         'src/index.html': html`
           <div class="underline"></div>
         `,
@@ -416,8 +416,8 @@ describe.each([
         'package.json': json`
           {
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^"
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^"
             }
           }
         `,
@@ -425,7 +425,7 @@ describe.each([
           <div class="underline"></div>
         `,
         'src/index.css': css`
-          @import 'tailwindcss';
+          @import 'tailwindxss';
           @source "unknown-folder/**/*";
         `,
       },
@@ -438,7 +438,7 @@ describe.each([
     },
   )
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/17632
+  // https://github.com/olienath/tailwindxss/issues/17632
   test(
     'watch mode rebuilds when the input file is in an ignored folder',
     {
@@ -446,8 +446,8 @@ describe.each([
         'package.json': json`
           {
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^"
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^"
             }
           }
         `,
@@ -463,7 +463,7 @@ describe.each([
           <div class="underline"></div>
         `,
         'assets/css/index.css': css`
-          @import 'tailwindcss' source(none);
+          @import 'tailwindxss' source(none);
           @config '../tailwind.config.js';
         `,
       },
@@ -479,7 +479,7 @@ describe.each([
       await fs.write(
         'assets/css/index.css',
         css`
-          @import 'tailwindcss' source(none);
+          @import 'tailwindxss' source(none);
           @config '../tailwind.config.js';
           @source inline("flex");
         `,
@@ -496,15 +496,15 @@ describe.each([
         'package.json': json`
           {
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^"
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^"
             }
           }
         `,
         'index.html': html`
           <div class="underline"></div>
         `,
-        'src/index.css': css`@import 'tailwindcss';`,
+        'src/index.css': css`@import 'tailwindxss';`,
       },
     },
     async ({ fs, exec }) => {
@@ -533,8 +533,8 @@ describe.each([
           {
             "type": "commonjs",
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^",
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^",
               "plugin-cjs": "workspace:*",
               "plugin-esm": "workspace:*",
               "plugin-cts": "workspace:*",
@@ -546,7 +546,7 @@ describe.each([
           <div class="cjs esm cts mts"></div>
         `,
         'project-cjs/src/index.css': css`
-          @import 'tailwindcss/utilities';
+          @import 'tailwindxss/utilities';
           @plugin 'plugin-cjs';
           @plugin 'plugin-esm';
           @plugin 'plugin-cts';
@@ -557,8 +557,8 @@ describe.each([
           {
             "type": "module",
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^",
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^",
               "plugin-cjs": "workspace:*",
               "plugin-esm": "workspace:*",
               "plugin-cts": "workspace:*",
@@ -570,7 +570,7 @@ describe.each([
           <div class="cjs esm cts mts"></div>
         `,
         'project-esm/src/index.css': css`
-          @import 'tailwindcss/utilities';
+          @import 'tailwindxss/utilities';
           @plugin 'plugin-cjs';
           @plugin 'plugin-esm';
           @plugin 'plugin-cts';
@@ -692,13 +692,13 @@ describe.each([
           {
             "type": "module",
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^"
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^"
             }
           }
         `,
 
-        'home/project/src/index.css': css` @import 'tailwindcss'; `,
+        'home/project/src/index.css': css` @import 'tailwindxss'; `,
         'home/project/src/index.html': html`
           <div
             class="content-['index.html']"
@@ -762,8 +762,8 @@ describe.each([
         'package.json': json`
           {
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^"
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^"
             }
           }
         `,
@@ -771,7 +771,7 @@ describe.each([
           <div class="flex"></div>
         `,
         'src/index.css': css`
-          @import 'tailwindcss/utilities';
+          @import 'tailwindxss/utilities';
           /*  */
         `,
       },
@@ -823,8 +823,8 @@ describe.each([
         'package.json': json`
           {
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^"
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^"
             }
           }
         `,
@@ -832,7 +832,7 @@ describe.each([
           <div class="flex"></div>
         `,
         'src/index.css': css`
-          @import 'tailwindcss/utilities';
+          @import 'tailwindxss/utilities';
           /*  */
         `,
       },
@@ -889,8 +889,8 @@ describe.each([
         'package.json': json`
           {
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^"
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^"
             }
           }
         `,
@@ -898,7 +898,7 @@ describe.each([
           <div class="flex"></div>
         `,
         'src/index.css': css`
-          @import 'tailwindcss/utilities';
+          @import 'tailwindxss/utilities';
           /*  */
         `,
       },
@@ -950,8 +950,8 @@ describe.each([
         'package.json': json`
           {
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^"
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^"
             }
           }
         `,
@@ -959,7 +959,7 @@ describe.each([
           <div class="flex"></div>
         `,
         'src/index.css': css`
-          @import 'tailwindcss/utilities';
+          @import 'tailwindxss/utilities';
           /*  */
         `,
       },
@@ -1081,7 +1081,7 @@ describe.each([
       await fs.write(
         'src/index.css',
         css`
-          @import 'tailwindcss/utilities';
+          @import 'tailwindxss/utilities';
           @source inline("w-auto");
         `,
       )
@@ -1183,8 +1183,8 @@ describe.each([
         'package.json': json`
           {
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^"
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^"
             }
           }
         `,
@@ -1192,7 +1192,7 @@ describe.each([
           <div class="flex"></div>
         `,
         'src/index.css': css`
-          @import 'tailwindcss/utilities';
+          @import 'tailwindxss/utilities';
           /*  */
         `,
       },
@@ -1320,7 +1320,7 @@ describe.each([
       await fs.write(
         'src/index.css',
         css`
-          @import 'tailwindcss/utilities';
+          @import 'tailwindxss/utilities';
           @source inline("w-auto");
         `,
       )
@@ -1425,8 +1425,8 @@ describe.each([
         'package.json': json`
           {
             "dependencies": {
-              "tailwindcss": "workspace:^",
-              "@tailwindcss/cli": "workspace:^"
+              "tailwindxss": "workspace:^",
+              "@tailwindxss/cli": "workspace:^"
             }
           }
         `,
@@ -1434,7 +1434,7 @@ describe.each([
           <div class="flex text-primary"></div>
         `,
         'src/index.css': css`
-          @import 'tailwindcss/utilities';
+          @import 'tailwindxss/utilities';
           @config '../tailwind.config.js';
         `,
         'tailwind.config.js': js`
@@ -1506,19 +1506,19 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
       'index.css': css`
-        @reference 'tailwindcss/theme';
+        @reference 'tailwindxss/theme';
 
         /* (1) */
         /* - Only './src' should be auto-scanned, not the current working directory */
         /* - .gitignore'd paths should be ignored (node_modules) */
         /* - Binary extensions should be ignored (jpg, zip) */
-        @import 'tailwindcss/utilities' source('./src');
+        @import 'tailwindxss/utilities' source('./src');
 
         /* (2) */
         /* - All HTML and JSX files in 'ignored/components' should be scanned */
@@ -1577,7 +1577,7 @@ test(
     },
   },
   async ({ fs, exec, expect }) => {
-    await exec('pnpm tailwindcss --input index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input index.css --output dist/out.css')
 
     expect(await fs.dumpFiles('./dist/*.css')).toMatchInlineSnapshot(`
       "
@@ -1649,16 +1649,16 @@ test(
       'project-a/package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
       'project-a/src/index.css': css`
-        @reference 'tailwindcss/theme';
+        @reference 'tailwindxss/theme';
 
         /* Run auto-content detection in ../../project-b */
-        @import 'tailwindcss/utilities' source('../../project-b');
+        @import 'tailwindxss/utilities' source('../../project-b');
 
         /* Explicitly using node_modules in the @source allows git ignored folders */
         @source '../node_modules/{my-lib-1,my-lib-2}/src/**/*.html';
@@ -1814,7 +1814,7 @@ test(
     },
   },
   async ({ fs, exec, spawn, root, expect }) => {
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css', {
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css', {
       cwd: path.join(root, 'project-a'),
     })
 
@@ -1887,7 +1887,7 @@ test(
 
     // Watch mode tests
     let process = await spawn(
-      'pnpm tailwindcss --input src/index.css --output dist/out.css --watch',
+      'pnpm tailwindxss --input src/index.css --output dist/out.css --watch',
       {
         cwd: path.join(root, 'project-a'),
       },
@@ -2020,8 +2020,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -2029,7 +2029,7 @@ test(
 
       'project-a/src/index.css': css`
         /* Run auto-content detection in ../../project-b */
-        @import 'tailwindcss/utilities' source('../../project-b');
+        @import 'tailwindxss/utilities' source('../../project-b');
 
         /* Explicitly using node_modules in the @source allows git ignored folders */
         @source '../../project-c';
@@ -2062,7 +2062,7 @@ test(
     },
   },
   async ({ fs, exec, root, expect }) => {
-    await exec('pnpm tailwindcss --input ./index.css --output dist/out.css', { cwd: root })
+    await exec('pnpm tailwindxss --input ./index.css --output dist/out.css', { cwd: root })
 
     let content = await fs.dumpFiles('./dist/*.css')
 
@@ -2085,13 +2085,13 @@ test(
       'project-a/package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
       'project-a/src/index.css': css`
-        @import 'tailwindcss/utilities' source(none);
+        @import 'tailwindxss/utilities' source(none);
 
         @source '../../project-b';
         @source not '../../project-b/ignored';
@@ -2104,7 +2104,7 @@ test(
     },
   },
   async ({ fs, root, exec, expect }) => {
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css', {
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css', {
       cwd: path.join(root, 'project-a'),
     })
 
@@ -2150,13 +2150,13 @@ test(
       'project-a/package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
       'project-a/src/index.css': css`
-        @import 'tailwindcss/utilities' source(none);
+        @import 'tailwindxss/utilities' source(none);
 
         /* Same as the previous test, but using symlinks instead */
         @source '../../project-b';
@@ -2173,7 +2173,7 @@ test(
     },
   },
   async ({ fs, root, exec, expect }) => {
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css', {
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css', {
       cwd: path.join(root, 'project-a'),
     })
 
@@ -2206,7 +2206,7 @@ test(
   },
 )
 
-// https://github.com/tailwindlabs/tailwindcss/issues/19844
+// https://github.com/olienath/tailwindxss/issues/19844
 test(
   '@source scans directories ignored by allow-list .gitignore files',
   {
@@ -2214,8 +2214,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -2226,7 +2226,7 @@ test(
         !/app/design/**
       `,
       'src/index.css': css`
-        @import 'tailwindcss/utilities' source(none);
+        @import 'tailwindxss/utilities' source(none);
         @source '../vendor/acme/theme';
       `,
       // 1. Ignored by the `*` in `.gitignore`
@@ -2253,7 +2253,7 @@ test(
     },
   },
   async ({ fs, exec }) => {
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css')
 
     // 1. Ignored by the `*` in `.gitignore`
     // 2. Included by the `!` pattern in `.gitignore`
@@ -2276,7 +2276,7 @@ test(
   },
 )
 
-// https://github.com/tailwindlabs/tailwindcss/discussions/20382
+// https://github.com/olienath/tailwindxss/discussions/20382
 test(
   'auto source detection respects allow-list .gitignore files',
   {
@@ -2284,8 +2284,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -2296,7 +2296,7 @@ test(
         !/public
         !/package.json
       `,
-      'app/root.css': css` @import 'tailwindcss/utilities'; `,
+      'app/root.css': css` @import 'tailwindxss/utilities'; `,
       // Included by the `!/app` pattern in `.gitignore`
       //
       // → Should be included
@@ -2326,7 +2326,7 @@ test(
     },
   },
   async ({ fs, exec }) => {
-    await exec('pnpm tailwindcss --input app/root.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input app/root.css --output dist/out.css')
 
     await fs.expectFileToContain('dist/out.css', [
       candidate`content-['app/index.html']`,
@@ -2347,13 +2347,13 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
       'src/index.css': css`
-        @import 'tailwindcss/utilities' source(none);
+        @import 'tailwindxss/utilities' source(none);
 
         /* Same as the previous test, but using symlinks instead */
         @source '../lib';
@@ -2370,7 +2370,7 @@ test(
     },
   },
   async ({ fs, exec, expect }) => {
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css')
 
     expect(await fs.dumpFiles('./dist/*.css')).toMatchInlineSnapshot(`
       "
@@ -2408,17 +2408,17 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
       'index.css': css`
-        @reference 'tailwindcss/theme';
+        @reference 'tailwindxss/theme';
 
         /* (1) */
         /* - Disable auto-source detection */
-        @import 'tailwindcss/utilities' source(none);
+        @import 'tailwindxss/utilities' source(none);
 
         /* (2) */
         /* - './pages' should be auto-scanned */
@@ -2449,7 +2449,7 @@ test(
     },
   },
   async ({ fs, exec, expect }) => {
-    await exec('pnpm tailwindcss --input index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input index.css --output dist/out.css')
 
     expect(await fs.dumpFiles('./dist/*.css')).toMatchInlineSnapshot(`
       "
@@ -2491,13 +2491,13 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
       'src/index.css': css`
-        @reference "tailwindcss";
+        @reference "tailwindxss";
 
         .keep-me {
           color: red;
@@ -2507,7 +2507,7 @@ test(
   },
   async ({ fs, spawn, expect }) => {
     let process = await spawn(
-      `pnpm tailwindcss --input src/index.css --output dist/out.css --watch`,
+      `pnpm tailwindxss --input src/index.css --output dist/out.css --watch`,
     )
     await process.onStderr((m) => m.includes('Done in'))
 
@@ -2523,7 +2523,7 @@ test(
     await fs.write(
       './src/index.css',
       css`
-        @reference "tailwindcss";
+        @reference "tailwindxss";
 
         /* Not a reference! */
         @theme {
@@ -2553,13 +2553,13 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
       'src/index.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @theme {
           --color-blue-500: blue;
         }
@@ -2573,7 +2573,7 @@ test(
   },
   async ({ fs, spawn, expect }) => {
     let process = await spawn(
-      'pnpm tailwindcss --input src/index.css --output dist/out.css --watch',
+      'pnpm tailwindxss --input src/index.css --output dist/out.css --watch',
     )
     await process.onStderr((m) => m.includes('Done in'))
 
@@ -2614,14 +2614,14 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
       'index.css': withBOM(css`
-        @reference 'tailwindcss/theme.css';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/theme.css';
+        @import 'tailwindxss/utilities';
       `),
       'index.html': withBOM(html`
         <div class="underline"></div>
@@ -2629,7 +2629,7 @@ test(
     },
   },
   async ({ fs, exec, expect }) => {
-    await exec('pnpm tailwindcss --input index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input index.css --output dist/out.css')
 
     expect(await fs.dumpFiles('./dist/*.css')).toMatchInlineSnapshot(`
       "
@@ -2649,8 +2649,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -2660,8 +2660,8 @@ test(
     await fs.write(
       'index.css',
       withBOM(css`
-        @reference 'tailwindcss/theme.css';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/theme.css';
+        @import 'tailwindxss/utilities';
       `),
       'utf16le',
     )
@@ -2673,7 +2673,7 @@ test(
       'utf16le',
     )
 
-    await expect(exec('pnpm tailwindcss --input index.css --output dist/out.css')).rejects.toThrow(
+    await expect(exec('pnpm tailwindxss --input index.css --output dist/out.css')).rejects.toThrow(
       /Invalid declaration:/,
     )
   },
@@ -2686,15 +2686,15 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
     },
   },
   async ({ exec, expect }) => {
-    await expect(exec('pnpm tailwindcss --input index.css --output dist/out.css')).rejects.toThrow(
+    await expect(exec('pnpm tailwindxss --input index.css --output dist/out.css')).rejects.toThrow(
       /Specified input file.*does not exist./,
     )
   },
@@ -2707,8 +2707,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -2716,11 +2716,11 @@ test(
     },
   },
   async ({ exec, expect }) => {
-    await expect(exec('pnpm tailwindcss --input input.css --output input.css')).rejects.toThrow(
+    await expect(exec('pnpm tailwindxss --input input.css --output input.css')).rejects.toThrow(
       /Specified input file.*and output file.*are identical./,
     )
     await expect(
-      exec('pnpm tailwindcss --input input.css --output ./src/../input.css'),
+      exec('pnpm tailwindxss --input input.css --output ./src/../input.css'),
     ).rejects.toThrow(/Specified input file.*and output file.*are identical./)
   },
 )
@@ -2732,8 +2732,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -2742,7 +2742,7 @@ test(
   },
   async ({ exec, expect }) => {
     expect(
-      await exec('pnpm tailwindcss --input - --output -', undefined, {
+      await exec('pnpm tailwindxss --input - --output -', undefined, {
         stdin: '@tailwind utilities;',
       }),
     ).toContain(candidate`flex`)
@@ -2756,24 +2756,24 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
-      'index.css': css` @import 'tailwindcss/utilities';`,
+      'index.css': css` @import 'tailwindxss/utilities';`,
       'index.html': html`<div class="flex"></div>`,
     },
   },
   async ({ fs, exec, expect }) => {
-    let output = await exec('pnpm tailwindcss --input index.css --output dist/loud.css')
+    let output = await exec('pnpm tailwindxss --input index.css --output dist/loud.css')
     expect(output).toContain('Done in')
 
     let silentOutput = await exec(
-      'pnpm tailwindcss --input index.css --output dist/silent.css --silent',
+      'pnpm tailwindxss --input index.css --output dist/silent.css --silent',
     )
     expect(silentOutput).not.toContain('Done in')
-    expect(silentOutput).not.toContain('tailwindcss v')
+    expect(silentOutput).not.toContain('tailwindxss v')
 
     expect(await fs.dumpFiles('./dist/*.css')).toMatchInlineSnapshot(`
       "
@@ -2799,8 +2799,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -2810,21 +2810,21 @@ test(
         }
       `,
       'index.css': css`
-        @import 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
       'index.html': html`<div class="flex"></div>`,
     },
   },
   async ({ spawn, exec, fs, expect }) => {
     // Generate the initial build so output CSS files exist on disk
-    await exec('pnpm tailwindcss --input ./index.css --output ./dist/out.css')
+    await exec('pnpm tailwindxss --input ./index.css --output ./dist/out.css')
 
     // NOTE: We are writing to an output CSS file which is not being ignored by
     // `.gitignore` nor marked with `@source not`. This should not result in an
     // infinite loop.
     let process = await spawn(
-      'pnpm tailwindcss --input ./index.css --output ./dist/out.css --watch',
+      'pnpm tailwindxss --input ./index.css --output ./dist/out.css --watch',
     )
     await process.onStderr((m) => m.includes('Done in'))
 
@@ -2873,20 +2873,20 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
       'index.css': css`
         @import url('https://fonts.googleapis.com');
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `,
       'index.html': html`<div class="bg-red-500/50 shadow-md"></div>`,
     },
   },
   async ({ exec, fs, expect }) => {
-    await exec('pnpm tailwindcss --input ./index.css --output ./dist/out.css')
+    await exec('pnpm tailwindxss --input ./index.css --output ./dist/out.css')
     expect(await fs.dumpFiles('./dist/*.css')).toMatchInlineSnapshot(`
       "
       --- ./dist/out.css ---
@@ -3161,8 +3161,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -3175,7 +3175,7 @@ test(
     },
   },
   async ({ exec, expect }) => {
-    await expect(exec('pnpm tailwindcss --input input.css --output dist/out.css')).rejects.toThrow(
+    await expect(exec('pnpm tailwindxss --input input.css --output dist/out.css')).rejects.toThrow(
       /CssSyntaxError: .*input.css:3:3: Invalid declaration: `\*\/`/,
     )
   },

@@ -28,7 +28,7 @@ export function migrateMissingLayers(): Plugin {
         // Base
         if (
           (node.name === 'tailwind' && node.params === 'base') ||
-          (node.name === 'import' && node.params.match(/^["']tailwindcss\/base["']/))
+          (node.name === 'import' && node.params.match(/^["']tailwindxss\/base["']/))
         ) {
           if (bucket.length > 0) {
             buckets.push([lastLayer, bucket.splice(0)])
@@ -42,7 +42,7 @@ export function migrateMissingLayers(): Plugin {
         // Components
         if (
           (node.name === 'tailwind' && node.params === 'components') ||
-          (node.name === 'import' && node.params.match(/^["']tailwindcss\/components["']/))
+          (node.name === 'import' && node.params.match(/^["']tailwindxss\/components["']/))
         ) {
           if (bucket.length > 0) {
             buckets.push([lastLayer, bucket.splice(0)])
@@ -56,7 +56,7 @@ export function migrateMissingLayers(): Plugin {
         // Utilities
         if (
           (node.name === 'tailwind' && node.params === 'utilities') ||
-          (node.name === 'import' && node.params.match(/^["']tailwindcss\/utilities["']/))
+          (node.name === 'import' && node.params.match(/^["']tailwindxss\/utilities["']/))
         ) {
           if (bucket.length > 0) {
             buckets.push([lastLayer, bucket.splice(0)])
@@ -155,7 +155,7 @@ export function migrateMissingLayers(): Plugin {
   }
 
   return {
-    postcssPlugin: '@tailwindcss/upgrade/migrate-missing-layers',
+    postcssPlugin: '@tailwindxss/upgrade/migrate-missing-layers',
     OnceExit: migrate,
   }
 }

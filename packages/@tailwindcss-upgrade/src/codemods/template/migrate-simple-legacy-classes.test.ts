@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import { expect, test, vi } from 'vitest'
 import * as versions from '../../utils/version'
 import { migrateSimpleLegacyClasses } from './migrate-simple-legacy-classes'
@@ -22,7 +22,7 @@ test.each([
   // Should not convert v2 utilities
   ['overflow-clip', 'overflow-clip'],
 ])('%s => %s', async (candidate, result) => {
-  let designSystem = await __unstable__loadDesignSystem('@import "tailwindcss";', {
+  let designSystem = await __unstable__loadDesignSystem('@import "tailwindxss";', {
     base: __dirname,
   })
 

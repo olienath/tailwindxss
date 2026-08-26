@@ -607,9 +607,9 @@ export function parseAtRule(buffer: string, nodes: AstNode[] = []): AtRule {
   // This issue can only occur if somebody does the following things:
   //
   // 1. Uses a shorter at-rule than `@page`
-  // 2. Disables Lightning CSS from `@tailwindcss/postcss` (because Lightning
+  // 2. Disables Lightning CSS from `@tailwindxss/postcss` (because Lightning
   //    CSS doesn't handle custom at-rules properly right now)
-  // 3. Sandwiches the `@tailwindcss/postcss` plugin between two other plugins
+  // 3. Sandwiches the `@tailwindxss/postcss` plugin between two other plugins
   //    that can handle the shorter at-rule
   //
   // Let's use the more common case as the default and we can adjust this

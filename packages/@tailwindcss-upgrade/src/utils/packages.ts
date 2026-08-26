@@ -129,7 +129,7 @@ let packageManagerForBase = new DefaultMap(async (base) => {
     if (previousBase === base) {
       if (!didWarnAboutPackageManager) {
         didWarnAboutPackageManager = true
-        warn('Could not detect a package manager. Please manually update `tailwindcss` to v4.')
+        warn('Could not detect a package manager. Please manually update `tailwindxss` to v4.')
       }
 
       return Promise.reject('No package manager detected')

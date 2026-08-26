@@ -1,4 +1,4 @@
-import { Scanner } from '@tailwindcss/oxide'
+import { Scanner } from '@tailwindxss/oxide'
 import { cloneCandidate, type Candidate } from '../../../../tailwindcss/src/candidate'
 import type { DesignSystem } from '../../../../tailwindcss/src/design-system'
 

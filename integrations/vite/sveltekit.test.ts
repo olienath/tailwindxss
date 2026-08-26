@@ -12,13 +12,13 @@ test(
           },
           "dependencies": {
             "svelte": "^5",
-            "tailwindcss": "workspace:^"
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "@sveltejs/adapter-auto": "^6",
             "@sveltejs/kit": "^2",
             "@tailwindcss/forms": "^0.5.11",
-            "@tailwindcss/vite": "workspace:^",
+            "@tailwindxss/vite": "workspace:^",
             "vite": "^8"
           }
         }
@@ -33,13 +33,13 @@ test(
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { sveltekit } from '@sveltejs/kit/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
           build: { cssMinify: false },
-          plugins: [tailwindcss(), sveltekit()],
+          plugins: [tailwindxss(), sveltekit()],
         })
       `,
       'src/app.html': html`
@@ -64,7 +64,7 @@ test(
         <div class="form-input">Hello, world!</div>
       `,
       'src/app.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @plugin '@tailwindcss/forms';
       `,
     },

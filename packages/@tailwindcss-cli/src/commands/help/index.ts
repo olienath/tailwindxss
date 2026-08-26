@@ -55,18 +55,18 @@ export function help({
       //
       // ```
       //   Usage:
-      //     tailwindcss build [--input input.css] [--output output.css] [--watch] [options...]
-      //     tailwindcss other [--watch] [options...]
+      //     tailwindxss build [--input input.css] [--output output.css] [--watch] [options...]
+      //     tailwindxss other [--watch] [options...]
       // ```
       //
       // E.g.: when not enough space is available
       //
       // ```
       //   Usage:
-      //     tailwindcss build [--input input.css] [--output output.css]
+      //     tailwindxss build [--input input.css] [--output output.css]
       //                       [--watch] [options...]
       //
-      //     tailwindcss other [--watch] [options...]
+      //     tailwindxss other [--watch] [options...]
       // ```
       if (lines.length > 1 && idx !== 0) {
         writeLine()
@@ -78,14 +78,14 @@ export function help({
       //
       // ```
       //   Usage:
-      //     tailwindcss [--input input.css] [--output output.css] [--watch] [options...]
+      //     tailwindxss [--input input.css] [--output output.css] [--watch] [options...]
       // ```
       //
       // E.g.: when not enough space is available
       //
       // ```
       //   Usage:
-      //     tailwindcss [--input input.css] [--output output.css]
+      //     tailwindxss [--input input.css] [--output output.css]
       //                 [--watch] [options...]
       // ```
       //

@@ -1,13 +1,13 @@
 import { js, json, test } from '../utils'
 
 test(
-  '@tailwindcss/oxide can be loaded into a Node.js worker thread',
+  '@tailwindxss/oxide can be loaded into a Node.js worker thread',
   {
     fs: {
       'package.json': json`
         {
           "dependencies": {
-            "@tailwindcss/oxide": "workspace:^"
+            "@tailwindxss/oxide": "workspace:^"
           }
         }
       `,
@@ -16,7 +16,7 @@ test(
         new Worker('./worker.js')
       `,
       'worker.js': js`
-        require('@tailwindcss/oxide')
+        require('@tailwindxss/oxide')
         process.on('exit', () => console.log('worker thread exited'))
       `,
     },

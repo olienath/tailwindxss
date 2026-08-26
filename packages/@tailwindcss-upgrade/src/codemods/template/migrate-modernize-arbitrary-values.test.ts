@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import { expect, test, vi } from 'vitest'
 import type { UserConfig } from '../../../../tailwindcss/src/compat/config/types'
 import type { DesignSystem } from '../../../../tailwindcss/src/design-system'
@@ -44,7 +44,7 @@ test.each([
 ])('%s => %s (%#)', async (candidate, result) => {
   let designSystem = await __unstable__loadDesignSystem(
     css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
       @theme {
         --*: initial;
       }
@@ -79,7 +79,7 @@ test.each([
 ])('%s => %s (%#)', async (candidate, result) => {
   let designSystem = await __unstable__loadDesignSystem(
     css`
-      @import 'tailwindcss' prefix(tw);
+      @import 'tailwindxss' prefix(tw);
       @theme {
         --*: initial;
       }

@@ -8,7 +8,7 @@ const WORKSPACE = {
         "@react-router/dev": "^7",
         "@react-router/node": "^7",
         "@react-router/serve": "^7",
-        "@tailwindcss/vite": "workspace:^",
+        "@tailwindxss/vite": "workspace:^",
         "@types/node": "^20",
         "@types/react-dom": "^19",
         "@types/react": "^19",
@@ -16,7 +16,7 @@ const WORKSPACE = {
         "react-dom": "^19",
         "react-router": "^7",
         "react": "^19",
-        "tailwindcss": "workspace:^",
+        "tailwindxss": "workspace:^",
         "vite": "^5"
       }
     }
@@ -28,10 +28,10 @@ const WORKSPACE = {
   'vite.config.ts': ts`
     import { defineConfig } from 'vite'
     import { reactRouter } from '@react-router/dev/vite'
-    import tailwindcss from '@tailwindcss/vite'
+    import tailwindxss from '@tailwindxss/vite'
 
     export default defineConfig({
-      plugins: [tailwindcss(), reactRouter()],
+      plugins: [tailwindxss(), reactRouter()],
     })
   `,
   'app/routes/home.tsx': ts`
@@ -39,7 +39,7 @@ const WORKSPACE = {
       return <h1 className="font-bold">Welcome to React Router</h1>
     }
   `,
-  'app/app.css': css`@import 'tailwindcss';`,
+  'app/app.css': css`@import 'tailwindxss';`,
   'app/routes.ts': ts`
     import { type RouteConfig, index } from '@react-router/dev/routes'
     export default [index('routes/home.tsx')] satisfies RouteConfig
@@ -115,7 +115,7 @@ test(
             "@react-router/dev": "^7",
             "@react-router/node": "^7",
             "@react-router/serve": "^7",
-            "@tailwindcss/vite": "workspace:^",
+            "@tailwindxss/vite": "workspace:^",
             "@types/node": "^20",
             "@types/react-dom": "^19",
             "@types/react": "^19",
@@ -123,7 +123,7 @@ test(
             "react-dom": "^19",
             "react-router": "^7",
             "react": "^19",
-            "tailwindcss": "workspace:^",
+            "tailwindxss": "workspace:^",
             "vite": "^7"
           }
         }
@@ -241,10 +241,10 @@ test(
       'vite.config.ts': ts`
         import { defineConfig } from 'vite'
         import { reactRouter } from '@react-router/dev/vite'
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
 
         export default defineConfig({
-          plugins: [tailwindcss(), reactRouter()],
+          plugins: [tailwindxss(), reactRouter()],
         })
       `,
       '.gitignore': txt`

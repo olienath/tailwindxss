@@ -22,6 +22,6 @@ if (!process.versions.bun) {
     Module.registerHooks({ resolve: resolveSync })
   } else {
     let localRequire = Module.createRequire(import.meta.url)
-    Module.register?.(pathToFileURL(localRequire.resolve('@tailwindcss/node/esm-cache-loader')))
+    Module.register?.(pathToFileURL(localRequire.resolve('@tailwindxss/node/esm-cache-loader')))
   }
 }

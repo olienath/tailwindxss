@@ -279,7 +279,7 @@ jobs:
       - name: Upload standalone artifacts
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: tailwindcss-standalone
+          name: tailwindxss-standalone
           path: packages/@tailwindcss-standalone/dist/
 
       - name: Upload npm package tarballs

@@ -11,26 +11,26 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
       'postcss.config.js': js`
         module.exports = {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
       'index.css': css`
-        @reference 'tailwindcss/theme';
+        @reference 'tailwindxss/theme';
 
         /* (1) */
         /* - Only './src' should be auto-scanned, not the current working directory */
         /* - .gitignore'd paths should be ignored (node_modules) */
         /* - Binary extensions should be ignored (jpg, zip) */
-        @import 'tailwindcss/utilities' source('./src');
+        @import 'tailwindxss/utilities' source('./src');
 
         /* (2) */
         /* - All HTML and JSX files in 'ignored/components' should be scanned */
@@ -163,23 +163,23 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
       'project-a/postcss.config.js': js`
         module.exports = {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
       'project-a/src/index.css': css`
-        @reference 'tailwindcss/theme';
+        @reference 'tailwindxss/theme';
 
         /* Run auto-content detection in ../../project-b */
-        @import 'tailwindcss/utilities' source('../../project-b');
+        @import 'tailwindxss/utilities' source('../../project-b');
 
         /* Explicitly using node_modules in the @source allows git ignored folders */
         @source '../node_modules/{my-lib-1,my-lib-2}/src/**/*.html';
@@ -540,26 +540,26 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
       'postcss.config.js': js`
         module.exports = {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
       'index.css': css`
-        @reference 'tailwindcss/theme';
+        @reference 'tailwindxss/theme';
 
         /* (1) */
         /* - Only './src' should be auto-scanned, not the current working directory */
         /* - .gitignore'd paths should be ignored (node_modules) */
         /* - Binary extensions should be ignored (jpg, zip) */
-        @import 'tailwindcss/utilities' source(none);
+        @import 'tailwindxss/utilities' source(none);
 
         /* (2) */
         /* - './pages' should be auto-scanned */
@@ -640,21 +640,21 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
       'project-a/postcss.config.js': js`
         module.exports = {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
       'project-a/src/index.css': css`
-        @reference 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
 
         /* Ignore a specific file */
         @source not "./ignore-me-file.html";

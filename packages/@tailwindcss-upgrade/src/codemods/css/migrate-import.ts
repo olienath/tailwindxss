@@ -46,7 +46,7 @@ export function migrateImport(): Plugin {
   }
 
   return {
-    postcssPlugin: '@tailwindcss/upgrade/migrate-import',
+    postcssPlugin: '@tailwindxss/upgrade/migrate-import',
     OnceExit: migrate,
   }
 }

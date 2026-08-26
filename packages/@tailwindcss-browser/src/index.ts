@@ -1,11 +1,11 @@
-import * as tailwindcss from 'tailwindcss'
+import * as tailwindxss from 'tailwindxss'
 import * as assets from './assets'
 import { Instrumentation } from './instrumentation'
 
 /**
  * The type used by `<style>` tags that contain input CSS.
  */
-const STYLE_TYPE = 'text/tailwindcss'
+const STYLE_TYPE = 'text/tailwindxss'
 
 /**
  * The current Tailwind CSS compiler.
@@ -13,7 +13,7 @@ const STYLE_TYPE = 'text/tailwindcss'
  * This gets recreated:
  * - When stylesheets change
  */
-let compiler: Awaited<ReturnType<typeof tailwindcss.compile>>
+let compiler: Awaited<ReturnType<typeof tailwindxss.compile>>
 
 /**
  * The list of all seen classes on the page so far. The compiler already has a
@@ -78,7 +78,7 @@ async function createCompiler() {
   // for them. However, if they start using `@import` we'll let them control
   // the build completely.
   if (!css.includes('@import')) {
-    css = `@import "tailwindcss";${css}`
+    css = `@import "tailwindxss";${css}`
   }
 
   I.end('Reading Stylesheets', {
@@ -93,7 +93,7 @@ async function createCompiler() {
 
   I.start('Compile CSS')
   try {
-    compiler = await tailwindcss.compile(css, {
+    compiler = await tailwindxss.compile(css, {
       base: '/',
       loadStylesheet,
       loadModule,
@@ -108,39 +108,39 @@ async function createCompiler() {
 
 async function loadStylesheet(id: string, base: string) {
   function load() {
-    if (id === 'tailwindcss') {
+    if (id === 'tailwindxss') {
       return {
-        path: 'virtual:tailwindcss/index.css',
+        path: 'virtual:tailwindxss/index.css',
         base,
         content: assets.css.index,
       }
     } else if (
-      id === 'tailwindcss/preflight' ||
-      id === 'tailwindcss/preflight.css' ||
+      id === 'tailwindxss/preflight' ||
+      id === 'tailwindxss/preflight.css' ||
       id === './preflight.css'
     ) {
       return {
-        path: 'virtual:tailwindcss/preflight.css',
+        path: 'virtual:tailwindxss/preflight.css',
         base,
         content: assets.css.preflight,
       }
     } else if (
-      id === 'tailwindcss/theme' ||
-      id === 'tailwindcss/theme.css' ||
+      id === 'tailwindxss/theme' ||
+      id === 'tailwindxss/theme.css' ||
       id === './theme.css'
     ) {
       return {
-        path: 'virtual:tailwindcss/theme.css',
+        path: 'virtual:tailwindxss/theme.css',
         base,
         content: assets.css.theme,
       }
     } else if (
-      id === 'tailwindcss/utilities' ||
-      id === 'tailwindcss/utilities.css' ||
+      id === 'tailwindxss/utilities' ||
+      id === 'tailwindxss/utilities.css' ||
       id === './utilities.css'
     ) {
       return {
-        path: 'virtual:tailwindcss/utilities.css',
+        path: 'virtual:tailwindxss/utilities.css',
         base,
         content: assets.css.utilities,
       }

@@ -1,7 +1,7 @@
 import { candidate, css, html, js, json, test } from '../utils'
 
 test(
-  'builds the `@headlessui/tailwindcss` plugin utilities (CJS)',
+  'builds the `@headlessui/tailwindxss` plugin utilities (CJS)',
   {
     fs: {
       'package.json': json`
@@ -10,25 +10,25 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^",
-            "@headlessui/tailwindcss": "^0.2.1"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^",
+            "@headlessui/tailwindxss": "^0.2.1"
           }
         }
       `,
       'postcss.config.cjs': js`
-        let tailwindcss = require('@tailwindcss/postcss')
+        let tailwindxss = require('@tailwindxss/postcss')
         module.exports = {
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         }
       `,
       'index.html': html`
         <div className="ui-open:flex"></div>
       `,
       'src/index.css': css`
-        @reference 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
-        @plugin '@headlessui/tailwindcss';
+        @reference 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
+        @plugin '@headlessui/tailwindxss';
       `,
     },
   },
@@ -40,7 +40,7 @@ test(
 )
 
 test(
-  'builds the `@headlessui/tailwindcss` plugin utilities (ESM)',
+  'builds the `@headlessui/tailwindxss` plugin utilities (ESM)',
   {
     fs: {
       'package.json': json`
@@ -49,25 +49,25 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^",
-            "@headlessui/tailwindcss": "^0.2.1"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^",
+            "@headlessui/tailwindxss": "^0.2.1"
           }
         }
       `,
       'postcss.config.mjs': js`
-        import tailwindcss from '@tailwindcss/postcss'
+        import tailwindxss from '@tailwindxss/postcss'
         export default {
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         }
       `,
       'index.html': html`
         <div className="ui-open:flex"></div>
       `,
       'src/index.css': css`
-        @reference 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
-        @plugin '@headlessui/tailwindcss';
+        @reference 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
+        @plugin '@headlessui/tailwindxss';
       `,
     },
   },

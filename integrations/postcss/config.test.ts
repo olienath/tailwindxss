@@ -9,8 +9,8 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
@@ -18,7 +18,7 @@ test(
         /** @type {import('postcss-load-config').Config} */
         module.exports = {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
@@ -37,7 +37,7 @@ test(
         }
       `,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.js';
       `,
     },
@@ -61,16 +61,16 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
       'postcss.config.mjs': js`
-        import tailwindcss from '@tailwindcss/postcss'
+        import tailwindxss from '@tailwindxss/postcss'
         /** @type {import('postcss-load-config').Config} */
         export default {
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         }
       `,
       'index.html': html`
@@ -88,7 +88,7 @@ test(
         }
       `,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.mjs';
       `,
     },
@@ -112,8 +112,8 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
@@ -121,7 +121,7 @@ test(
         /** @type {import('postcss-load-config').Config} */
         module.exports = {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
@@ -142,7 +142,7 @@ test(
       `,
       'my-color.js': js`module.exports = 'blue'`,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.js';
       `,
     },
@@ -184,16 +184,16 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
       'postcss.config.mjs': js`
-        import tailwindcss from '@tailwindcss/postcss'
+        import tailwindxss from '@tailwindxss/postcss'
         /** @type {import('postcss-load-config').Config} */
         export default {
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         }
       `,
       'index.html': html`
@@ -213,7 +213,7 @@ test(
       `,
       'my-color.mjs': js`export default 'blue'`,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.mjs';
       `,
     },

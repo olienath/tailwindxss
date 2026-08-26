@@ -137,40 +137,40 @@ importers:
         specifier: 1.11.3
         version: 1.11.3(node-addon-api@8.7.0)
     optionalDependencies:
-      '@tailwindcss/oxide-android-arm64':
+      '@tailwindxss/oxide-android-arm64':
         specifier: workspace:*
         version: link:npm/android-arm64
-      '@tailwindcss/oxide-darwin-arm64':
+      '@tailwindxss/oxide-darwin-arm64':
         specifier: workspace:*
         version: link:npm/darwin-arm64
-      '@tailwindcss/oxide-darwin-x64':
+      '@tailwindxss/oxide-darwin-x64':
         specifier: workspace:*
         version: link:npm/darwin-x64
-      '@tailwindcss/oxide-freebsd-x64':
+      '@tailwindxss/oxide-freebsd-x64':
         specifier: workspace:*
         version: link:npm/freebsd-x64
-      '@tailwindcss/oxide-linux-arm-gnueabihf':
+      '@tailwindxss/oxide-linux-arm-gnueabihf':
         specifier: workspace:*
         version: link:npm/linux-arm-gnueabihf
-      '@tailwindcss/oxide-linux-arm64-gnu':
+      '@tailwindxss/oxide-linux-arm64-gnu':
         specifier: workspace:*
         version: link:npm/linux-arm64-gnu
-      '@tailwindcss/oxide-linux-arm64-musl':
+      '@tailwindxss/oxide-linux-arm64-musl':
         specifier: workspace:*
         version: link:npm/linux-arm64-musl
-      '@tailwindcss/oxide-linux-x64-gnu':
+      '@tailwindxss/oxide-linux-x64-gnu':
         specifier: workspace:*
         version: link:npm/linux-x64-gnu
-      '@tailwindcss/oxide-linux-x64-musl':
+      '@tailwindxss/oxide-linux-x64-musl':
         specifier: workspace:*
         version: link:npm/linux-x64-musl
-      '@tailwindcss/oxide-wasm32-wasi':
+      '@tailwindxss/oxide-wasm32-wasi':
         specifier: workspace:*
         version: link:npm/wasm32-wasi
-      '@tailwindcss/oxide-win32-arm64-msvc':
+      '@tailwindxss/oxide-win32-arm64-msvc':
         specifier: workspace:*
         version: link:npm/win32-arm64-msvc
-      '@tailwindcss/oxide-win32-x64-msvc':
+      '@tailwindxss/oxide-win32-x64-msvc':
         specifier: workspace:*
         version: link:npm/win32-x64-msvc
 
@@ -242,7 +242,7 @@ importers:
       listhen:
         specifier: ^1.10.1
         version: 1.10.1(@parcel/watcher@2.6.0(patch_hash=705ce75ccea54337110c4d7fe0a8b421658ea0c23e1a77c1fa890a86041179da))
-      tailwindcss:
+      tailwindxss:
         specifier: workspace:*
         version: link:../tailwindcss
 
@@ -251,10 +251,10 @@ importers:
       '@parcel/watcher':
         specifier: 'catalog:'
         version: 2.6.0(patch_hash=705ce75ccea54337110c4d7fe0a8b421658ea0c23e1a77c1fa890a86041179da)
-      '@tailwindcss/node':
+      '@tailwindxss/node':
         specifier: workspace:*
         version: link:../@tailwindcss-node
-      '@tailwindcss/oxide':
+      '@tailwindxss/oxide':
         specifier: workspace:*
         version: link:../../crates/node
       enhanced-resolve:
@@ -266,7 +266,7 @@ importers:
       picocolors:
         specifier: ^1.1.1
         version: 1.1.1
-      tailwindcss:
+      tailwindxss:
         specifier: workspace:*
         version: link:../tailwindcss
 
@@ -290,7 +290,7 @@ importers:
       source-map-js:
         specifier: ^1.2.1
         version: 1.2.1
-      tailwindcss:
+      tailwindxss:
         specifier: workspace:*
         version: link:../tailwindcss
 
@@ -299,16 +299,16 @@ importers:
       '@alloc/quick-lru':
         specifier: ^5.2.0
         version: 5.2.0
-      '@tailwindcss/node':
+      '@tailwindxss/node':
         specifier: workspace:*
         version: link:../@tailwindcss-node
-      '@tailwindcss/oxide':
+      '@tailwindxss/oxide':
         specifier: workspace:*
         version: link:../../crates/node
       postcss:
         specifier: 'catalog:'
         version: 8.5.25
-      tailwindcss:
+      tailwindxss:
         specifier: workspace:*
         version: link:../tailwindcss
     devDependencies:
@@ -332,23 +332,23 @@ importers:
     dependencies:
       '@tailwindcss/aspect-ratio':
         specifier: ^0.4.2
-        version: 0.4.2(tailwindcss@packages+tailwindcss)
-      '@tailwindcss/cli':
-        specifier: workspace:*
-        version: link:../@tailwindcss-cli
+        version: 0.4.2
       '@tailwindcss/forms':
         specifier: ^0.5.11
-        version: 0.5.11(tailwindcss@packages+tailwindcss)
+        version: 0.5.11
       '@tailwindcss/typography':
         specifier: ^0.5.20
-        version: 0.5.20(tailwindcss@packages+tailwindcss)
+        version: 0.5.20
+      '@tailwindxss/cli':
+        specifier: workspace:*
+        version: link:../@tailwindcss-cli
       detect-libc:
         specifier: 1.0.3
         version: 1.0.3
       enhanced-resolve:
         specifier: 'catalog:'
         version: 5.24.5
-      tailwindcss:
+      tailwindxss:
         specifier: workspace:*
         version: link:../tailwindcss
     devDependencies:
@@ -406,13 +406,13 @@ importers:
       '@alloc/quick-lru':
         specifier: ^5.2.0
         version: 5.2.0
-      '@tailwindcss/node':
+      '@tailwindxss/node':
         specifier: workspace:*
         version: link:../@tailwindcss-node
-      '@tailwindcss/oxide':
+      '@tailwindxss/oxide':
         specifier: workspace:*
         version: link:../../crates/node
-      tailwindcss:
+      tailwindxss:
         specifier: workspace:*
         version: link:../tailwindcss
     devDependencies:
@@ -425,10 +425,10 @@ importers:
 
   packages/@tailwindcss-upgrade:
     dependencies:
-      '@tailwindcss/node':
+      '@tailwindxss/node':
         specifier: workspace:*
         version: link:../@tailwindcss-node
-      '@tailwindcss/oxide':
+      '@tailwindxss/oxide':
         specifier: workspace:*
         version: link:../../crates/node
       dedent:
@@ -464,7 +464,7 @@ importers:
       semver:
         specifier: ^7.8.5
         version: 7.8.5
-      tailwindcss:
+      tailwindxss:
         specifier: workspace:*
         version: link:../tailwindcss
       tree-sitter:
@@ -486,13 +486,13 @@ importers:
 
   packages/@tailwindcss-vite:
     dependencies:
-      '@tailwindcss/node':
+      '@tailwindxss/node':
         specifier: workspace:*
         version: link:../@tailwindcss-node
-      '@tailwindcss/oxide':
+      '@tailwindxss/oxide':
         specifier: workspace:*
         version: link:../../crates/node
-      tailwindcss:
+      tailwindxss:
         specifier: workspace:*
         version: link:../tailwindcss
     devDependencies:
@@ -511,13 +511,13 @@ importers:
       '@rspack/core':
         specifier: ^1.0.0 || ^2.0.0
         version: 2.0.2(@swc/helpers@0.5.15)
-      '@tailwindcss/node':
+      '@tailwindxss/node':
         specifier: workspace:*
         version: link:../@tailwindcss-node
-      '@tailwindcss/oxide':
+      '@tailwindxss/oxide':
         specifier: workspace:*
         version: link:../../crates/node
-      tailwindcss:
+      tailwindxss:
         specifier: workspace:*
         version: link:../tailwindcss
     devDependencies:
@@ -535,7 +535,7 @@ importers:
       '@jridgewell/remapping':
         specifier: ^2.3.5
         version: 2.3.5
-      '@tailwindcss/oxide':
+      '@tailwindxss/oxide':
         specifier: workspace:^
         version: link:../../crates/node
       '@types/node':
@@ -556,7 +556,7 @@ importers:
 
   playgrounds/nextjs:
     dependencies:
-      '@tailwindcss/postcss':
+      '@tailwindxss/postcss':
         specifier: workspace:^
         version: link:../../packages/@tailwindcss-postcss
       fast-glob:
@@ -571,7 +571,7 @@ importers:
       react-dom:
         specifier: 19.2.7
         version: 19.2.7(react@19.2.7)
-      tailwindcss:
+      tailwindxss:
         specifier: workspace:^
         version: link:../../packages/tailwindcss
     devDependencies:
@@ -621,7 +621,7 @@ importers:
 
   playgrounds/vite:
     dependencies:
-      '@tailwindcss/vite':
+      '@tailwindxss/vite':
         specifier: workspace:^
         version: link:../../packages/@tailwindcss-vite
       '@vitejs/plugin-react':
@@ -633,7 +633,7 @@ importers:
       react-dom:
         specifier: ^19.2.6
         version: 19.2.6(react@19.2.6)
-      tailwindcss:
+      tailwindxss:
         specifier: workspace:^
         version: link:../../packages/tailwindcss
     devDependencies:
@@ -4572,19 +4572,15 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
-  '@tailwindcss/aspect-ratio@0.4.2(tailwindcss@packages+tailwindcss)':
-    dependencies:
-      tailwindcss: link:packages/tailwindcss
+  '@tailwindcss/aspect-ratio@0.4.2': {}
 
-  '@tailwindcss/forms@0.5.11(tailwindcss@packages+tailwindcss)':
+  '@tailwindcss/forms@0.5.11':
     dependencies:
       mini-svg-data-uri: 1.4.4
-      tailwindcss: link:packages/tailwindcss
 
-  '@tailwindcss/typography@0.5.20(tailwindcss@packages+tailwindcss)':
+  '@tailwindcss/typography@0.5.20':
     dependencies:
       postcss-selector-parser: 6.0.10
-      tailwindcss: link:packages/tailwindcss
 
   '@turbo/darwin-64@2.10.8':
     optional: true

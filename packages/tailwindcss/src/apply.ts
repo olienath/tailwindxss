@@ -269,7 +269,7 @@ export function substituteAtApply(ast: AstNode[], designSystem: DesignSystem) {
             }
 
             // When the theme is empty, it means that no theme was loaded and
-            // `@import "tailwindcss"`, `@reference "app.css"` or similar is
+            // `@import "tailwindxss"`, `@reference "app.css"` or similar is
             // very likely missing.
             if (designSystem.theme.size === 0) {
               throw new Error(

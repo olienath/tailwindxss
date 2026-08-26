@@ -25,7 +25,7 @@ async function run({ input, candidates, options }: RunOptions) {
   let compiler = await compile(source.toString(), {
     from: 'input.css',
     async loadStylesheet(id, base) {
-      let resolvedPath = path.resolve(root, id === 'tailwindcss' ? 'index.css' : id)
+      let resolvedPath = path.resolve(root, id === 'tailwindxss' ? 'index.css' : id)
 
       return {
         path: path.relative(root, resolvedPath),
@@ -84,7 +84,7 @@ function toRawSourceMap(map: DecodedSourceMap): string {
 test('source maps trace back to @import location', async ({ expect }) => {
   let { sources, annotations } = await run({
     input: css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       .foo {
         @apply underline;

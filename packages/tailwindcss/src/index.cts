@@ -1,13 +1,13 @@
-import postcssPlugin, * as tailwindcss from './index.ts'
+import postcssPlugin, * as tailwindxss from './index.ts'
 
 // This file exists so that `index.ts` can be written one time but be
 // compatible with both CJS and ESM. Without it we get a `.default` export when
 // using `require` in CJS.
 
-for (let key in tailwindcss) {
+for (let key in tailwindxss) {
   if (key === 'default') continue
   // @ts-ignore
-  postcssPlugin[key] = tailwindcss[key]
+  postcssPlugin[key] = tailwindxss[key]
 }
 
 // @ts-ignore

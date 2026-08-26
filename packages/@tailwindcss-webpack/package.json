@@ -1,14 +1,14 @@
 {
-  "name": "@tailwindcss/webpack",
+  "name": "@tailwindxss/webpack",
   "version": "4.3.3",
   "description": "A webpack loader for Tailwind CSS v4.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tailwindlabs/tailwindcss.git",
+    "url": "https://github.com/olienath/tailwindxss.git",
     "directory": "packages/@tailwindcss-webpack"
   },
-  "bugs": "https://github.com/tailwindlabs/tailwindcss/issues",
+  "bugs": "https://github.com/olienath/tailwindxss/issues",
   "homepage": "https://tailwindcss.com",
   "scripts": {
     "build": "tsup-node",
@@ -32,9 +32,9 @@
   "types": "./dist/index.d.ts",
   "dependencies": {
     "@alloc/quick-lru": "^5.2.0",
-    "@tailwindcss/node": "workspace:*",
-    "@tailwindcss/oxide": "workspace:*",
-    "tailwindcss": "workspace:*"
+    "@tailwindxss/node": "workspace:*",
+    "@tailwindxss/oxide": "workspace:*",
+    "tailwindxss": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",

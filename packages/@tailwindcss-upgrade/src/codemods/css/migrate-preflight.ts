@@ -56,8 +56,8 @@ export function migratePreflight({
     let isTailwindRoot = false
     root.walkAtRules('import', (node) => {
       if (
-        /['"]tailwindcss['"]/.test(node.params) ||
-        /['"]tailwindcss\/preflight['"]/.test(node.params)
+        /['"]tailwindxss['"]/.test(node.params) ||
+        /['"]tailwindxss\/preflight['"]/.test(node.params)
       ) {
         isTailwindRoot = true
         return false
@@ -109,7 +109,7 @@ export function migratePreflight({
   }
 
   return {
-    postcssPlugin: '@tailwindcss/upgrade/migrate-preflight',
+    postcssPlugin: '@tailwindxss/upgrade/migrate-preflight',
     OnceExit: migrate,
   }
 }

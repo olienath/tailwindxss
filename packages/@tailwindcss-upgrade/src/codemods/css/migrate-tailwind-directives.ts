@@ -20,11 +20,11 @@ export function migrateTailwindDirectives(options: { newPrefix: string | null })
     root.walkAtRules((node) => {
       // Migrate legacy `@import "tailwindcss/tailwind.css"`
       if (node.name === 'import' && node.params.match(/^["']tailwindcss\/tailwind\.css["']$/)) {
-        node.params = node.params.replace('tailwindcss/tailwind.css', 'tailwindcss')
+        node.params = node.params.replace('tailwindcss/tailwind.css', 'tailwindxss')
       }
 
-      // Append any new prefix() param to existing `@import 'tailwindcss'` directives
-      if (node.name === 'import' && node.params.match(/^["']tailwindcss["']/)) {
+      // Append any new prefix() param to existing `@import 'tailwindxss'` directives
+      if (node.name === 'import' && node.params.match(/^["']tailwindxss["']/)) {
         node.params += prefixParams
       }
 
@@ -72,7 +72,7 @@ export function migrateTailwindDirectives(options: { newPrefix: string | null })
     if (baseNode !== null && utilitiesNode !== null) {
       if (!defaultImportNode) {
         findTargetNode(orderedNodes).before(
-          new AtRule({ name: 'import', params: `'tailwindcss'${prefixParams}` }),
+          new AtRule({ name: 'import', params: `'tailwindxss'${prefixParams}` }),
         )
       }
       baseNode?.remove()
@@ -83,20 +83,20 @@ export function migrateTailwindDirectives(options: { newPrefix: string | null })
     else if (utilitiesNode !== null) {
       if (!utilitiesImportNode) {
         findTargetNode(orderedNodes).before(
-          new AtRule({ name: 'import', params: "'tailwindcss/utilities' layer(utilities)" }),
+          new AtRule({ name: 'import', params: "'tailwindxss/utilities' layer(utilities)" }),
         )
       }
       utilitiesNode?.remove()
     } else if (baseNode !== null) {
       if (!themeImportNode) {
         findTargetNode(orderedNodes).before(
-          new AtRule({ name: 'import', params: `'tailwindcss/theme' layer(theme)${prefixParams}` }),
+          new AtRule({ name: 'import', params: `'tailwindxss/theme' layer(theme)${prefixParams}` }),
         )
       }
 
       if (!preflightImportNode) {
         findTargetNode(orderedNodes).before(
-          new AtRule({ name: 'import', params: "'tailwindcss/preflight' layer(base)" }),
+          new AtRule({ name: 'import', params: "'tailwindxss/preflight' layer(base)" }),
         )
       }
 
@@ -122,7 +122,7 @@ export function migrateTailwindDirectives(options: { newPrefix: string | null })
   }
 
   return {
-    postcssPlugin: '@tailwindcss/upgrade/migrate-tailwind-directives',
+    postcssPlugin: '@tailwindxss/upgrade/migrate-tailwind-directives',
     OnceExit: migrate,
   }
 }

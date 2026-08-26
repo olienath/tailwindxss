@@ -10,8 +10,8 @@ describe.each([['^5.3'], ['^6.0'], ['^7'], ['^8']])('Using Vite %s', (version) =
           {
             "type": "module",
             "dependencies": {
-              "@tailwindcss/vite": "workspace:^",
-              "tailwindcss": "workspace:^"
+              "@tailwindxss/vite": "workspace:^",
+              "tailwindxss": "workspace:^"
             },
             "devDependencies": {
               "vite": "${version}"
@@ -19,7 +19,7 @@ describe.each([['^5.3'], ['^6.0'], ['^7'], ['^8']])('Using Vite %s', (version) =
           }
         `,
         'vite.config.ts': ts`
-          import tailwindcss from '@tailwindcss/vite'
+          import tailwindxss from '@tailwindxss/vite'
           import { defineConfig } from 'vite'
 
           export default defineConfig({
@@ -27,7 +27,7 @@ describe.each([['^5.3'], ['^6.0'], ['^7'], ['^8']])('Using Vite %s', (version) =
               cssMinify: false,
               ssrEmitAssets: true,
             },
-            plugins: [tailwindcss()],
+            plugins: [tailwindxss()],
           })
         `,
         'index.html': html`
@@ -36,7 +36,7 @@ describe.each([['^5.3'], ['^6.0'], ['^7'], ['^8']])('Using Vite %s', (version) =
             <script type="module" src="./src/index.ts"></script>
           </body>
         `,
-        'src/index.css': css`@import 'tailwindcss';`,
+        'src/index.css': css`@import 'tailwindxss';`,
         'src/index.ts': ts`
           import './index.css'
 

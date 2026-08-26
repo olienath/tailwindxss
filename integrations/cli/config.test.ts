@@ -7,8 +7,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -27,13 +27,13 @@ test(
         }
       `,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.js';
       `,
     },
   },
   async ({ fs, exec }) => {
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css')
 
     await fs.expectFileToContain('dist/out.css', [
       //
@@ -49,8 +49,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -69,13 +69,13 @@ test(
         }
       `,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.mjs';
       `,
     },
   },
   async ({ fs, exec }) => {
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css')
 
     await fs.expectFileToContain('dist/out.css', [
       //
@@ -91,8 +91,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -111,13 +111,13 @@ test(
         } satisfies { theme: { extend: { colors: { primary: string } } } }
       `,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.ts';
       `,
     },
   },
   async ({ fs, exec }) => {
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css')
 
     await fs.expectFileToContain('dist/out.css', [
       //
@@ -126,7 +126,7 @@ test(
   },
 )
 
-// https://github.com/tailwindlabs/tailwindcss/issues/19706
+// https://github.com/olienath/tailwindxss/issues/19706
 test(
   'Config files (TS, valid types)',
   {
@@ -135,8 +135,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           },
           "devDependencies": {
             "typescript": "^5.9.3"
@@ -161,7 +161,7 @@ test(
         <div class="text-primary"></div>
       `,
       'tailwind.config.ts': ts`
-        import type { Config } from 'tailwindcss'
+        import type { Config } from 'tailwindxss'
 
         function defineConfig(config: Config): Config {
           return config
@@ -178,7 +178,7 @@ test(
         })
       `,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.ts';
       `,
     },
@@ -186,7 +186,7 @@ test(
   async ({ fs, exec }) => {
     // We expect that these commands don't crash:
     await exec('pnpm tsc -b')
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css')
 
     await fs.expectFileToContain('dist/out.css', [candidate`text-primary`])
   },
@@ -199,8 +199,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -221,14 +221,14 @@ test(
       `,
       'my-color.js': js`module.exports = 'blue'`,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.js';
       `,
     },
   },
   async ({ fs, spawn }) => {
     let process = await spawn(
-      'pnpm tailwindcss --input src/index.css --output dist/out.css --watch',
+      'pnpm tailwindxss --input src/index.css --output dist/out.css --watch',
     )
     await process.onStderr((m) => m.includes('Done in'))
 
@@ -255,8 +255,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -277,14 +277,14 @@ test(
       `,
       'my-color.mjs': js`export default 'blue'`,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.mjs';
       `,
     },
   },
   async ({ fs, spawn }) => {
     let process = await spawn(
-      'pnpm tailwindcss --input src/index.css --output dist/out.css --watch',
+      'pnpm tailwindxss --input src/index.css --output dist/out.css --watch',
     )
     await process.onStderr((m) => m.includes('Done in'))
 
@@ -311,8 +311,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -333,14 +333,14 @@ test(
       `,
       'my-color.ts': js`export default 'blue'`,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.ts';
       `,
     },
   },
   async ({ fs, spawn }) => {
     let process = await spawn(
-      'pnpm tailwindcss --input src/index.css --output dist/out.css --watch',
+      'pnpm tailwindxss --input src/index.css --output dist/out.css --watch',
     )
     await process.onStderr((m) => m.includes('Done in'))
 

@@ -404,7 +404,7 @@ mod tests {
         }
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/17334
+    // https://github.com/olienath/tailwindxss/issues/17334
     #[test]
     fn test_embedded_slim_extraction() {
         let input = r#"
@@ -451,7 +451,7 @@ mod tests {
         Ruby::test_extract_contains(input, vec!["z-1", "z-2", "z-3"]);
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/19728
+    // https://github.com/olienath/tailwindxss/issues/19728
     #[test]
     fn test_interpolated_expressions() {
         let input = r#"
@@ -465,7 +465,7 @@ mod tests {
         Ruby::test_extract_contains(input, vec!["w-100"]);
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/19239
+    // https://github.com/olienath/tailwindxss/issues/19239
     #[test]
     fn test_skip_comments() {
         let input = r#"
@@ -478,7 +478,7 @@ mod tests {
         Ruby::test_extract_exact(input, vec![]);
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/19481
+    // https://github.com/olienath/tailwindxss/issues/19481
     #[test]
     fn test_strict_locals() {
         // Strict locals are defined in a `<%# locals: … %>`, but the `#` looks like a comment

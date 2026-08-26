@@ -6,24 +6,24 @@ const variantConfig = {
     'postcss.config.js': js`
       module.exports = {
         plugins: {
-          tailwindcss: {},
+          tailwindxss: {},
         },
       }
     `,
   },
   ESM: {
     'postcss.config.mjs': js`
-      import tailwindcss from 'tailwindcss'
+      import tailwindxss from 'tailwindxss'
       export default {
-        plugins: [tailwindcss()],
+        plugins: [tailwindxss()],
       }
     `,
   },
   CJS: {
     'postcss.config.cjs': js`
-      let tailwindcss = require('tailwindcss')
+      let tailwindxss = require('tailwindxss')
       module.exports = {
-        plugins: [tailwindcss()],
+        plugins: [tailwindxss()],
       }
     `,
   },
@@ -31,7 +31,7 @@ const variantConfig = {
 
 describe.each(Object.keys(variantConfig))('%s', (variant) => {
   test(
-    `can not use \`tailwindcss\` as a postcss module`,
+    `can not use \`tailwindxss\` as a postcss module`,
     {
       fs: {
         ...variantConfig[variant],
@@ -40,18 +40,18 @@ describe.each(Object.keys(variantConfig))('%s', (variant) => {
             "dependencies": {
               "postcss": "^8",
               "postcss-cli": "^10",
-              "tailwindcss": "workspace:^"
+              "tailwindxss": "workspace:^"
             }
           }
         `,
-        'src/index.css': css`@import 'tailwindcss';`,
+        'src/index.css': css`@import 'tailwindxss';`,
       },
     },
     async ({ exec, expect }) => {
       await expect(
         exec('pnpm postcss src/index.css --output dist/out.css', undefined, { ignoreStdErr: true }),
       ).rejects.toThrow(
-        `It looks like you're trying to use \`tailwindcss\` directly as a PostCSS plugin. The PostCSS plugin has moved to a separate package, so to continue using Tailwind CSS with PostCSS you'll need to install \`@tailwindcss/postcss\` and update your PostCSS configuration.`,
+        `It looks like you're trying to use \`tailwindxss\` directly as a PostCSS plugin. The PostCSS plugin has moved to a separate package, so to continue using Tailwind CSS with PostCSS you'll need to install \`@tailwindxss/postcss\` and update your PostCSS configuration.`,
       )
     },
   )

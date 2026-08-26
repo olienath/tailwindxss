@@ -11,7 +11,7 @@ pub struct Rust;
 
 impl PreProcessor for Rust {
     fn process(&self, content: &[u8]) -> Vec<u8> {
-        // Leptos support: https://github.com/tailwindlabs/tailwindcss/pull/18093
+        // Leptos support: https://github.com/olienath/tailwindxss/pull/18093
         let replaced_content = content
             .replace(" class:", " class ")
             .replace("\tclass:", " class ")
@@ -155,7 +155,7 @@ mod tests {
         }
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/18984
+    // https://github.com/olienath/tailwindxss/issues/18984
     #[test]
     fn test_maud_template_extraction() {
         let input = r#"
@@ -220,7 +220,7 @@ mod tests {
         Rust::test(input, r#"html! { \x px-4 text-black {  } }"#);
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/20233
+    // https://github.com/olienath/tailwindxss/issues/20233
     #[test]
     fn test_maud_template_extraction_with_conditional_classes() {
         let input = r#"

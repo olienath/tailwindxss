@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { createInterface } from 'node:readline'
@@ -32,15 +32,15 @@ export interface RunCommandLineResult {
 }
 
 export function usage() {
-  return 'tailwindcss canonicalize [classes...]'
+  return 'tailwindxss canonicalize [classes...]'
 }
 
 function usageWithCss() {
-  return 'tailwindcss canonicalize --css input.css [classes...]'
+  return 'tailwindxss canonicalize --css input.css [classes...]'
 }
 
 function usageWithStream() {
-  return 'tailwindcss canonicalize --stream [--css input.css]'
+  return 'tailwindxss canonicalize --stream [--css input.css]'
 }
 
 export function options() {
@@ -48,7 +48,7 @@ export function options() {
     '--css': {
       type: 'string',
       description:
-        'CSS entry file used to load the Tailwind design system (defaults to `@import "tailwindcss";`)',
+        'CSS entry file used to load the Tailwind design system (defaults to `@import "tailwindxss";`)',
     },
     '--format': {
       type: 'string',
@@ -261,7 +261,7 @@ async function loadDesignSystem(cssFile: string | null, cwd: string) {
   if (cssFile === null) {
     return __unstable__loadDesignSystem(
       css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `,
       { base: cwd },
     )

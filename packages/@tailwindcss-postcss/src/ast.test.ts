@@ -13,7 +13,7 @@ it('should convert a PostCSS AST into a Tailwind CSS AST', () => {
 
     @layer foo, bar, baz;
 
-    @import 'tailwindcss';
+    @import 'tailwindxss';
 
     .foo {
       color: red;
@@ -39,7 +39,7 @@ it('should convert a PostCSS AST into a Tailwind CSS AST', () => {
   expect(toCss(transformedAst)).toMatchInlineSnapshot(`
     "@charset "UTF-8";
     @layer foo, bar, baz;
-    @import 'tailwindcss';
+    @import 'tailwindxss';
     .foo {
       color: red;
       &:hover {
@@ -63,7 +63,7 @@ it('should convert a Tailwind CSS AST into a PostCSS AST', () => {
 
     @layer foo, bar, baz;
 
-    @import 'tailwindcss';
+    @import 'tailwindxss';
 
     .foo {
       color: red;
@@ -89,7 +89,7 @@ it('should convert a Tailwind CSS AST into a PostCSS AST', () => {
   expect(transformedAst.toString()).toMatchInlineSnapshot(`
     "@charset "UTF-8";
     @layer foo, bar, baz;
-    @import 'tailwindcss';
+    @import 'tailwindxss';
     .foo {
         color: red;
         &:hover {

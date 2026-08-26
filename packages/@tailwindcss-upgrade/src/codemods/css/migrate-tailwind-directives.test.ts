@@ -16,28 +16,28 @@ function migrate(input: string, options: { newPrefix: string | null } = { newPre
     .then((result) => result.css)
 }
 
-it("should not migrate `@import 'tailwindcss'`", async () => {
+it("should not migrate `@import 'tailwindxss'`", async () => {
   expect(
     await migrate(css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
     `),
   ).toEqual(css`
-    @import 'tailwindcss';
+    @import 'tailwindxss';
   `)
 })
 
-it("should append a prefix to `@import 'tailwindcss'`", async () => {
+it("should append a prefix to `@import 'tailwindxss'`", async () => {
   expect(
     await migrate(
       css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `,
       {
         newPrefix: 'tw',
       },
     ),
   ).toEqual(css`
-    @import 'tailwindcss' prefix(tw);
+    @import 'tailwindxss' prefix(tw);
   `)
 })
 
@@ -47,7 +47,7 @@ it('should migrate the tailwind.css import', async () => {
       @import 'tailwindcss/tailwind.css';
     `),
   ).toEqual(css`
-    @import 'tailwindcss';
+    @import 'tailwindxss';
   `)
 })
 
@@ -62,7 +62,7 @@ it('should migrate the tailwind.css import with a prefix', async () => {
       },
     ),
   ).toEqual(css`
-    @import 'tailwindcss' prefix(tw);
+    @import 'tailwindxss' prefix(tw);
   `)
 })
 
@@ -74,7 +74,7 @@ it('should migrate the default @tailwind directives to a single import', async (
       @tailwind utilities;
     `),
   ).toEqual(css`
-    @import 'tailwindcss';
+    @import 'tailwindxss';
   `)
 })
 
@@ -91,7 +91,7 @@ it('should migrate the default @tailwind directives to a single import with a pr
       },
     ),
   ).toEqual(css`
-    @import 'tailwindcss' prefix(tw);
+    @import 'tailwindxss' prefix(tw);
   `)
 })
 
@@ -103,7 +103,7 @@ it('should migrate the default @tailwind directives as imports to a single impor
       @import 'tailwindcss/utilities';
     `),
   ).toEqual(css`
-    @import 'tailwindcss';
+    @import 'tailwindxss';
   `)
 })
 
@@ -137,7 +137,7 @@ it('should migrate the default @tailwind directives to a single import in a vali
        * License header
        */
 
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       html {
         color: red;
@@ -167,7 +167,7 @@ it('should migrate the default @tailwind directives as imports to a single impor
      * License header
      */
 
-    @import 'tailwindcss';
+    @import 'tailwindxss';
   `)
 })
 
@@ -184,7 +184,7 @@ it('should migrate the default @tailwind directives as imports to a single impor
       },
     ),
   ).toEqual(css`
-    @import 'tailwindcss' prefix(tw);
+    @import 'tailwindxss' prefix(tw);
   `)
 })
 
@@ -197,7 +197,7 @@ it.each([
       @tailwind utilities;
     `,
     css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
     `,
   ],
 
@@ -210,7 +210,7 @@ it.each([
       @tailwind components;
     `,
     css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
     `,
   ],
 
@@ -222,7 +222,7 @@ it.each([
       @tailwind utilities;
     `,
     css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
     `,
   ],
 
@@ -236,7 +236,7 @@ it.each([
     `,
     css`
       @layer theme, components, utilities, base;
-      @import 'tailwindcss';
+      @import 'tailwindxss';
     `,
   ],
   [
@@ -247,7 +247,7 @@ it.each([
     `,
     css`
       @layer theme, components, utilities, base;
-      @import 'tailwindcss';
+      @import 'tailwindxss';
     `,
   ],
   [
@@ -258,7 +258,7 @@ it.each([
     `,
     css`
       @layer theme, components, utilities, base;
-      @import 'tailwindcss';
+      @import 'tailwindxss';
     `,
   ],
 ])(
@@ -274,8 +274,8 @@ it('should migrate `@tailwind base` to theme and preflight imports', async () =>
       @tailwind base;
     `),
   ).toEqual(css`
-    @import 'tailwindcss/theme' layer(theme);
-    @import 'tailwindcss/preflight' layer(base);
+    @import 'tailwindxss/theme' layer(theme);
+    @import 'tailwindxss/preflight' layer(base);
   `)
 })
 
@@ -290,8 +290,8 @@ it('should migrate `@tailwind base` to theme and preflight imports with a prefix
       },
     ),
   ).toEqual(css`
-    @import 'tailwindcss/theme' layer(theme) prefix(tw);
-    @import 'tailwindcss/preflight' layer(base);
+    @import 'tailwindxss/theme' layer(theme) prefix(tw);
+    @import 'tailwindxss/preflight' layer(base);
   `)
 })
 
@@ -301,8 +301,8 @@ it('should migrate `@import "tailwindcss/base"` to theme and preflight imports',
       @import 'tailwindcss/base';
     `),
   ).toEqual(css`
-    @import 'tailwindcss/theme' layer(theme);
-    @import 'tailwindcss/preflight' layer(base);
+    @import 'tailwindxss/theme' layer(theme);
+    @import 'tailwindxss/preflight' layer(base);
   `)
 })
 
@@ -317,8 +317,8 @@ it('should migrate `@import "tailwindcss/base"` to theme and preflight imports w
       },
     ),
   ).toEqual(css`
-    @import 'tailwindcss/theme' layer(theme) prefix(tw);
-    @import 'tailwindcss/preflight' layer(base);
+    @import 'tailwindxss/theme' layer(theme) prefix(tw);
+    @import 'tailwindxss/preflight' layer(base);
   `)
 })
 
@@ -356,8 +356,8 @@ it('should not migrate existing imports using a custom layer', async () => {
 // in the full import as well. Alternatively, we could expand to:
 //
 // ```css
-// @import 'tailwindcss/theme' layer(theme);
-// @import 'tailwindcss/preflight' layer(base);
+// @import 'tailwindxss/theme' layer(theme);
+// @import 'tailwindxss/preflight' layer(base);
 // @import 'tailwindcss/utilities' layer(utilities);
 // ```
 it('should migrate `@tailwind base` and `@tailwind utilities` to a single import', async () => {
@@ -367,7 +367,7 @@ it('should migrate `@tailwind base` and `@tailwind utilities` to a single import
       @tailwind utilities;
     `),
   ).toEqual(css`
-    @import 'tailwindcss';
+    @import 'tailwindxss';
   `)
 })
 
@@ -383,7 +383,7 @@ it('should migrate `@tailwind base` and `@tailwind utilities` to a single import
       },
     ),
   ).toEqual(css`
-    @import 'tailwindcss' prefix(tw);
+    @import 'tailwindxss' prefix(tw);
   `)
 })
 

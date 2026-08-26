@@ -30,13 +30,13 @@ function resolveDebug(debug: typeof process.env.DEBUG) {
 
   let debuggers = debug.split(',').map((d) => d.split(':')[0])
 
-  // Ignoring tailwindcss
-  if (debuggers.includes('-tailwindcss')) {
+  // Ignoring tailwindxss
+  if (debuggers.includes('-tailwindxss')) {
     return false
   }
 
-  // Including tailwindcss
-  if (debuggers.includes('tailwindcss')) {
+  // Including tailwindxss
+  if (debuggers.includes('tailwindxss')) {
     return true
   }
 

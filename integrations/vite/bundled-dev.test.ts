@@ -4,7 +4,7 @@ import { candidate, css, html, json, retryAssertion, test, ts, txt, yaml } from 
 // Vite's experimental `bundledDev` mode invokes the `hotUpdate` hook without a
 // `server`, which used to crash the plugin on every file edit.
 //
-// - https://github.com/tailwindlabs/tailwindcss/issues/20378
+// - https://github.com/olienath/tailwindxss/issues/20378
 // - https://vite.dev/blog/announcing-vite8-1#experimental-bundled-dev-mode
 test(
   'dev mode (experimental `bundledDev`)',
@@ -20,8 +20,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "vite": "^8.1"
@@ -29,14 +29,14 @@ test(
         }
       `,
       'project-a/vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
           experimental: {
             bundledDev: true,
           },
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         })
       `,
       'project-a/index.html': html`
@@ -48,8 +48,8 @@ test(
         </body>
       `,
       'project-a/src/index.css': css`
-        @reference 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
         @source '../../project-b/src/**/*.html';
       `,
       'project-b/src/index.html': html`
@@ -79,7 +79,7 @@ test(
     process.onStderr((message) => {
       if (message.includes('vite:full-bundle-mode')) {
         if (!message.includes('INITIAL:')) watcherAlive = true
-      } else if (message.includes('@tailwindcss/vite')) {
+      } else if (message.includes('@tailwindxss/vite')) {
         pluginErrors.push(message)
       }
       return false

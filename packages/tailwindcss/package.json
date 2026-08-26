@@ -1,14 +1,14 @@
 {
-  "name": "tailwindcss",
+  "name": "tailwindxss",
   "version": "4.3.3",
   "description": "A utility-first CSS framework for rapidly building custom user interfaces.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tailwindlabs/tailwindcss.git",
+    "url": "https://github.com/olienath/tailwindxss.git",
     "directory": "packages/tailwindcss"
   },
-  "bugs": "https://github.com/tailwindlabs/tailwindcss/issues",
+  "bugs": "https://github.com/olienath/tailwindxss/issues",
   "homepage": "https://tailwindcss.com",
   "scripts": {
     "lint": "tsc --noEmit",
@@ -128,7 +128,7 @@
   ],
   "devDependencies": {
     "@jridgewell/remapping": "^2.3.5",
-    "@tailwindcss/oxide": "workspace:^",
+    "@tailwindxss/oxide": "workspace:^",
     "@types/node": "catalog:",
     "dedent": "catalog:",
     "lightningcss": "catalog:",

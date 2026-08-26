@@ -8,7 +8,7 @@ export function migrateThemeToVar({
   designSystem?: DesignSystem | null
 } = {}): Plugin {
   return {
-    postcssPlugin: '@tailwindcss/upgrade/migrate-theme-to-var',
+    postcssPlugin: '@tailwindxss/upgrade/migrate-theme-to-var',
     OnceExit(root) {
       if (!designSystem) return
       let convert = createConverter(designSystem, { prettyPrint: true })

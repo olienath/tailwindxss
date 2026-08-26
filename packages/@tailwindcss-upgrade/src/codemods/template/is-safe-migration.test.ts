@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import { describe, expect, test, vi } from 'vitest'
 import * as versions from '../../utils/version'
 import { migrateCandidate } from './migrate'
@@ -9,7 +9,7 @@ const css = String.raw
 describe('is-safe-migration', async () => {
   let designSystem = await __unstable__loadDesignSystem(
     css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       /* TODO(perf): Only here to speed up the tests */
       @theme {
@@ -58,7 +58,7 @@ describe('is-safe-migration', async () => {
     [`<Image placeholder={'blur'} src="/image.jpg" />`, 'blur'],
     [`<Image placeholder={blur} src="/image.jpg" />`, 'blur'],
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/17974
+    // https://github.com/olienath/tailwindxss/issues/17974
     ['<div v-if="!duration">', '!duration'],
     ['<div :active="!duration">', '!duration'],
     ['<div :active="!visible">', '!visible'],
@@ -78,7 +78,7 @@ describe('is-safe-migration', async () => {
     [`function foo({ before = false, outline = true })`, 'outline'],
     [`function foo({before=false,outline=true })`, 'outline'],
     [`function foo({outline=true })`, 'outline'],
-    // https://github.com/tailwindlabs/tailwindcss/issues/18675
+    // https://github.com/olienath/tailwindxss/issues/18675
     [
       // With default value
       `function foo({ size = "1.25rem", digit, outline = true, textClass = "", className = "" })`,

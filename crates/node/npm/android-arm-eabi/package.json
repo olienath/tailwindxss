@@ -1,9 +1,9 @@
 {
-  "name": "@tailwindcss/oxide-android-arm-eabi",
+  "name": "@tailwindxss/oxide-android-arm-eabi",
   "version": "4.3.3",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tailwindlabs/tailwindcss.git",
+    "url": "git+https://github.com/olienath/tailwindxss.git",
     "directory": "crates/node/npm/android-arm-eabi"
   },
   "os": [

@@ -1,7 +1,7 @@
 import { css, html, js, json, test } from '../utils'
 
 test(
-  '@tailwindcss/webpack loader (build)',
+  '@tailwindxss/webpack loader (build)',
   {
     fs: {
       'package.json': json`
@@ -13,8 +13,8 @@ test(
             "webpack": "^5",
             "webpack-cli": "^5",
             "mini-css-extract-plugin": "^2",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/webpack": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/webpack": "workspace:^"
           }
         }
       `,
@@ -30,7 +30,7 @@ test(
             rules: [
               {
                 test: /.css$/i,
-                use: [MiniCssExtractPlugin.loader, 'css-loader', '@tailwindcss/webpack'],
+                use: [MiniCssExtractPlugin.loader, 'css-loader', '@tailwindxss/webpack'],
               },
             ],
           },
@@ -41,8 +41,8 @@ test(
         <div class="flex"></div>
       `,
       'src/index.css': css`
-        @import 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
     },
   },
@@ -61,7 +61,7 @@ test(
 )
 
 test(
-  '@tailwindcss/webpack loader (watch)',
+  '@tailwindxss/webpack loader (watch)',
   {
     fs: {
       'package.json': json`
@@ -73,8 +73,8 @@ test(
             "webpack": "^5",
             "webpack-cli": "^5",
             "mini-css-extract-plugin": "^2",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/webpack": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/webpack": "workspace:^"
           }
         }
       `,
@@ -90,7 +90,7 @@ test(
             rules: [
               {
                 test: /.css$/i,
-                use: [MiniCssExtractPlugin.loader, 'css-loader', '@tailwindcss/webpack'],
+                use: [MiniCssExtractPlugin.loader, 'css-loader', '@tailwindxss/webpack'],
               },
             ],
           },
@@ -101,8 +101,8 @@ test(
         <div class="flex"></div>
       `,
       'src/index.css': css`
-        @import 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
     },
   },
@@ -143,7 +143,7 @@ test(
 )
 
 test(
-  '@tailwindcss/webpack loader with @apply',
+  '@tailwindxss/webpack loader with @apply',
   {
     fs: {
       'package.json': json`
@@ -155,8 +155,8 @@ test(
             "webpack": "^5",
             "webpack-cli": "^5",
             "mini-css-extract-plugin": "^2",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/webpack": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/webpack": "workspace:^"
           }
         }
       `,
@@ -172,7 +172,7 @@ test(
             rules: [
               {
                 test: /.css$/i,
-                use: [MiniCssExtractPlugin.loader, 'css-loader', '@tailwindcss/webpack'],
+                use: [MiniCssExtractPlugin.loader, 'css-loader', '@tailwindxss/webpack'],
               },
             ],
           },
@@ -180,7 +180,7 @@ test(
       `,
       'src/index.js': js`import './index.css'`,
       'src/index.css': css`
-        @import 'tailwindcss/theme';
+        @import 'tailwindxss/theme';
 
         .btn {
           @apply flex items-center px-4 py-2 rounded-md;
@@ -211,7 +211,7 @@ test(
 )
 
 test(
-  '@tailwindcss/webpack loader with optimization',
+  '@tailwindxss/webpack loader with optimization',
   {
     fs: {
       'package.json': json`
@@ -223,8 +223,8 @@ test(
             "webpack": "^5",
             "webpack-cli": "^5",
             "mini-css-extract-plugin": "^2",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/webpack": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/webpack": "workspace:^"
           }
         }
       `,
@@ -244,7 +244,7 @@ test(
                   MiniCssExtractPlugin.loader,
                   'css-loader',
                   {
-                    loader: '@tailwindcss/webpack',
+                    loader: '@tailwindxss/webpack',
                     options: {
                       optimize: true,
                     },
@@ -260,8 +260,8 @@ test(
         <div class="flex"></div>
       `,
       'src/index.css': css`
-        @import 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
     },
   },
@@ -278,7 +278,7 @@ test(
 )
 
 test(
-  '@tailwindcss/webpack loader with CSS @import',
+  '@tailwindxss/webpack loader with CSS @import',
   {
     fs: {
       'package.json': json`
@@ -290,8 +290,8 @@ test(
             "webpack": "^5",
             "webpack-cli": "^5",
             "mini-css-extract-plugin": "^2",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/webpack": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/webpack": "workspace:^"
           }
         }
       `,
@@ -307,7 +307,7 @@ test(
             rules: [
               {
                 test: /.css$/i,
-                use: [MiniCssExtractPlugin.loader, 'css-loader', '@tailwindcss/webpack'],
+                use: [MiniCssExtractPlugin.loader, 'css-loader', '@tailwindxss/webpack'],
               },
             ],
           },
@@ -319,8 +319,8 @@ test(
       `,
       'src/index.css': css`
         @import './custom.css';
-        @import 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
       'src/custom.css': css`
         /**/
@@ -351,7 +351,7 @@ test(
 )
 
 test(
-  '@tailwindcss/webpack loader with @plugin',
+  '@tailwindxss/webpack loader with @plugin',
   {
     fs: {
       'package.json': json`
@@ -363,8 +363,8 @@ test(
             "webpack": "^5",
             "webpack-cli": "^5",
             "mini-css-extract-plugin": "^2",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/webpack": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/webpack": "workspace:^"
           }
         }
       `,
@@ -380,7 +380,7 @@ test(
             rules: [
               {
                 test: /.css$/i,
-                use: [MiniCssExtractPlugin.loader, 'css-loader', '@tailwindcss/webpack'],
+                use: [MiniCssExtractPlugin.loader, 'css-loader', '@tailwindxss/webpack'],
               },
             ],
           },
@@ -391,7 +391,7 @@ test(
         <div class="custom-underline"></div>
       `,
       'src/index.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @plugin './plugin.js';
       `,
       'src/plugin.js': js`
@@ -420,7 +420,7 @@ test(
 )
 
 test(
-  '@tailwindcss/webpack loader isolates cache by resource including query',
+  '@tailwindxss/webpack loader isolates cache by resource including query',
   {
     fs: {
       'package.json': json`
@@ -432,8 +432,8 @@ test(
             "webpack": "^5",
             "webpack-cli": "^5",
             "mini-css-extract-plugin": "^2",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/webpack": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/webpack": "workspace:^"
           }
         }
       `,
@@ -458,7 +458,7 @@ test(
                 use: [
                   MiniCssExtractPlugin.loader,
                   'css-loader',
-                  '@tailwindcss/webpack',
+                  '@tailwindxss/webpack',
                   path.resolve(__dirname, 'query-loader.js'),
                 ],
               },
@@ -469,11 +469,11 @@ test(
       'query-loader.js': js`
         module.exports = function (source) {
           if (this.resourceQuery.includes('a')) {
-            return '@import "tailwindcss/utilities"; @utility only-a {color: var(--color-red-500);}'
+            return '@import "tailwindxss/utilities"; @utility only-a {color: var(--color-red-500);}'
           }
 
           if (this.resourceQuery.includes('b')) {
-            return '@import "tailwindcss/utilities"; @utility only-b {color: var(--color-blue-500);}'
+            return '@import "tailwindxss/utilities"; @utility only-b {color: var(--color-blue-500);}'
           }
 
           return source

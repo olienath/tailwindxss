@@ -25,7 +25,7 @@ test(
           "dependencies": {}
         }
       `,
-      'src/index.css': css` @import 'tailwindcss'; `,
+      'src/index.css': css` @import 'tailwindxss'; `,
     },
   },
   async ({ root, fs, exec }) => {
@@ -33,7 +33,7 @@ test(
       __dirname,
       `../../packages/@tailwindcss-standalone/dist/${STANDALONE_BINARY}`,
     )
-    let binary = IS_WINDOWS ? 'tailwindcss.exe' : 'tailwindcss'
+    let binary = IS_WINDOWS ? 'tailwindcss.exe' : 'tailwindxss'
     let localBinary = path.join(root, binary)
     await nodeFs.copyFile(sourceBinary, localBinary)
 
@@ -58,8 +58,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -71,8 +71,8 @@ test(
         <div class="aspect-w-16"></div>
       `,
       'src/index.css': css`
-        @reference 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
 
         @plugin '@tailwindcss/forms';
         @plugin '@tailwindcss/typography';
@@ -106,21 +106,21 @@ test(
         <div class="underline example1 example2 example3"></div>
       `,
       'src/index.css': css`
-        @import 'tailwindcss/theme' theme(reference);
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/theme' theme(reference);
+        @import 'tailwindxss/utilities';
         @plugin './plugin.js';
         @plugin './plugin.cjs';
         @plugin './plugin.ts';
       `,
       'src/plugin.js': js`
-        import plugin from 'tailwindcss/plugin'
+        import plugin from 'tailwindxss/plugin'
 
         // Make sure all available JS APIs can be imported and used
-        import * as tw from 'tailwindcss'
-        import colors from 'tailwindcss/colors'
-        import flattenColorPalette from 'tailwindcss/lib/util/flattenColorPalette'
-        import defaultTheme from 'tailwindcss/defaultTheme'
-        import * as pkg from 'tailwindcss/package.json'
+        import * as tw from 'tailwindxss'
+        import colors from 'tailwindxss/colors'
+        import flattenColorPalette from 'tailwindxss/lib/util/flattenColorPalette'
+        import defaultTheme from 'tailwindxss/defaultTheme'
+        import * as pkg from 'tailwindxss/package.json'
 
         export default plugin(function ({ addUtilities }) {
           addUtilities({
@@ -136,14 +136,14 @@ test(
         })
       `,
       'src/plugin.cjs': js`
-        const plugin = require('tailwindcss/plugin')
+        const plugin = require('tailwindxss/plugin')
 
         // Make sure all available JS APIs can be imported and used
-        const tw = require('tailwindcss')
-        const colors = require('tailwindcss/colors')
-        const flattenColorPalette = require('tailwindcss/lib/util/flattenColorPalette')
-        const defaultTheme = require('tailwindcss/defaultTheme')
-        const pkg = require('tailwindcss/package.json')
+        const tw = require('tailwindxss')
+        const colors = require('tailwindxss/colors')
+        const flattenColorPalette = require('tailwindxss/lib/util/flattenColorPalette')
+        const defaultTheme = require('tailwindxss/defaultTheme')
+        const pkg = require('tailwindxss/package.json')
 
         module.exports = plugin(function ({ addUtilities }) {
           addUtilities({
@@ -159,14 +159,14 @@ test(
         })
       `,
       'src/plugin.ts': ts`
-        import plugin from 'tailwindcss/plugin'
+        import plugin from 'tailwindxss/plugin'
 
         // Make sure all available JS APIs can be imported and used
-        import * as tw from 'tailwindcss'
-        import colors from 'tailwindcss/colors'
-        import flattenColorPalette from 'tailwindcss/lib/util/flattenColorPalette'
-        import defaultTheme from 'tailwindcss/defaultTheme'
-        import * as pkg from 'tailwindcss/package.json'
+        import * as tw from 'tailwindxss'
+        import colors from 'tailwindxss/colors'
+        import flattenColorPalette from 'tailwindxss/lib/util/flattenColorPalette'
+        import defaultTheme from 'tailwindxss/defaultTheme'
+        import * as pkg from 'tailwindxss/package.json'
 
         export interface PluginOptions {}
 

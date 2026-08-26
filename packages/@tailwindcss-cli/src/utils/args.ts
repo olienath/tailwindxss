@@ -36,8 +36,8 @@ type Types = {
 //
 // Command:
 // ```
-// ./tailwindcss -i input.css
-// ./tailwindcss --input input.css
+// ./tailwindxss -i input.css
+// ./tailwindxss --input input.css
 // ```
 //
 // Result type:

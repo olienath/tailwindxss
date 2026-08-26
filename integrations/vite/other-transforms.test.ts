@@ -9,8 +9,8 @@ function createSetup(transformer: 'postcss' | 'lightningcss') {
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             ${transformer === 'lightningcss' ? `"lightningcss": "^1",` : ''}
@@ -19,14 +19,14 @@ function createSetup(transformer: 'postcss' | 'lightningcss') {
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
           css: ${transformer === 'postcss' ? '{}' : "{ transformer: 'lightningcss' }"},
           build: { cssMinify: false },
           plugins: [
-            tailwindcss(),
+            tailwindxss(),
             {
               name: 'recolor',
               transform(code, id) {
@@ -47,8 +47,8 @@ function createSetup(transformer: 'postcss' | 'lightningcss') {
         </body>
       `,
       'src/index.css': css`
-        @reference 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
 
         .foo {
           color: red;
@@ -111,8 +111,8 @@ describe.each(['postcss', 'lightningcss'] as const)('%s', (transformer) => {
       await fs.write(
         'src/index.css',
         css`
-          @reference 'tailwindcss/theme';
-          @import 'tailwindcss/utilities';
+          @reference 'tailwindxss/theme';
+          @import 'tailwindxss/utilities';
 
           .foo {
             background-color: red;
@@ -155,8 +155,8 @@ describe.each(['postcss', 'lightningcss'] as const)('%s', (transformer) => {
       await fs.write(
         'src/index.css',
         css`
-          @reference 'tailwindcss/theme';
-          @import 'tailwindcss/utilities';
+          @reference 'tailwindxss/theme';
+          @import 'tailwindxss/utilities';
 
           .foo {
             background-color: red;

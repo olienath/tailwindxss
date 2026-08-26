@@ -10,8 +10,8 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           {
             "type": "module",
             "dependencies": {
-              "@tailwindcss/vite": "workspace:^",
-              "tailwindcss": "workspace:^"
+              "@tailwindxss/vite": "workspace:^",
+              "tailwindxss": "workspace:^"
             },
             "devDependencies": {
               ${transformer === 'lightningcss' ? `"lightningcss": "^1",` : ''}
@@ -20,13 +20,13 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           }
         `,
         'vite.config.ts': ts`
-          import tailwindcss from '@tailwindcss/vite'
+          import tailwindxss from '@tailwindxss/vite'
           import { defineConfig } from 'vite'
 
           export default defineConfig({
             css: ${transformer === 'postcss' ? '{}' : "{ transformer: 'lightningcss' }"},
             build: { cssMinify: false },
-            plugins: [tailwindcss()],
+            plugins: [tailwindxss()],
           })
         `,
         'index.html': html`
@@ -44,7 +44,7 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           root.innerText = 'Hello, world!'
         `,
         'src/component.module.css': css`
-          @import 'tailwindcss/utilities';
+          @import 'tailwindxss/utilities';
 
           .foo {
             @apply underline;

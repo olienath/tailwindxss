@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import { expect, test } from 'vitest'
 import { migrateAutomaticVarInjection } from './migrate-automatic-var-injection'
 
@@ -59,7 +59,7 @@ test.each([
   ['[view-timeline:--myTimeline]', '[view-timeline:--myTimeline]'],
   ['[position-try:--myAnchor]', '[position-try:--myAnchor]'],
 ])('%s => %s', async (candidate, result) => {
-  let designSystem = await __unstable__loadDesignSystem('@import "tailwindcss";', {
+  let designSystem = await __unstable__loadDesignSystem('@import "tailwindxss";', {
     base: __dirname,
   })
 

@@ -21,6 +21,6 @@ if (!process.versions.bun) {
   if (Module.registerHooks) {
     Module.registerHooks({ resolve: resolveSync })
   } else {
-    Module.register?.(pathToFileURL(require.resolve('@tailwindcss/node/esm-cache-loader')))
+    Module.register?.(pathToFileURL(require.resolve('@tailwindxss/node/esm-cache-loader')))
   }
 }

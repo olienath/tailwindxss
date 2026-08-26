@@ -35,7 +35,7 @@ test('Utilities can be marked with important', async () => {
     await run(
       ['underline', 'hover:line-through'],
       css`
-        @import 'tailwindcss/utilities' important;
+        @import 'tailwindxss/utilities' important;
       `,
       {
         loadStylesheet: async (_id: string, base: string) => ({

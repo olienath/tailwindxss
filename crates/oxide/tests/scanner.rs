@@ -591,7 +591,7 @@ mod scanner {
         assert_eq!(normalized_sources, vec!["**/*"]);
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/17569
+    // https://github.com/olienath/tailwindxss/issues/17569
     #[test]
     fn it_should_not_ignore_folders_that_end_with_a_binary_extension() {
         let ScanResult {
@@ -1970,7 +1970,7 @@ mod scanner {
         assert_eq!(files, vec!["src/bar.html", "src/foo.html"]);
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/20333
+    // https://github.com/olienath/tailwindxss/issues/20333
     #[test]
     fn it_should_combine_nested_and_root_restricted_sources() {
         // The restriction (`*`) added for the root-level file must not prevent walking into the
@@ -2436,7 +2436,7 @@ mod scanner {
 
     #[test]
     fn it_respects_gitignore_files_with_whitelist_patterns() {
-        // https://github.com/tailwindlabs/tailwindcss/discussions/20382
+        // https://github.com/olienath/tailwindxss/discussions/20382
         //
         // A `.gitignore` that ignores everything (`/*`) and then whitelists specific
         // directories and files using negated patterns.
@@ -3248,7 +3248,7 @@ mod scanner {
         ");
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/19844
+    // https://github.com/olienath/tailwindxss/issues/19844
     #[test]
     fn test_allow_explicit_sources_ignored_by_allow_list_gitignore() {
         let ScanResult {
@@ -3999,7 +3999,7 @@ mod scanner {
         ");
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/pull/20408
+    // https://github.com/olienath/tailwindxss/pull/20408
     #[test]
     fn test_resolving_globs_does_not_traverse_gitignored_directories() {
         let ScanResult {

@@ -8,8 +8,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "vite": "^7"
@@ -17,7 +17,7 @@ test(
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import path from 'node:path'
         import { defineConfig } from 'vite'
 
@@ -31,7 +31,7 @@ test(
               },
             },
           },
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         })
       `,
       'root1.html': html`
@@ -43,8 +43,8 @@ test(
         </body>
       `,
       'src/shared.css': css`
-        @reference 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
       'src/root1.css': css`
         @import './shared.css';
@@ -92,8 +92,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "vite": "^7"
@@ -101,13 +101,13 @@ test(
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import path from 'node:path'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
           build: { cssMinify: false },
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         })
       `,
       'root1.html': html`
@@ -119,8 +119,8 @@ test(
         </body>
       `,
       'src/shared.css': css`
-        @reference 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
       'src/root1.css': css`
         @import './shared.css';

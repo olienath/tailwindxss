@@ -12,23 +12,23 @@ import { css, js, json, test, yaml } from '../utils'
 let testFn = process.platform === 'linux' ? test : test.skip
 
 testFn(
-  '@tailwindcss/oxide-wasm32-wasi can be loaded into a Node.js process',
+  '@tailwindxss/oxide-wasm32-wasi can be loaded into a Node.js process',
   {
     fs: {
       'package.json': json`
         {
           "dependencies": {
-            "@tailwindcss/oxide-wasm32-wasi": "workspace:^"
+            "@tailwindxss/oxide-wasm32-wasi": "workspace:^"
           }
         }
       `,
-      'src/index.css': css`@import 'tailwindcss/utilities';`,
+      'src/index.css': css`@import 'tailwindxss/utilities';`,
       'src/index.js': js`
         const className = "content-['src/index.js']"
         module.exports = { className }
       `,
       'index.mjs': js`
-        import { Scanner } from '@tailwindcss/oxide-wasm32-wasi'
+        import { Scanner } from '@tailwindxss/oxide-wasm32-wasi'
         import { join, resolve } from 'node:path'
 
         let scanner = new Scanner({
@@ -59,18 +59,18 @@ testFn(
 )
 
 testFn(
-  '`@tailwindcss/oxide` falls back to the wasm build when no native binding is available',
+  '`@tailwindxss/oxide` falls back to the wasm build when no native binding is available',
   {
     fs: {
       'package.json': json`
         {
           "dependencies": {
-            "@tailwindcss/oxide": "workspace:^"
+            "@tailwindxss/oxide": "workspace:^"
           }
         }
       `,
       'pnpm-workspace.yaml': yaml`
-        # Trick pnpm in only supporting an architecture that @tailwindcss/oxide
+        # Trick pnpm in only supporting an architecture that @tailwindxss/oxide
         # doesn't support, and therefore should fallback to the wasm version.
         supportedArchitectures:
           os:
@@ -87,7 +87,7 @@ testFn(
         import { join } from 'node:path'
 
         let require = createRequire(import.meta.url)
-        let { Scanner } = require('@tailwindcss/oxide')
+        let { Scanner } = require('@tailwindxss/oxide')
 
         let loaded = Object.keys(require.cache)
 
@@ -116,7 +116,7 @@ testFn(
     // Since vitest runs under `pnpm run`, pnpm's bin shims export a NODE_PATH
     // that includes the repository's hidden hoist directory
     // (`node_modules/.pnpm/node_modules`), which links every workspace package,
-    // including all native `@tailwindcss/oxide-*` bindings.
+    // including all native `@tailwindxss/oxide-*` bindings.
     //
     // Node uses `NODE_PATH` exactly when the local `node_modules` lookup fails,
     // which would defeat the simulated unsupported platform, so clear it.
@@ -148,12 +148,12 @@ testFn(
       'package.json': json`
         {
           "dependencies": {
-            "@tailwindcss/oxide": "workspace:^"
+            "@tailwindxss/oxide": "workspace:^"
           }
         }
       `,
       'pnpm-workspace.yaml': yaml`
-        # Trick pnpm in only supporting an architecture that @tailwindcss/oxide
+        # Trick pnpm in only supporting an architecture that @tailwindxss/oxide
         # doesn't support, and therefore should fallback to the wasm version.
         supportedArchitectures:
           os:
@@ -194,7 +194,7 @@ testFn(
         import { join } from 'node:path'
 
         let require = createRequire(import.meta.url)
-        let { Scanner } = require('@tailwindcss/oxide')
+        let { Scanner } = require('@tailwindxss/oxide')
 
         let loaded = Object.keys(require.cache)
 

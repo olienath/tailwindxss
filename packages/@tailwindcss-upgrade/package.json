@@ -1,14 +1,14 @@
 {
-  "name": "@tailwindcss/upgrade",
+  "name": "@tailwindxss/upgrade",
   "version": "4.3.3",
   "description": "A utility-first CSS framework for rapidly building custom user interfaces.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tailwindlabs/tailwindcss.git",
+    "url": "https://github.com/olienath/tailwindxss.git",
     "directory": "packages/@tailwindcss-cli"
   },
-  "bugs": "https://github.com/tailwindlabs/tailwindcss/issues",
+  "bugs": "https://github.com/olienath/tailwindxss/issues",
   "homepage": "https://tailwindcss.com",
   "scripts": {
     "lint": "tsc --noEmit",
@@ -27,8 +27,8 @@
     "access": "public"
   },
   "dependencies": {
-    "@tailwindcss/node": "workspace:*",
-    "@tailwindcss/oxide": "workspace:*",
+    "@tailwindxss/node": "workspace:*",
+    "@tailwindxss/oxide": "workspace:*",
     "dedent": "catalog:",
     "enhanced-resolve": "catalog:",
     "globby": "^16.2.2",
@@ -40,7 +40,7 @@
     "postcss-selector-parser": "^7.1.4",
     "prettier": "catalog:",
     "semver": "^7.8.5",
-    "tailwindcss": "workspace:*",
+    "tailwindxss": "workspace:*",
     "tree-sitter": "^0.25.1",
     "tree-sitter-typescript": "^0.23.2"
   },

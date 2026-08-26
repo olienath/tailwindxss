@@ -6,9 +6,9 @@ import {
   Instrumentation,
   optimize as optimizeCss,
   Polyfills,
-} from '@tailwindcss/node'
-import { clearRequireCache } from '@tailwindcss/node/require-cache'
-import { Scanner } from '@tailwindcss/oxide'
+} from '@tailwindxss/node'
+import { clearRequireCache } from '@tailwindxss/node/require-cache'
+import { Scanner } from '@tailwindxss/oxide'
 import fs from 'node:fs'
 import path, { relative } from 'node:path'
 import type { AcceptedPlugin, PluginCreator, Postcss, Root } from 'postcss'
@@ -70,13 +70,13 @@ export type PluginOptions = {
   transformAssetUrls?: boolean
 }
 
-function tailwindcss(opts: PluginOptions = {}): AcceptedPlugin {
+function tailwindxss(opts: PluginOptions = {}): AcceptedPlugin {
   let base = opts.base ?? process.cwd()
   let optimize = opts.optimize ?? process.env.NODE_ENV === 'production'
   let shouldRewriteUrls = opts.transformAssetUrls ?? true
 
   return {
-    postcssPlugin: '@tailwindcss/postcss',
+    postcssPlugin: '@tailwindxss/postcss',
     plugins: [
       // We need to handle the case where `postcss-import` might have run before
       // the Tailwind CSS plugin is run. In this case, we need to manually fix
@@ -84,14 +84,14 @@ function tailwindcss(opts: PluginOptions = {}): AcceptedPlugin {
       fixRelativePathsPlugin(),
 
       {
-        postcssPlugin: 'tailwindcss',
+        postcssPlugin: 'tailwindxss',
         async Once(root, { result, postcss }) {
           using I = new Instrumentation()
 
           let inputFile = result.opts.from ?? ''
           let isCSSModuleFile = inputFile.endsWith('.module.css')
 
-          DEBUG && I.start(`[@tailwindcss/postcss] ${relative(base, inputFile)}`)
+          DEBUG && I.start(`[@tailwindxss/postcss] ${relative(base, inputFile)}`)
 
           // Bail out early if this is guaranteed to be a non-Tailwind CSS file.
           {
@@ -169,7 +169,7 @@ function tailwindcss(opts: PluginOptions = {}): AcceptedPlugin {
               for (let file of context.fullRebuildPaths) {
                 result.messages.push({
                   type: 'dependency',
-                  plugin: '@tailwindcss/postcss',
+                  plugin: '@tailwindxss/postcss',
                   file: path.resolve(file),
                   parent: result.opts.from,
                 })
@@ -259,7 +259,7 @@ function tailwindcss(opts: PluginOptions = {}): AcceptedPlugin {
                 }
                 result.messages.push({
                   type: 'dependency',
-                  plugin: '@tailwindcss/postcss',
+                  plugin: '@tailwindxss/postcss',
                   file: absolutePath,
                   parent: result.opts.from,
                 })
@@ -279,14 +279,14 @@ function tailwindcss(opts: PluginOptions = {}): AcceptedPlugin {
                 if (pattern === '') {
                   result.messages.push({
                     type: 'dependency',
-                    plugin: '@tailwindcss/postcss',
+                    plugin: '@tailwindxss/postcss',
                     file: path.resolve(globBase),
                     parent: result.opts.from,
                   })
                 } else {
                   result.messages.push({
                     type: 'dir-dependency',
-                    plugin: '@tailwindcss/postcss',
+                    plugin: '@tailwindxss/postcss',
                     dir: path.resolve(globBase),
                     glob: pattern,
                     parent: result.opts.from,
@@ -342,7 +342,7 @@ function tailwindcss(opts: PluginOptions = {}): AcceptedPlugin {
             root.raws.indent = '  '
             DEBUG && I.end('Update PostCSS AST')
 
-            DEBUG && I.end(`[@tailwindcss/postcss] ${relative(base, inputFile)}`)
+            DEBUG && I.end(`[@tailwindxss/postcss] ${relative(base, inputFile)}`)
           } catch (error) {
             // An error requires a full rebuild to fix
             context.compiler = null
@@ -352,7 +352,7 @@ function tailwindcss(opts: PluginOptions = {}): AcceptedPlugin {
             for (let file of context.fullRebuildPaths) {
               result.messages.push({
                 type: 'dependency',
-                plugin: '@tailwindcss/postcss',
+                plugin: '@tailwindxss/postcss',
                 file: path.resolve(file),
                 parent: result.opts.from,
               })
@@ -374,4 +374,4 @@ function tailwindcss(opts: PluginOptions = {}): AcceptedPlugin {
   }
 }
 
-export default Object.assign(tailwindcss, { postcss: true }) as PluginCreator<PluginOptions>
+export default Object.assign(tailwindxss, { postcss: true }) as PluginCreator<PluginOptions>

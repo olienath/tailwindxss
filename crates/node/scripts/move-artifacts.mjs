@@ -4,15 +4,15 @@ import url from 'node:url'
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
 let root = path.resolve(__dirname, '..')
-const tailwindcssOxideRoot = path.join(root)
+const tailwindxssOxideRoot = path.join(root)
 
 // Move napi artifacts into sub packages
-for (let file of await fs.readdir(tailwindcssOxideRoot)) {
+for (let file of await fs.readdir(tailwindxssOxideRoot)) {
   if (file.startsWith('tailwindcss-oxide.') && file.endsWith('.node')) {
     let target = file.split('.')[1]
     await fs.cp(
-      path.join(tailwindcssOxideRoot, file),
-      path.join(tailwindcssOxideRoot, 'npm', target, file),
+      path.join(tailwindxssOxideRoot, file),
+      path.join(tailwindxssOxideRoot, 'npm', target, file),
     )
     console.log(`Moved ${file} to npm/${target}`)
   }
@@ -27,11 +27,11 @@ let wasmArtifacts = {
   'wasi-worker-browser.mjs': 'wasi-worker-browser.mjs',
   'wasi-worker.mjs': 'wasi-worker.mjs',
 }
-for (let file of await fs.readdir(tailwindcssOxideRoot)) {
+for (let file of await fs.readdir(tailwindxssOxideRoot)) {
   if (!wasmArtifacts[file]) continue
   await fs.cp(
-    path.join(tailwindcssOxideRoot, file),
-    path.join(tailwindcssOxideRoot, 'npm', 'wasm32-wasi', wasmArtifacts[file]),
+    path.join(tailwindxssOxideRoot, file),
+    path.join(tailwindxssOxideRoot, 'npm', 'wasm32-wasi', wasmArtifacts[file]),
   )
   console.log(`Moved ${file} to npm/wasm32-wasi`)
 }

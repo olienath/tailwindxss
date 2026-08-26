@@ -9,7 +9,7 @@ export const UI = {
   indent: 2,
 }
 export function header() {
-  return `${pc.italic(pc.bold(pc.blue('\u2248')))} tailwindcss ${pc.blue(`v${getVersion()}`)}`
+  return `${pc.italic(pc.bold(pc.blue('\u2248')))} tailwindxss ${pc.blue(`v${getVersion()}`)}`
 }
 
 export function highlight(file: string) {
@@ -99,6 +99,6 @@ function getVersion(): string {
   if (typeof globalThis.__tw_version === 'string') {
     return globalThis.__tw_version
   }
-  let { version } = JSON.parse(fs.readFileSync(resolve('tailwindcss/package.json'), 'utf-8'))
+  let { version } = JSON.parse(fs.readFileSync(resolve('tailwindxss/package.json'), 'utf-8'))
   return version
 }

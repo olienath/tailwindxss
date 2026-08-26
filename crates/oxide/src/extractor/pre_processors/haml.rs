@@ -499,7 +499,7 @@ mod tests {
         );
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/20386
+    // https://github.com/olienath/tailwindxss/issues/20386
     #[test]
     fn test_embedded_ruby_percent_w_delimiters() {
         for (input, expected) in [
@@ -574,7 +574,7 @@ mod tests {
         );
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/pull/17051#issuecomment-2711181352
+    // https://github.com/olienath/tailwindxss/pull/17051#issuecomment-2711181352
     #[test]
     fn test_haml_full_file_17051() {
         let actual = Haml::extract_annotated(include_bytes!("./test-fixtures/haml/src-17051.haml"));
@@ -583,7 +583,7 @@ mod tests {
         assert_eq!(actual.replace("\r\n", "\n"), expected.replace("\r\n", "\n"));
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/17813
+    // https://github.com/olienath/tailwindxss/issues/17813
     #[test]
     fn test_haml_full_file_17813() {
         let actual = Haml::extract_annotated(include_bytes!("./test-fixtures/haml/src-17813.haml"));
@@ -602,7 +602,7 @@ mod tests {
         Haml::test_extract_contains(input, vec!["flex", "items-center"]);
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/17379#issuecomment-2910108646
+    // https://github.com/olienath/tailwindxss/issues/17379#issuecomment-2910108646
     #[test]
     fn test_crash_missing_newline() {
         // The empty `""` will introduce a newline

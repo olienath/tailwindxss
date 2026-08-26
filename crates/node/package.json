@@ -1,16 +1,16 @@
 {
-  "name": "@tailwindcss/oxide",
+  "name": "@tailwindxss/oxide",
   "version": "4.3.3",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tailwindlabs/tailwindcss.git",
+    "url": "git+https://github.com/olienath/tailwindxss.git",
     "directory": "crates/node"
   },
   "main": "index.js",
   "types": "index.d.ts",
   "napi": {
     "binaryName": "tailwindcss-oxide",
-    "packageName": "@tailwindcss/oxide",
+    "packageName": "@tailwindxss/oxide",
     "targets": [
       "armv7-linux-androideabi",
       "aarch64-linux-android",
@@ -61,17 +61,17 @@
     "version": "napi version"
   },
   "optionalDependencies": {
-    "@tailwindcss/oxide-android-arm64": "workspace:*",
-    "@tailwindcss/oxide-darwin-arm64": "workspace:*",
-    "@tailwindcss/oxide-darwin-x64": "workspace:*",
-    "@tailwindcss/oxide-freebsd-x64": "workspace:*",
-    "@tailwindcss/oxide-linux-arm-gnueabihf": "workspace:*",
-    "@tailwindcss/oxide-linux-arm64-gnu": "workspace:*",
-    "@tailwindcss/oxide-linux-arm64-musl": "workspace:*",
-    "@tailwindcss/oxide-linux-x64-gnu": "workspace:*",
-    "@tailwindcss/oxide-linux-x64-musl": "workspace:*",
-    "@tailwindcss/oxide-wasm32-wasi": "workspace:*",
-    "@tailwindcss/oxide-win32-arm64-msvc": "workspace:*",
-    "@tailwindcss/oxide-win32-x64-msvc": "workspace:*"
+    "@tailwindxss/oxide-android-arm64": "workspace:*",
+    "@tailwindxss/oxide-darwin-arm64": "workspace:*",
+    "@tailwindxss/oxide-darwin-x64": "workspace:*",
+    "@tailwindxss/oxide-freebsd-x64": "workspace:*",
+    "@tailwindxss/oxide-linux-arm-gnueabihf": "workspace:*",
+    "@tailwindxss/oxide-linux-arm64-gnu": "workspace:*",
+    "@tailwindxss/oxide-linux-arm64-musl": "workspace:*",
+    "@tailwindxss/oxide-linux-x64-gnu": "workspace:*",
+    "@tailwindxss/oxide-linux-x64-musl": "workspace:*",
+    "@tailwindxss/oxide-wasm32-wasi": "workspace:*",
+    "@tailwindxss/oxide-win32-arm64-msvc": "workspace:*",
+    "@tailwindxss/oxide-win32-x64-msvc": "workspace:*"
   }
 }

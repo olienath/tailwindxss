@@ -12,8 +12,8 @@ test(
           },
           "devDependencies": {
             "@preact/preset-vite": "^2",
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^",
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^",
             "vite": "^8"
           }
         }
@@ -22,12 +22,12 @@ test(
         import fs from 'node:fs'
         import path from 'node:path'
         import preact from '@preact/preset-vite'
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
           plugins: [
-            tailwindcss(),
+            tailwindxss(),
             preact(),
             {
               // Log all HMR payloads to a file so the test can assert on them
@@ -76,7 +76,7 @@ test(
           )
         }
       `,
-      'src/index.css': css`@import 'tailwindcss';`,
+      'src/index.css': css`@import 'tailwindxss';`,
     },
   },
   async ({ fs, spawn, expect }) => {
@@ -134,7 +134,7 @@ test(
     // up because the file is a watch dependency of the CSS root, so the CSS
     // hot-updates through Vite's regular pipeline.
     //
-    // https://github.com/tailwindlabs/tailwindcss/issues/20411
+    // https://github.com/olienath/tailwindxss/issues/20411
     {
       await fs.write(
         'package.json',
@@ -147,8 +147,8 @@ test(
             },
             "devDependencies": {
               "@preact/preset-vite": "^2",
-              "@tailwindcss/vite": "workspace:^",
-              "tailwindcss": "workspace:^",
+              "@tailwindxss/vite": "workspace:^",
+              "tailwindxss": "workspace:^",
               "vite": "^8"
             }
           }

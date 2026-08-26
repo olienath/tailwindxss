@@ -9,20 +9,20 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
       'postcss.config.js': js`
         module.exports = {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
       'src/index.css': css`
-        @reference 'tailwindcss';
+        @reference 'tailwindxss';
         @import './dir-1/bar.css';
         @import './dir-1/dir-2/baz.css';
         @import './dir-1/dir-2/vector.css';
@@ -82,22 +82,22 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
       'postcss.config.js': js`
         module.exports = {
           plugins: {
-            '@tailwindcss/postcss': {
+            '@tailwindxss/postcss': {
               transformAssetUrls: false,
             },
           },
         }
       `,
       'src/index.css': css`
-        @reference 'tailwindcss';
+        @reference 'tailwindxss';
         @import './dir-1/bar.css';
         @import './dir-1/dir-2/baz.css';
         @import './dir-1/dir-2/vector.css';

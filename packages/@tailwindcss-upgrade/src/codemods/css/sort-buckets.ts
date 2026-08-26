@@ -144,7 +144,7 @@ export function sortBuckets(): Plugin {
   }
 
   return {
-    postcssPlugin: '@tailwindcss/upgrade/sort-buckets',
+    postcssPlugin: '@tailwindxss/upgrade/sort-buckets',
     OnceExit: migrate,
   }
 }

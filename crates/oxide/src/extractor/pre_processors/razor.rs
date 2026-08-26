@@ -25,7 +25,7 @@ mod tests {
         Razor::test_extract_contains(input, vec!["@sm:text-red-500"]);
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/17424
+    // https://github.com/olienath/tailwindxss/issues/17424
     #[test]
     fn test_razor_syntax_with() {
         let (input, expected) = (

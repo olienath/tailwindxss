@@ -9,11 +9,11 @@ test(
           "type": "module",
           "dependencies": {
             "svelte": "^5",
-            "tailwindcss": "workspace:^"
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "@sveltejs/vite-plugin-svelte": "^5",
-            "@tailwindcss/vite": "workspace:^",
+            "@tailwindxss/vite": "workspace:^",
             "vite": "^7"
           }
         }
@@ -21,14 +21,14 @@ test(
       'vite.config.ts': ts`
         import { defineConfig } from 'vite'
         import { svelte, vitePreprocess } from '@sveltejs/vite-plugin-svelte'
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
 
         export default defineConfig({
           plugins: [
             svelte({
               preprocess: [vitePreprocess()],
             }),
-            tailwindcss(),
+            tailwindxss(),
           ],
         })
       `,
@@ -47,7 +47,7 @@ test(
           target: document.body,
         })
       `,
-      'src/index.css': css`@import 'tailwindcss';`,
+      'src/index.css': css`@import 'tailwindxss';`,
       'src/App.svelte': html`
         <script>
           import './index.css'
@@ -58,7 +58,7 @@ test(
 
         <style>
           @import './other.css';
-          @reference 'tailwindcss';
+          @reference 'tailwindxss';
         </style>
       `,
       'src/other.css': css`
@@ -120,11 +120,11 @@ test(
           "type": "module",
           "dependencies": {
             "svelte": "^5",
-            "tailwindcss": "workspace:^"
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "@sveltejs/vite-plugin-svelte": "^5",
-            "@tailwindcss/vite": "workspace:^",
+            "@tailwindxss/vite": "workspace:^",
             "vite": "^7"
           }
         }
@@ -132,14 +132,14 @@ test(
       'vite.config.ts': ts`
         import { defineConfig } from 'vite'
         import { svelte, vitePreprocess } from '@sveltejs/vite-plugin-svelte'
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
 
         export default defineConfig({
           plugins: [
             svelte({
               preprocess: [vitePreprocess()],
             }),
-            tailwindcss(),
+            tailwindxss(),
           ],
         })
       `,
@@ -168,10 +168,10 @@ test(
 
         <style>
           @import './other.css';
-          @reference 'tailwindcss';
+          @reference 'tailwindxss';
         </style>
       `,
-      'src/index.css': css` @import 'tailwindcss'; `,
+      'src/index.css': css` @import 'tailwindxss'; `,
       'src/other.css': css`
         .local {
           @apply text-red-500;

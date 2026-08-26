@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem, compileAst } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem, compileAst } from '@tailwindxss/node'
 import * as fsSync from 'node:fs'
 import * as fs from 'node:fs/promises'
 import * as path from 'node:path'

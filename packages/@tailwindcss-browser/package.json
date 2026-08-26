@@ -1,5 +1,5 @@
 {
-  "name": "@tailwindcss/browser",
+  "name": "@tailwindxss/browser",
   "version": "4.3.3",
   "description": "A utility-first CSS framework for rapidly building custom user interfaces.",
   "license": "MIT",
@@ -7,10 +7,10 @@
   "browser": "./dist/index.global.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tailwindlabs/tailwindcss.git",
+    "url": "https://github.com/olienath/tailwindxss.git",
     "directory": "packages/@tailwindcss-browser"
   },
-  "bugs": "https://github.com/tailwindlabs/tailwindcss/issues",
+  "bugs": "https://github.com/olienath/tailwindxss/issues",
   "homepage": "https://tailwindcss.com",
   "scripts": {
     "lint": "tsc --noEmit",
@@ -32,6 +32,6 @@
   "devDependencies": {
     "h3": "^1.15.11",
     "listhen": "^1.10.1",
-    "tailwindcss": "workspace:*"
+    "tailwindxss": "workspace:*"
   }
 }

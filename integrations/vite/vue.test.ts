@@ -10,11 +10,11 @@ test(
           "type": "module",
           "dependencies": {
             "vue": "^3.4.37",
-            "tailwindcss": "workspace:^"
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "@vitejs/plugin-vue": "^5.1.2",
-            "@tailwindcss/vite": "workspace:^",
+            "@tailwindxss/vite": "workspace:^",
             "vite": "^7"
           }
         }
@@ -22,10 +22,10 @@ test(
       'vite.config.ts': ts`
         import { defineConfig } from 'vite'
         import vue from '@vitejs/plugin-vue'
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
 
         export default defineConfig({
-          plugins: [vue(), tailwindcss()],
+          plugins: [vue(), tailwindxss()],
         })
       `,
       'index.html': html`
@@ -45,13 +45,13 @@ test(
       `,
       'src/App.vue': html`
         <style>
-          @import 'tailwindcss';
+          @import 'tailwindxss';
           .foo {
             @apply text-red-500;
           }
         </style>
         <style scoped>
-          @import 'tailwindcss' reference;
+          @import 'tailwindxss' reference;
           :deep(.bar) {
             color: red;
           }
@@ -114,11 +114,11 @@ test(
             "type": "module",
             "dependencies": {
               "vue": "^3.4.37",
-              "tailwindcss": "workspace:^"
+              "tailwindxss": "workspace:^"
             },
             "devDependencies": {
               "@vitejs/plugin-vue": "^5.1.2",
-              "@tailwindcss/vite": "workspace:^",
+              "@tailwindxss/vite": "workspace:^",
               "vite": "^7"
             }
           }
@@ -126,10 +126,10 @@ test(
         'vite.config.ts': ts`
           import { defineConfig } from 'vite'
           import vue from '@vitejs/plugin-vue'
-          import tailwindcss from '@tailwindcss/vite'
+          import tailwindxss from '@tailwindxss/vite'
 
           export default defineConfig({
-            plugins: [vue(), tailwindcss()],
+            plugins: [vue(), tailwindxss()],
           })
         `,
         'index.html': html`
@@ -141,7 +141,7 @@ test(
             </body>
           </html>
         `,
-        'src/main.css': css`@import 'tailwindcss';`,
+        'src/main.css': css`@import 'tailwindxss';`,
         'src/main.ts': ts`
           import { createApp } from 'vue'
           import './main.css'
@@ -186,11 +186,11 @@ test(
           "type": "module",
           "dependencies": {
             "vue": "^3.4.37",
-            "tailwindcss": "workspace:^"
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "@vitejs/plugin-vue": "^5.1.2",
-            "@tailwindcss/vite": "workspace:^",
+            "@tailwindxss/vite": "workspace:^",
             "vite": "^7"
           }
         }
@@ -198,10 +198,10 @@ test(
       'vite.config.ts': ts`
         import { defineConfig } from 'vite'
         import vue from '@vitejs/plugin-vue'
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
 
         export default defineConfig({
-          plugins: [vue(), tailwindcss()],
+          plugins: [vue(), tailwindxss()],
         })
       `,
       'index.html': html`
@@ -243,13 +243,13 @@ test(
           stripVTControlCharacters(error.message.replace(/\r?\n/g, '\n')),
         ) ?? []
       expect(message.trim()).toMatchInlineSnapshot(
-        `"[@tailwindcss/vite:generate:build] Cannot apply unknown utility class \`text-red-500\`. Are you using CSS modules or similar and missing \`@reference\`? https://tailwindcss.com/docs/functions-and-directives#reference-directive"`,
+        `"[@tailwindxss/vite:generate:build] Cannot apply unknown utility class \`text-red-500\`. Are you using CSS modules or similar and missing \`@reference\`? https://tailwindcss.com/docs/functions-and-directives#reference-directive"`,
       )
     }
   },
 )
 
-// https://github.com/tailwindlabs/tailwindcss/issues/20320
+// https://github.com/olienath/tailwindxss/issues/20320
 test(
   'editing a scanned `.vue` file that is not loaded as a module does not trigger a full reload',
   {
@@ -259,11 +259,11 @@ test(
           "type": "module",
           "dependencies": {
             "vue": "^3.4.37",
-            "tailwindcss": "workspace:^"
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "@vitejs/plugin-vue": "^6",
-            "@tailwindcss/vite": "workspace:^",
+            "@tailwindxss/vite": "workspace:^",
             "vite": "^8"
           }
         }
@@ -273,12 +273,12 @@ test(
         import path from 'node:path'
         import { defineConfig } from 'vite'
         import vue from '@vitejs/plugin-vue'
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
 
         export default defineConfig({
           plugins: [
             vue(),
-            tailwindcss(),
+            tailwindxss(),
             {
               // Log update and full-reload HMR payloads to a file so the
               // test can assert on them. Custom events are not logged
@@ -315,7 +315,7 @@ test(
           </body>
         </html>
       `,
-      'src/index.css': css`@import 'tailwindcss';`,
+      'src/index.css': css`@import 'tailwindxss';`,
       'src/main.ts': ts`
         import { createApp } from 'vue'
         import App from './App.vue'

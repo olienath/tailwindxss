@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import { expect, test, vi } from 'vitest'
 import * as versions from '../../utils/version'
 import { migrateCamelcaseInNamedValue } from './migrate-camelcase-in-named-value'
@@ -16,7 +16,7 @@ test.each([
   ['hover:text-red/superOpaque', 'hover:text-red/super-opaque'],
   ['hover:text-superRed/superOpaque', 'hover:text-super-red/super-opaque'],
 ])('%s => %s', async (candidate, result) => {
-  let designSystem = await __unstable__loadDesignSystem('@import "tailwindcss";', {
+  let designSystem = await __unstable__loadDesignSystem('@import "tailwindxss";', {
     base: __dirname,
   })
 

@@ -196,7 +196,7 @@ test('JS theme functions do not use the prefix', async () => {
 
 test('a prefix can be configured via @import theme(…)', async () => {
   let input = css`
-    @import 'tailwindcss/theme' theme(reference prefix(tw));
+    @import 'tailwindxss/theme' theme(reference prefix(tw));
     @tailwind utilities;
 
     @utility custom {
@@ -253,7 +253,7 @@ test('a prefix can be configured via @import theme(…)', async () => {
 
 test('a prefix can be configured via @import prefix(…)', async () => {
   let input = css`
-    @import 'tailwindcss' prefix(tw);
+    @import 'tailwindxss' prefix(tw);
 
     @utility custom {
       color: red;

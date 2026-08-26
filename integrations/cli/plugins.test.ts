@@ -8,8 +8,8 @@ test(
         {
           "dependencies": {
             "@tailwindcss/typography": "^0.5.14",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -23,13 +23,13 @@ test(
         </div>
       `,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @plugin '@tailwindcss/typography';
       `,
     },
   },
   async ({ fs, exec, expect }) => {
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css')
 
     // Verify that `prose-stone` is defined before `prose-invert`
     {
@@ -56,8 +56,8 @@ test(
         {
           "dependencies": {
             "@tailwindcss/typography": "^0.5.14",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -71,7 +71,7 @@ test(
         </div>
       `,
       'src/index.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @theme {
           --breakpoint-sm: 640px;
         }
@@ -100,7 +100,7 @@ test(
     },
   },
   async ({ fs, exec, expect }) => {
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css')
 
     // We don't want to see `@variant` in the output
     let contents = await fs.read('dist/out.css')
@@ -130,8 +130,8 @@ test(
         {
           "dependencies": {
             "@tailwindcss/forms": "^0.5.7",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -140,13 +140,13 @@ test(
         <textarea class="form-textarea"></textarea>
       `,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @plugin '@tailwindcss/forms';
       `,
     },
   },
   async ({ fs, exec }) => {
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css')
 
     await fs.expectFileToContain('dist/out.css', [
       //
@@ -168,8 +168,8 @@ test(
         {
           "dependencies": {
             "@tailwindcss/forms": "^0.5.7",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -178,7 +178,7 @@ test(
         <textarea class="form-textarea"></textarea>
       `,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @plugin '@tailwindcss/forms' {
           strategy: base;
         }
@@ -186,7 +186,7 @@ test(
     },
   },
   async ({ fs, exec }) => {
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css')
 
     await fs.expectFileToContain('dist/out.css', [
       //
@@ -213,8 +213,8 @@ test(
         {
           "dependencies": {
             "@tailwindcss/aspect-ratio": "^0.4.2",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -229,13 +229,13 @@ test(
         </div>
       `,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @plugin '@tailwindcss/aspect-ratio';
       `,
     },
   },
   async ({ fs, exec }) => {
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css')
 
     await fs.expectFileToContain('dist/out.css', [
       //
@@ -246,15 +246,15 @@ test(
 )
 
 test(
-  'builds the `tailwindcss-animate` plugin utilities',
+  'builds the `tailwindxss-animate` plugin utilities',
   {
     fs: {
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss-animate": "^1.0.7",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss-animate": "^1.0.7",
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -262,13 +262,13 @@ test(
         <div class="animate-in fade-in zoom-in duration-350"></div>
       `,
       'src/index.css': css`
-        @import 'tailwindcss';
-        @plugin 'tailwindcss-animate';
+        @import 'tailwindxss';
+        @plugin 'tailwindxss-animate';
       `,
     },
   },
   async ({ fs, exec }) => {
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css')
 
     await fs.expectFileToContain('dist/out.css', [
       candidate`animate-in`,
@@ -282,7 +282,7 @@ test(
   },
 )
 
-// https://github.com/tailwindlabs/tailwindcss/issues/15844
+// https://github.com/olienath/tailwindxss/issues/15844
 test(
   'builds CSS with a custom plugin compiled from TypeScript',
   {
@@ -291,8 +291,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/cli": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/cli": "workspace:^"
           },
           "devDependencies": {
             "typescript": "^5.7.2"
@@ -318,11 +318,11 @@ test(
         <div class="test-red"></div>
       `,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @plugin '../.build/plugin.js';
       `,
       'src/plugin.ts': ts`
-        import plugin from 'tailwindcss/plugin'
+        import plugin from 'tailwindxss/plugin'
 
         export const typedPlugin = plugin(() => {
           return ({ matchComponents }) => {
@@ -361,7 +361,7 @@ test(
   async ({ fs, exec }) => {
     // We expect that these commands don't crash:
     await exec('pnpm tsc -b')
-    await exec('pnpm tailwindcss --input src/index.css --output dist/out.css')
+    await exec('pnpm tailwindxss --input src/index.css --output dist/out.css')
 
     await fs.expectFileToContain('dist/out.css', [candidate`test-red`])
   },

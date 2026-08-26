@@ -9,18 +9,18 @@ test(
           "type": "module",
           "dependencies": {
             "astro": "^4.15.2",
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           }
         }
       `,
       'astro.config.mjs': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'astro/config'
 
         // https://astro.build/config
         export default defineConfig({
-          vite: { plugins: [tailwindcss()] },
+          vite: { plugins: [tailwindxss()] },
           build: { inlineStylesheets: 'never' },
         })
       `,
@@ -28,7 +28,7 @@ test(
        <div class="underline">Hello, world!</div>
 
         <style is:global>
-          @import 'tailwindcss';
+          @import 'tailwindxss';
         </style>
       `,
     },
@@ -58,7 +58,7 @@ test(
           <div class="underline font-bold">Hello, world!</div>
 
           <style is:global>
-            @import 'tailwindcss';
+            @import 'tailwindxss';
           </style>
       `,
       )
@@ -82,19 +82,19 @@ test(
             "react": "^19",
             "react-dom": "^19",
             "@astrojs/react": "^4",
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           }
         }
       `,
       'astro.config.mjs': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import react from '@astrojs/react'
         import { defineConfig } from 'astro/config'
 
         // https://astro.build/config
         export default defineConfig({
-          vite: { plugins: [tailwindcss()] },
+          vite: { plugins: [tailwindxss()] },
           integrations: [react()],
           build: { inlineStylesheets: 'never' },
         })
@@ -110,7 +110,7 @@ test(
         <ClientOnly client:only="react" />
 
         <style is:global>
-          @import 'tailwindcss';
+          @import 'tailwindxss';
         </style>
       `,
       'src/pages/client-only.jsx': js`
@@ -130,7 +130,7 @@ test(
   },
 )
 
-// https://github.com/tailwindlabs/tailwindcss/issues/19677
+// https://github.com/olienath/tailwindxss/issues/19677
 test(
   'import aliases should work in <style> blocks',
   {
@@ -140,18 +140,18 @@ test(
           "type": "module",
           "dependencies": {
             "astro": "^5",
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           }
         }
       `,
       'astro.config.mjs': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'astro/config'
 
         // https://astro.build/config
         export default defineConfig({
-          vite: { plugins: [tailwindcss()] },
+          vite: { plugins: [tailwindxss()] },
         })
       `,
       'tsconfig.json': json`
@@ -187,7 +187,7 @@ test(
           </body>
         </html>
       `,
-      'src/styles/global.css': css`@import 'tailwindcss';`,
+      'src/styles/global.css': css`@import 'tailwindxss';`,
     },
   },
   async ({ fs, exec, expect }) => {

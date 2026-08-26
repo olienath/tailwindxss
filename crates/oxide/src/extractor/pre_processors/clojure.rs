@@ -302,7 +302,7 @@ mod tests {
         Clojure::test_extract_contains(input, vec!["hover:flex", "px-1.5"]);
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/17760
+    // https://github.com/olienath/tailwindxss/issues/17760
     #[test]
     fn test_extraction_of_classes_with_dots() {
         let input = r#"
@@ -312,7 +312,7 @@ mod tests {
         Clojure::test_extract_contains(input, vec!["flex", "gap-1.5", "p-1"]);
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/18336
+    // https://github.com/olienath/tailwindxss/issues/18336
     #[test]
     fn test_extraction_of_pseudoclasses_from_keywords() {
         let input = r#"
@@ -337,7 +337,7 @@ mod tests {
         );
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/18344
+    // https://github.com/olienath/tailwindxss/issues/18344
     #[test]
     fn test_noninterference_of_parens_on_keywords() {
         let input = r#"
@@ -351,7 +351,7 @@ mod tests {
         );
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/18882
+    // https://github.com/olienath/tailwindxss/issues/18882
     #[test]
     fn test_extract_from_symbol_list() {
         let input = r#"
@@ -360,7 +360,7 @@ mod tests {
         "#;
         Clojure::test_extract_contains(input, vec!["z-1", "z-2", "z-3", "z-4"]);
 
-        // https://github.com/tailwindlabs/tailwindcss/pull/18345#issuecomment-3253403847
+        // https://github.com/olienath/tailwindxss/pull/18345#issuecomment-3253403847
         let input = r#"
             (def hl-class-names '[ring ring-blue-500])
 

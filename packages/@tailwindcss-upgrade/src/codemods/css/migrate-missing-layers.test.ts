@@ -19,9 +19,9 @@ function migrate(input: string) {
 it('should not migrate already migrated `@import` at-rules', async () => {
   expect(
     await migrate(css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
     `),
-  ).toMatchInlineSnapshot(`"@import 'tailwindcss';"`)
+  ).toMatchInlineSnapshot(`"@import 'tailwindxss';"`)
 })
 
 it('should add missing `layer(…)` to imported files', async () => {

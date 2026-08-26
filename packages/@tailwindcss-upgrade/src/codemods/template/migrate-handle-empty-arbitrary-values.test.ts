@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import { expect, test, vi } from 'vitest'
 import * as versions from '../../utils/version'
 import { migrateEmptyArbitraryValues } from './migrate-handle-empty-arbitrary-values'
@@ -12,7 +12,7 @@ test.each([
   ['peer-[]:flex', 'peer-[&]:flex'],
   ['peer-[]/name:flex', 'peer-[&]/name:flex'],
 ])('%s => %s (%#)', async (candidate, result) => {
-  let designSystem = await __unstable__loadDesignSystem('@import "tailwindcss";', {
+  let designSystem = await __unstable__loadDesignSystem('@import "tailwindxss";', {
     base: __dirname,
   })
 
@@ -26,7 +26,7 @@ test.each([
   ['peer-[]:tw-flex', 'tw:peer-[&]:flex'],
   ['peer-[]/name:tw-flex', 'tw:peer-[&]/name:flex'],
 ])('%s => %s (%#)', async (candidate, result) => {
-  let designSystem = await __unstable__loadDesignSystem('@import "tailwindcss" prefix(tw);', {
+  let designSystem = await __unstable__loadDesignSystem('@import "tailwindxss" prefix(tw);', {
     base: __dirname,
   })
 

@@ -1,4 +1,4 @@
-import { Scanner } from '@tailwindcss/oxide'
+import { Scanner } from '@tailwindxss/oxide'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -468,7 +468,7 @@ function canMigrateConfig(unresolvedConfig: Config, source: string): boolean {
 
 const ALLOWED_THEME_KEYS = [
   ...Object.keys(defaultTheme),
-  // Used by @tailwindcss/container-queries
+  // Used by @tailwindxss/container-queries
   'containers',
 ]
 function onlyAllowedThemeValues(theme: ThemeConfig): boolean {

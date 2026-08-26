@@ -1,14 +1,14 @@
 {
-  "name": "@tailwindcss/postcss",
+  "name": "@tailwindxss/postcss",
   "version": "4.3.3",
   "description": "PostCSS plugin for Tailwind CSS, a utility-first CSS framework for rapidly building custom user interfaces",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tailwindlabs/tailwindcss.git",
+    "url": "https://github.com/olienath/tailwindxss.git",
     "directory": "packages/@tailwindcss-postcss"
   },
-  "bugs": "https://github.com/tailwindlabs/tailwindcss/issues",
+  "bugs": "https://github.com/olienath/tailwindxss/issues",
   "homepage": "https://tailwindcss.com",
   "scripts": {
     "lint": "tsc --noEmit",
@@ -36,10 +36,10 @@
   },
   "dependencies": {
     "@alloc/quick-lru": "^5.2.0",
-    "@tailwindcss/node": "workspace:*",
-    "@tailwindcss/oxide": "workspace:*",
+    "@tailwindxss/node": "workspace:*",
+    "@tailwindxss/oxide": "workspace:*",
     "postcss": "catalog:",
-    "tailwindcss": "workspace:*"
+    "tailwindxss": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",

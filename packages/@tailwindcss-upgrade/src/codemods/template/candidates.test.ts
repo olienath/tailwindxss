@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import { expect, test } from 'vitest'
 import { spliceChangesIntoString } from '../../utils/splice-changes-into-string'
 import { extractRawCandidates } from './candidates'
@@ -11,7 +11,7 @@ test('extracts candidates with positions from a template', async () => {
       <button class="bg-blue-500 text-white">My button</button>
     </div>
   `
-  let designSystem = await __unstable__loadDesignSystem('@import "tailwindcss";', {
+  let designSystem = await __unstable__loadDesignSystem('@import "tailwindxss";', {
     base: __dirname,
   })
 
@@ -57,7 +57,7 @@ test('replaces the right positions for a candidate', async () => {
     <div class="bg-blue-500" />
   `
 
-  let designSystem = await __unstable__loadDesignSystem('@import "tailwindcss";', {
+  let designSystem = await __unstable__loadDesignSystem('@import "tailwindxss";', {
     base: __dirname,
   })
 

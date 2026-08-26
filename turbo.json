@@ -2,7 +2,7 @@
   "$schema": "https://v2-10-8.turborepo.dev/schema.json",
   "ui": "tui",
   "tasks": {
-    "@tailwindcss/oxide#build": {
+    "@tailwindxss/oxide#build": {
       "dependsOn": ["^build"],
       "outputs": ["./index.d.ts", "./index.js", "./*.node"],
       "inputs": [
@@ -17,7 +17,7 @@
         "../package.json"
       ]
     },
-    "@tailwindcss/oxide#dev": {
+    "@tailwindxss/oxide#dev": {
       "dependsOn": ["^dev"],
       "outputs": ["./index.d.ts", "./index.js", "./*.node"],
       "inputs": [

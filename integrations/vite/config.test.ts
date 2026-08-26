@@ -8,8 +8,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "vite": "^7"
@@ -17,12 +17,12 @@ test(
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
           build: { cssMinify: false },
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         })
       `,
       'index.html': html`
@@ -45,7 +45,7 @@ test(
         }
       `,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.cjs';
       `,
     },
@@ -72,8 +72,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "vite": "^7"
@@ -81,12 +81,12 @@ test(
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
           build: { cssMinify: false },
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         })
       `,
       'index.html': html`
@@ -109,7 +109,7 @@ test(
         }
       `,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.js';
       `,
     },
@@ -136,8 +136,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "vite": "^7"
@@ -145,12 +145,12 @@ test(
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
           build: { cssMinify: false },
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         })
       `,
       'index.html': html`
@@ -175,7 +175,7 @@ test(
       `,
       'my-color.cjs': js`module.exports = 'blue'`,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.cjs';
       `,
     },
@@ -215,8 +215,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "vite": "^7"
@@ -224,12 +224,12 @@ test(
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
           build: { cssMinify: false },
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         })
       `,
       'index.html': html`
@@ -254,7 +254,7 @@ test(
       `,
       'my-color.mjs': js`export default 'blue'`,
       'src/index.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.mjs';
       `,
     },

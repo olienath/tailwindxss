@@ -476,7 +476,7 @@ async function parseCss(
 
         // Handle `@media theme(…)`
         //
-        // We support `@import "tailwindcss" theme(reference)` as a way to
+        // We support `@import "tailwindxss" theme(reference)` as a way to
         // import an external theme file as a reference, which becomes `@media
         // theme(reference) { … }` when the `@import` is processed.
         else if (param.startsWith('theme(')) {
@@ -504,7 +504,7 @@ async function parseCss(
 
         // Handle `@media prefix(…)`
         //
-        // We support `@import "tailwindcss" prefix(ident)` as a way to
+        // We support `@import "tailwindxss" prefix(ident)` as a way to
         // configure a theme prefix for variables and utilities.
         else if (param.startsWith('prefix(')) {
           let prefix = param.slice(7, -1)
@@ -724,7 +724,7 @@ export async function compileAst(
     await parseCss(input, opts)
 
   if (process.env.NODE_ENV !== 'test') {
-    ast.unshift(comment(`! tailwindcss v${version} | MIT License | https://tailwindcss.com `))
+    ast.unshift(comment(`! tailwindxss v${version} | MIT License | https://tailwindcss.com `))
   }
 
   // Track all invalid candidates
@@ -866,6 +866,6 @@ export async function __unstable__loadDesignSystem(css: string, opts: CompileOpt
 
 export default function postcssPluginWarning() {
   throw new Error(
-    `It looks like you're trying to use \`tailwindcss\` directly as a PostCSS plugin. The PostCSS plugin has moved to a separate package, so to continue using Tailwind CSS with PostCSS you'll need to install \`@tailwindcss/postcss\` and update your PostCSS configuration.`,
+    `It looks like you're trying to use \`tailwindxss\` directly as a PostCSS plugin. The PostCSS plugin has moved to a separate package, so to continue using Tailwind CSS with PostCSS you'll need to install \`@tailwindxss/postcss\` and update your PostCSS configuration.`,
   )
 }

@@ -17,10 +17,10 @@ const SETUP = {
       {
         "type": "module",
         "dependencies": {
-          "@tailwindcss/vite": "workspace:^",
+          "@tailwindxss/vite": "workspace:^",
           "nuxt": "3.16.0",
           "nitropack": "2.11.0",
-          "tailwindcss": "workspace:^",
+          "tailwindxss": "workspace:^",
           "vue": "latest"
         }
       }
@@ -31,12 +31,12 @@ const SETUP = {
         nuxi: 3.28.0
     `,
     'nuxt.config.ts': ts`
-      import tailwindcss from '@tailwindcss/vite'
+      import tailwindxss from '@tailwindxss/vite'
 
       // https://nuxt.com/docs/api/configuration/nuxt-config
       export default defineNuxtConfig({
         vite: {
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         },
 
         css: ['~/assets/css/main.css'],
@@ -49,7 +49,7 @@ const SETUP = {
         <div class="underline">Hello world!</div>
       </template>
       `,
-    'assets/css/main.css': css`@import 'tailwindcss';`,
+    'assets/css/main.css': css`@import 'tailwindxss';`,
   },
 }
 

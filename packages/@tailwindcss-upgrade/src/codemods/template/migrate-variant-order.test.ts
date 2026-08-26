@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import dedent from 'dedent'
 import { expect, test, vi } from 'vitest'
 import * as versions from '../../utils/version'
@@ -28,7 +28,7 @@ test.each([
   ['data-[a]:data-[b]:flex', 'data-[a]:data-[b]:flex'],
 
   // Handles pseudo-elements that cannot have anything after them
-  // c.f. https://github.com/tailwindlabs/tailwindcss/pull/13478/files#diff-7779a0eebf6b980dd3abd63b39729b3023cf9a31c91594f5a25ea020b066e1c0
+  // c.f. https://github.com/olienath/tailwindxss/pull/13478/files#diff-7779a0eebf6b980dd3abd63b39729b3023cf9a31c91594f5a25ea020b066e1c0
   ['dark:before:flex', 'dark:before:flex'],
   ['before:dark:flex', 'dark:before:flex'],
 
@@ -51,7 +51,7 @@ test.each([
   ],
   ['hover:[@supports(display:grid)]:flex', '[@supports(display:grid)]:hover:flex'],
 ])('%s => %s', async (candidate, result) => {
-  let designSystem = await __unstable__loadDesignSystem('@import "tailwindcss";', {
+  let designSystem = await __unstable__loadDesignSystem('@import "tailwindxss";', {
     base: __dirname,
   })
 
@@ -61,7 +61,7 @@ test.each([
 test('it works with custom variants', async () => {
   let designSystem = await __unstable__loadDesignSystem(
     css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
       @custom-variant atrule {
         @media (print) {
           @slot;

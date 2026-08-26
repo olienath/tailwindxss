@@ -10,7 +10,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -53,10 +53,10 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           },
           "devDependencies": {
-            "@tailwindcss/cli": "workspace:^"
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -125,7 +125,7 @@ test(
       <div class="outline-solid"></div>
 
       --- ./src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       /*
         The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -154,11 +154,11 @@ test(
     let packageJsonContent = await fs.read('package.json')
     let packageJson = JSON.parse(packageJsonContent)
     expect(packageJson.dependencies).toMatchObject({
-      tailwindcss: expect.stringMatching(/^\^4/),
+      tailwindxss: expect.stringMatching(/^\^4/),
     })
 
     // Ensure the v4 project compiles correctly
-    await exec('pnpm exec tailwindcss --input src/input.css --output dist/out.css')
+    await exec('pnpm exec tailwindxss --input src/input.css --output dist/out.css')
 
     await fs.expectFileToContain('dist/out.css', [
       candidate`flex!`,
@@ -179,7 +179,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -232,7 +232,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -276,7 +276,7 @@ test(
       ></div>
 
       --- ./src/input.css ---
-      @import 'tailwindcss' prefix(tw);
+      @import 'tailwindxss' prefix(tw);
 
       /*
         The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -312,13 +312,13 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.js': js`module.exports = {}`,
       'src/index.css': css`
-        @import 'tailwindcss/tailwind.css';
+        @import 'tailwindxss/tailwind.css';
 
         .a {
           @apply flex;
@@ -340,7 +340,7 @@ test(
     expect(await fs.dumpFiles('./src/**/*.css')).toMatchInlineSnapshot(`
       "
       --- ./src/index.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       /*
         The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -384,7 +384,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -412,7 +412,7 @@ test(
     expect(await fs.dumpFiles('./src/**/*.css')).toMatchInlineSnapshot(`
       "
       --- ./src/index.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       /*
         The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -456,13 +456,13 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.js': js`module.exports = {}`,
       'src/index.css': css`
-        @import 'tailwindcss/tailwind.css';
+        @import 'tailwindxss/tailwind.css';
 
         @layer components {
           .btn {
@@ -489,7 +489,7 @@ test(
     expect(await fs.dumpFiles('./src/**/*.css')).toMatchInlineSnapshot(`
       "
       --- ./src/index.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       /*
         The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -533,7 +533,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -598,7 +598,7 @@ test(
       @import './mix.css' layer(base);
       @import './mix.utilities.css';
 
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       /*
         The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -664,7 +664,7 @@ test(
             "postcss-import": "^16",
             "autoprefixer": "^10",
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -678,8 +678,8 @@ test(
         module.exports = {
           plugins: {
             'postcss-import': {},
-            'tailwindcss/nesting': 'postcss-nesting',
-            tailwindcss: {},
+            'tailwindxss/nesting': 'postcss-nesting',
+            tailwindxss: {},
             autoprefixer: {},
           },
         }
@@ -702,12 +702,12 @@ test(
       js`
         module.exports = {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
     )
-    await fs.expectFileToContain('src/index.css', css`@import 'tailwindcss';`)
+    await fs.expectFileToContain('src/index.css', css`@import 'tailwindxss';`)
     await fs.expectFileToContain(
       'src/index.html',
       // prettier-ignore
@@ -719,18 +719,18 @@ test(
     let packageJsonContent = await fs.read('package.json')
     let packageJson = JSON.parse(packageJsonContent)
     expect(packageJson.dependencies).toMatchObject({
-      tailwindcss: expect.stringMatching(/^\^4/),
+      tailwindxss: expect.stringMatching(/^\^4/),
     })
     expect(packageJson.dependencies).not.toHaveProperty('autoprefixer')
     expect(packageJson.dependencies).not.toHaveProperty('postcss-import')
     expect(packageJson.dependencies).toMatchObject({
-      '@tailwindcss/postcss': expect.stringMatching(/^\^4/),
+      '@tailwindxss/postcss': expect.stringMatching(/^\^4/),
     })
   },
 )
 
 test(
-  '`@tailwindcss/postcss` should be installed in dependencies when `tailwindcss` exists in dependencies',
+  '`@tailwindxss/postcss` should be installed in dependencies when `tailwindxss` exists in dependencies',
   {
     fs: {
       'package.json': json`
@@ -738,7 +738,7 @@ test(
           "dependencies": {
             "postcss": "^8",
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -751,7 +751,7 @@ test(
       'postcss.config.js': js`
         module.exports = {
           plugins: {
-            tailwindcss: {},
+            tailwindxss: {},
           },
         }
       `,
@@ -771,13 +771,13 @@ test(
     let packageJsonContent = await fs.read('package.json')
     let packageJson = JSON.parse(packageJsonContent)
     expect(packageJson.dependencies).toMatchObject({
-      '@tailwindcss/postcss': expect.stringMatching(/^\^4/),
+      '@tailwindxss/postcss': expect.stringMatching(/^\^4/),
     })
   },
 )
 
 test(
-  '`@tailwindcss/postcss` should be installed in devDependencies when `tailwindcss` exists in dev dependencies',
+  '`@tailwindxss/postcss` should be installed in devDependencies when `tailwindxss` exists in dev dependencies',
   {
     fs: {
       'package.json': json`
@@ -785,7 +785,7 @@ test(
           "devDependencies": {
             "postcss": "^8",
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -798,7 +798,7 @@ test(
       'postcss.config.js': js`
         module.exports = {
           plugins: {
-            tailwindcss: {},
+            tailwindxss: {},
           },
         }
       `,
@@ -818,7 +818,7 @@ test(
     let packageJsonContent = await fs.read('package.json')
     let packageJson = JSON.parse(packageJsonContent)
     expect(packageJson.devDependencies).toMatchObject({
-      '@tailwindcss/postcss': expect.stringMatching(/^\^4/),
+      '@tailwindxss/postcss': expect.stringMatching(/^\^4/),
     })
   },
 )
@@ -836,13 +836,13 @@ test(
             "postcss-import": "^16",
             "autoprefixer": "^10",
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           },
           "postcss": {
             "plugins": {
               "postcss-import": {},
-              "tailwindcss/nesting": "postcss-nesting",
-              "tailwindcss": {},
+              "tailwindxss/nesting": "postcss-nesting",
+              "tailwindxss": {},
               "autoprefixer": {}
             }
           }
@@ -867,7 +867,7 @@ test(
   async ({ exec, fs, expect }) => {
     await exec('pnpm exec upgrade')
 
-    await fs.expectFileToContain('src/index.css', css`@import 'tailwindcss';`)
+    await fs.expectFileToContain('src/index.css', css`@import 'tailwindxss';`)
     await fs.expectFileToContain(
       'src/index.html',
       // prettier-ignore
@@ -881,18 +881,18 @@ test(
     expect(packageJson.postcss).toMatchInlineSnapshot(`
       {
         "plugins": {
-          "@tailwindcss/postcss": {},
+          "@tailwindxss/postcss": {},
         },
       }
     `)
 
     expect(packageJson.dependencies).toMatchObject({
-      tailwindcss: expect.stringMatching(/^\^4/),
+      tailwindxss: expect.stringMatching(/^\^4/),
     })
     expect(packageJson.dependencies).not.toHaveProperty('autoprefixer')
     expect(packageJson.dependencies).not.toHaveProperty('postcss-import')
     expect(packageJson.dependencies).toMatchObject({
-      '@tailwindcss/postcss': expect.stringMatching(/^\^4/),
+      '@tailwindxss/postcss': expect.stringMatching(/^\^4/),
     })
   },
 )
@@ -910,7 +910,7 @@ test(
             "postcss-import": "^16",
             "autoprefixer": "^10",
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -918,8 +918,8 @@ test(
         {
           "plugins": {
             "postcss-import": {},
-            "tailwindcss/nesting": "postcss-nesting",
-            "tailwindcss": {},
+            "tailwindxss/nesting": "postcss-nesting",
+            "tailwindxss": {},
             "autoprefixer": {}
           }
         }
@@ -943,7 +943,7 @@ test(
   async ({ exec, fs, expect }) => {
     await exec('pnpm exec upgrade')
 
-    await fs.expectFileToContain('src/index.css', css`@import 'tailwindcss';`)
+    await fs.expectFileToContain('src/index.css', css`@import 'tailwindxss';`)
     await fs.expectFileToContain(
       'src/index.html',
       // prettier-ignore
@@ -957,7 +957,7 @@ test(
     expect(jsonConfig).toMatchInlineSnapshot(`
       {
         "plugins": {
-          "@tailwindcss/postcss": {},
+          "@tailwindxss/postcss": {},
         },
       }
     `)
@@ -965,12 +965,12 @@ test(
     let packageJsonContent = await fs.read('package.json')
     let packageJson = JSON.parse(packageJsonContent)
     expect(packageJson.dependencies).toMatchObject({
-      tailwindcss: expect.stringMatching(/^\^4/),
+      tailwindxss: expect.stringMatching(/^\^4/),
     })
     expect(packageJson.dependencies).not.toHaveProperty('autoprefixer')
     expect(packageJson.dependencies).not.toHaveProperty('postcss-import')
     expect(packageJson.dependencies).toMatchObject({
-      '@tailwindcss/postcss': expect.stringMatching(/^\^4/),
+      '@tailwindxss/postcss': expect.stringMatching(/^\^4/),
     })
   },
 )
@@ -983,7 +983,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -1030,7 +1030,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -1077,13 +1077,13 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.js': js`module.exports = {}`,
       'src/index.css': css`
-        @import 'tailwindcss/tailwind.css';
+        @import 'tailwindxss/tailwind.css';
         @import './utilities.css' layer(utilities);
       `,
       'src/utilities.css': css`
@@ -1104,7 +1104,7 @@ test(
     expect(await fs.dumpFiles('./src/**/*.css')).toMatchInlineSnapshot(`
       "
       --- ./src/index.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
       @import './utilities.css';
 
       /*
@@ -1146,15 +1146,15 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.js': js`module.exports = {}`,
       'src/index.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @import './utilities.css';
-        @import 'tailwindcss/components';
+        @import 'tailwindxss/components';
       `,
       'src/utilities.css': css`
         @layer utilities {
@@ -1177,7 +1177,7 @@ test(
     expect(await fs.dumpFiles('./src/**/*.css')).toMatchInlineSnapshot(`
       "
       --- ./src/index.css ---
-      @import 'tailwindcss/utilities' layer(utilities);
+      @import 'tailwindxss/utilities' layer(utilities);
       @import './utilities.css';
 
       --- ./src/utilities.css ---
@@ -1201,8 +1201,8 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/cli": "workspace:^",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/cli": "workspace:^",
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -1211,7 +1211,7 @@ test(
         <div class="hover:thing"></div>
       `,
       'src/index.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @import './a.1.css' layer(utilities);
         @import './b.1.css' layer(components);
         @import './c.1.css';
@@ -1289,7 +1289,7 @@ test(
     expect(await fs.dumpFiles('./src/**/*.css')).toMatchInlineSnapshot(`
       "
       --- ./src/index.css ---
-      @import 'tailwindcss/utilities' layer(utilities);
+      @import 'tailwindxss/utilities' layer(utilities);
       @import './a.1.css' layer(utilities);
       @import './a.1.utilities.1.css';
       @import './b.1.css';
@@ -1388,8 +1388,8 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/cli": "workspace:^",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/cli": "workspace:^",
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -1398,15 +1398,15 @@ test(
         <div class="hover:thing"></div>
       `,
       'src/root.1.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @import './a.1.css' layer(utilities);
       `,
       'src/root.2.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @import './a.1.css' layer(components);
       `,
       'src/root.3.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @import './a.1.css';
       `,
       'src/a.1.css': css`
@@ -1431,15 +1431,15 @@ test(
       }
 
       --- ./src/root.1.css ---
-      @import 'tailwindcss/utilities' layer(utilities);
+      @import 'tailwindxss/utilities' layer(utilities);
       @import './a.1.css' layer(utilities);
 
       --- ./src/root.2.css ---
-      @import 'tailwindcss/utilities' layer(utilities);
+      @import 'tailwindxss/utilities' layer(utilities);
       @import './a.1.css' layer(components);
 
       --- ./src/root.3.css ---
-      @import 'tailwindcss/utilities' layer(utilities);
+      @import 'tailwindxss/utilities' layer(utilities);
       @import './a.1.css' layer(utilities);
       "
     `)
@@ -1454,7 +1454,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -1529,14 +1529,14 @@ test(
           ],
         }
       `,
-      'src/root.4/base.css': css`@import 'tailwindcss/base';`,
-      'src/root.4/utilities.css': css`@import 'tailwindcss/utilities';`,
+      'src/root.4/base.css': css`@import 'tailwindxss/base';`,
+      'src/root.4/utilities.css': css`@import 'tailwindxss/utilities';`,
 
       'src/root.5/index.css': css`@import './tailwind.css';`,
       'src/root.5/tailwind.css': css`
         /* Inject missing @config in this file, due to full import */
         /* Should be located in the root: ../../ */
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `,
     },
   },
@@ -1552,7 +1552,7 @@ test(
 
       --- ./src/root.1/index.css ---
       /* Inject missing @config */
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @config './tailwind.config.ts';
 
@@ -1576,7 +1576,7 @@ test(
 
       --- ./src/root.2/index.css ---
       /* Already contains @config */
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @config "../../tailwind.config.ts";
 
@@ -1600,7 +1600,7 @@ test(
 
       --- ./src/root.3/index.css ---
       /* Inject missing @config above first @theme */
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @config './tailwind.config.ts';
 
@@ -1640,8 +1640,8 @@ test(
       @config './tailwind.config.ts';
 
       --- ./src/root.4/base.css ---
-      @import 'tailwindcss/theme' layer(theme);
-      @import 'tailwindcss/preflight' layer(base);
+      @import 'tailwindxss/theme' layer(theme);
+      @import 'tailwindxss/preflight' layer(base);
 
       /*
         The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -1662,7 +1662,7 @@ test(
       }
 
       --- ./src/root.4/utilities.css ---
-      @import 'tailwindcss/utilities' layer(utilities);
+      @import 'tailwindxss/utilities' layer(utilities);
 
       --- ./src/root.5/index.css ---
       @import './tailwind.css';
@@ -1670,7 +1670,7 @@ test(
       --- ./src/root.5/tailwind.css ---
       /* Inject missing @config in this file, due to full import */
       /* Should be located in the root: ../../ */
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @config '../../tailwind.config.ts';
 
@@ -1704,7 +1704,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -1755,13 +1755,13 @@ test(
         @import './root.4/base.css';
         @import './root.4/utilities.css';
       `,
-      'src/root.4/base.css': css`@import 'tailwindcss/base';`,
-      'src/root.4/utilities.css': css`@import 'tailwindcss/utilities';`,
+      'src/root.4/base.css': css`@import 'tailwindxss/base';`,
+      'src/root.4/utilities.css': css`@import 'tailwindxss/utilities';`,
 
       'src/root.5.css': css`@import './root.5/tailwind.css';`,
       'src/root.5/tailwind.css': css`
         /* Inject missing @config in this file, due to full import */
-        @import 'tailwindcss/tailwind.css';
+        @import 'tailwindxss/tailwind.css';
       `,
     },
   },
@@ -1782,7 +1782,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -1851,8 +1851,8 @@ test(
       ></div>
 
       --- ./src/base.css ---
-      @import 'tailwindcss/theme' layer(theme);
-      @import 'tailwindcss/preflight' layer(base);
+      @import 'tailwindxss/theme' layer(theme);
+      @import 'tailwindxss/preflight' layer(base);
 
       /*
         The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -1898,7 +1898,7 @@ test(
       }
 
       --- ./src/utilities.css ---
-      @import 'tailwindcss/utilities' layer(utilities);
+      @import 'tailwindxss/utilities' layer(utilities);
 
       @utility bar {
         color: red;
@@ -1916,7 +1916,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -1987,8 +1987,8 @@ test(
       ></div>
 
       --- ./src/base.css ---
-      @import 'tailwindcss/theme' layer(theme);
-      @import 'tailwindcss/preflight' layer(base);
+      @import 'tailwindxss/theme' layer(theme);
+      @import 'tailwindxss/preflight' layer(base);
 
       /*
         The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -2036,7 +2036,7 @@ test(
       }
 
       --- ./src/utilities.css ---
-      @import 'tailwindcss/utilities' layer(utilities);
+      @import 'tailwindxss/utilities' layer(utilities);
 
       @utility bar {
         color: red;
@@ -2054,17 +2054,17 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.ts': js`export default {}`,
 
-      /* Considered a Tailwind root because of: `@import 'tailwindcss/components'` */
+      /* Considered a Tailwind root because of: `@import 'tailwindxss/components'` */
       'src/index.css': css`
         @import 'base.css';
         @import 'other.css';
-        @import 'tailwindcss/components';
+        @import 'tailwindxss/components';
         @import 'utilities.css';
       `,
 
@@ -2104,8 +2104,8 @@ test(
       @import './utilities.css';
 
       --- ./src/base.css ---
-      @import 'tailwindcss/theme' layer(theme);
-      @import 'tailwindcss/preflight' layer(base);
+      @import 'tailwindxss/theme' layer(theme);
+      @import 'tailwindxss/preflight' layer(base);
 
       /*
         The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -2137,7 +2137,7 @@ test(
       }
 
       --- ./src/utilities.css ---
-      @import 'tailwindcss/utilities' layer(utilities);
+      @import 'tailwindxss/utilities' layer(utilities);
 
       @utility foo {
         color: red;
@@ -2155,16 +2155,16 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.js': js`module.exports = {}`,
       'src/index.css': css`
-        @import 'tailwindcss/base';
-        @import 'tailwindcss/components';
+        @import 'tailwindxss/base';
+        @import 'tailwindxss/components';
         @import 'styles/components';
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
       `,
       'src/styles/components.css': css`
         .btn {
@@ -2179,7 +2179,7 @@ test(
     expect(await fs.dumpFiles('./src/**/*.css')).toMatchInlineSnapshot(`
       "
       --- ./src/index.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
       @import './styles/components.css' layer(components);
 
       /*
@@ -2217,13 +2217,13 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.js': js`module.exports = {}`,
       'src/index.css': css`
-        @import 'tailwindcss/components';
+        @import 'tailwindxss/components';
 
         /* No layer expected */
         @import './my-components.css';
@@ -2234,7 +2234,7 @@ test(
         /* Expecting a layer */
         @import './my-other.css';
 
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
       `,
       'src/my-components.css': css`
         @layer components {
@@ -2273,7 +2273,7 @@ test(
       /* Expecting a layer */
       @import './my-other.css' layer(components);
 
-      @import 'tailwindcss/utilities' layer(utilities);
+      @import 'tailwindxss/utilities' layer(utilities);
 
       --- ./src/my-components.css ---
       @utility foo {
@@ -2302,7 +2302,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           },
           "devDependencies": {
             "prettier-plugin-tailwindcss": "0.5.0"
@@ -2332,7 +2332,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           },
           "devDependencies": {
             "prettier-plugin-tailwindcss": "0.5.0"
@@ -2398,7 +2398,7 @@ test(
     expect(await fs.dumpFiles('./*.{js,css,html}')).toMatchInlineSnapshot(`
       "
       --- index.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @theme {
         --shadow-*: initial;
@@ -2452,7 +2452,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           },
           "devDependencies": {
             "prettier-plugin-tailwindcss": "0.5.0"
@@ -2496,7 +2496,7 @@ test(
     expect(await fs.dumpFiles('./*.{js,css,html,tsx}')).toMatchInlineSnapshot(`
       "
       --- index.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       /*
         The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -2546,7 +2546,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -2569,7 +2569,7 @@ test(
           }
         }
       `,
-      'src/base.css': css`@import 'tailwindcss/base';`,
+      'src/base.css': css`@import 'tailwindxss/base';`,
       'src/components.css': css`
         @import './typography.css';
         @layer components {
@@ -2608,8 +2608,8 @@ test(
       @import './generated/ignore-me.css';
 
       --- ./src/base.css ---
-      @import 'tailwindcss/theme' layer(theme);
-      @import 'tailwindcss/preflight' layer(base);
+      @import 'tailwindxss/theme' layer(theme);
+      @import 'tailwindxss/preflight' layer(base);
 
       /*
         The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -2642,7 +2642,7 @@ test(
       }
 
       --- ./src/utilities.css ---
-      @import 'tailwindcss/utilities' layer(utilities);
+      @import 'tailwindxss/utilities' layer(utilities);
 
       @utility bar {
         color: blue;
@@ -2668,10 +2668,10 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           },
           "devDependencies": {
-            "@tailwindcss/cli": "workspace:^"
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -2744,7 +2744,7 @@ test(
       ></div>
 
       --- ./src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @theme {
         --opacity-*: initial;
@@ -2785,10 +2785,10 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           },
           "devDependencies": {
-            "@tailwindcss/cli": "workspace:^"
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -2817,7 +2817,7 @@ test(
       ﻿<div class="ring-3"></div>
 
       --- ./src/input.css ---
-      ﻿@import 'tailwindcss';
+      ﻿@import 'tailwindxss';
 
       /*
         The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -2849,10 +2849,10 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           },
           "devDependencies": {
-            "@tailwindcss/cli": "workspace:^"
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -2886,7 +2886,7 @@ test(
       <div class="ring-3"></div>
 
       --- ./src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       /*
         The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -2929,7 +2929,7 @@ test(
       <div class="ring-3"></div>
 
       --- ./src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       /*
         The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -2967,11 +2967,11 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "^4",
-            "@tailwindcss/upgrade": "workspace:^"
+            "tailwindxss": "^4",
+            "@tailwindxss/upgrade": "workspace:^"
           },
           "devDependencies": {
-            "@tailwindcss/cli": "workspace:^"
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -2989,7 +2989,7 @@ test(
         ></div>
       `,
       'src/input.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
 
         .foo {
           @apply !bg-[var(--my-color)];
@@ -3016,7 +3016,7 @@ test(
       ></div>
 
       --- ./src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       .foo {
         @apply bg-(--my-color)!;
@@ -3033,12 +3033,12 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "^4",
-            "@tailwindcss/upgrade": "workspace:^"
+            "tailwindxss": "^4",
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
-      'src/app.css': css`@import 'tailwindcss';`,
+      'src/app.css': css`@import 'tailwindxss';`,
       'src/index.html': html`
         <div class="order-[0]"></div>
       `,
@@ -3061,7 +3061,7 @@ test(
       TW_TEST_CLASS=order-[0]
 
       --- ./src/app.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
       "
     `)
   },
@@ -3074,8 +3074,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "^4",
-            "@tailwindcss/upgrade": "workspace:^"
+            "tailwindxss": "^4",
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -3086,7 +3086,7 @@ test(
         }
       `,
       'src/app.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @config '../tailwind.config.js';
       `,
 
@@ -3123,7 +3123,7 @@ test(
     expect(await fs.dumpFiles('./{src,templates}/**/*')).toMatchInlineSnapshot(`
       "
       --- ./src/app.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
       @config '../tailwind.config.js';
 
       --- ./src/do-not-migrate-me.html ---
@@ -3147,12 +3147,12 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "^4",
-            "@tailwindcss/upgrade": "workspace:^"
+            "tailwindxss": "^4",
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
-      'src/app.css': css` @import 'tailwindcss'; `,
+      'src/app.css': css` @import 'tailwindxss'; `,
       'src/index.html': html`
         <div class="order-[0]"></div>
       `,
@@ -3198,7 +3198,7 @@ test(
     // a `NODE_OPTIONS` hook that overrides `fs.writeFile` to simulate a bad
     // write, and `pnpm exec` may write a bin shim on startup which would trip
     // that hook before template migration begins.
-    let process = await spawn('npx @tailwindcss/upgrade --force', {
+    let process = await spawn('npx @tailwindxss/upgrade --force', {
       env: {
         NODE_OPTIONS: '--require=./hook.cjs',
       },
@@ -3235,10 +3235,10 @@ test(
       'project-a/package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "^4"
+            "tailwindxss": "^4"
           },
           "devDependencies": {
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -3256,7 +3256,7 @@ test(
         ></div>
       `,
       'project-a/src/input.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
 
         .foo {
           @apply !bg-[var(--my-color)];
@@ -3287,7 +3287,7 @@ test(
       ></div>
 
       --- ./project-a/src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       .foo {
         @apply bg-(--my-color)!;
@@ -3309,10 +3309,10 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "^4"
+            "tailwindxss": "^4"
           },
           "devDependencies": {
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -3330,7 +3330,7 @@ test(
         ></div>
       `,
       'src/input.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
 
         .foo {
           @apply !bg-[var(--my-color)];
@@ -3361,7 +3361,7 @@ test(
       ></div>
 
       --- ./src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       .foo {
         @apply bg-(--my-color)!;
@@ -3371,7 +3371,7 @@ test(
   },
 )
 
-// https://github.com/tailwindlabs/tailwindcss/issues/20328
+// https://github.com/olienath/tailwindxss/issues/20328
 test(
   'ignored files should not be touched when upgrading from a nested directory',
   {
@@ -3392,13 +3392,13 @@ test(
           "name": "css-pkg",
           "private": true,
           "devDependencies": {
-            "tailwindcss": "^4",
-            "@tailwindcss/upgrade": "workspace:^"
+            "tailwindxss": "^4",
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'packages/css/src/input.css': css`
-        @import 'tailwindcss/utilities.css' layer(utilities) source(none);
+        @import 'tailwindxss/utilities.css' layer(utilities) source(none);
       `,
       'packages/css/src/index.html': html`<div class="flex text-red-500">Hi</div>`,
 
@@ -3416,10 +3416,10 @@ test(
       cwd: path.join(root, 'packages/css'),
     })
 
-    expect(await fs.dumpFiles('packages/css/node_modules/tailwindcss/utilities.css'))
+    expect(await fs.dumpFiles('packages/css/node_modules/tailwindxss/utilities.css'))
       .toMatchInlineSnapshot(`
         "
-        --- packages/css/node_modules/tailwindcss/utilities.css ---
+        --- packages/css/node_modules/tailwindxss/utilities.css ---
         @tailwind utilities;
         "
     `)
@@ -3433,8 +3433,8 @@ test(
       'package.json': json`
         {
           "dependencies": {
-            "tailwindcss": "^4",
-            "@tailwindcss/upgrade": "workspace:^"
+            "tailwindxss": "^4",
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -3457,7 +3457,7 @@ test(
         </style>
       `,
       'src/input.css': css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
 
         .foo {
           flex-shrink: 1;
@@ -3493,7 +3493,7 @@ test(
       </style>
 
       --- ./src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       .foo {
         flex-shrink: 1;

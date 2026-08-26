@@ -47,7 +47,7 @@ export function migrateMediaScreen({
   }
 
   return {
-    postcssPlugin: '@tailwindcss/upgrade/migrate-media-screen',
+    postcssPlugin: '@tailwindxss/upgrade/migrate-media-screen',
     OnceExit: migrate,
   }
 }

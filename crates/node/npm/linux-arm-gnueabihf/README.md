@@ -1,3 +1,3 @@
-# `@tailwindcss/oxide-linux-arm-gnueabihf`
+# `@tailwindxss/oxide-linux-arm-gnueabihf`
 
-This is the **armv7-unknown-linux-gnueabihf** binary for `@tailwindcss/oxide`
+This is the **armv7-unknown-linux-gnueabihf** binary for `@tailwindxss/oxide`

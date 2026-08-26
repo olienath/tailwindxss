@@ -291,7 +291,7 @@ export function migrateAtLayerUtilities(stylesheet: Stylesheet): Plugin {
   }
 
   return {
-    postcssPlugin: '@tailwindcss/upgrade/migrate-at-layer-utilities',
+    postcssPlugin: '@tailwindxss/upgrade/migrate-at-layer-utilities',
     OnceExit: (root, { atRule }) => {
       let layers = stylesheet.layers()
       let isUtilityStylesheet = layers.has('utilities') || layers.has('components')

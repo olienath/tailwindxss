@@ -78,7 +78,7 @@ export function formatNodes(): Plugin {
   }
 
   return {
-    postcssPlugin: '@tailwindcss/upgrade/format-nodes',
+    postcssPlugin: '@tailwindxss/upgrade/format-nodes',
     OnceExit: migrate,
   }
 }

@@ -7,8 +7,8 @@ const WORKSPACE = {
       "type": "module",
       "dependencies": {
         "tailwind-merge": "^2",
-        "@tailwindcss/vite": "workspace:^",
-        "tailwindcss": "workspace:^"
+        "@tailwindxss/vite": "workspace:^",
+        "tailwindxss": "workspace:^"
       },
       "devDependencies": {
         "vite": "^7"
@@ -16,12 +16,12 @@ const WORKSPACE = {
     }
   `,
     'vite.config.ts': ts`
-      import tailwindcss from '@tailwindcss/vite'
+      import tailwindxss from '@tailwindxss/vite'
       import { defineConfig } from 'vite'
 
       export default defineConfig({
         build: { cssMinify: false },
-        plugins: [tailwindcss()],
+        plugins: [tailwindxss()],
       })
     `,
     'index.html': html`
@@ -37,7 +37,7 @@ const WORKSPACE = {
 
       console.log('underline')
     `,
-    'src/index.css': css`@import 'tailwindcss/utilities' layer(utilities);`,
+    'src/index.css': css`@import 'tailwindxss/utilities' layer(utilities);`,
   },
 }
 

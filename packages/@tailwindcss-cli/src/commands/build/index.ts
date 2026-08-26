@@ -5,9 +5,9 @@ import {
   optimize,
   toSourceMap,
   type SourceMap,
-} from '@tailwindcss/node'
-import { clearRequireCache } from '@tailwindcss/node/require-cache'
-import { Scanner, type ChangedContent } from '@tailwindcss/oxide'
+} from '@tailwindxss/node'
+import { clearRequireCache } from '@tailwindxss/node/require-cache'
+import { Scanner, type ChangedContent } from '@tailwindxss/oxide'
 import { existsSync, type Stats } from 'node:fs'
 import fs from 'node:fs/promises'
 import path from 'node:path'
@@ -127,7 +127,7 @@ export async function handle(args: Result<ReturnType<typeof options>>) {
   if (!args['--silent']) eprintln()
 
   using I = new Instrumentation()
-  DEBUG && I.start('[@tailwindcss/cli] (initial build)')
+  DEBUG && I.start('[@tailwindxss/cli] (initial build)')
 
   let base = path.resolve(args['--cwd'])
 
@@ -190,7 +190,7 @@ export async function handle(args: Result<ReturnType<typeof options>>) {
       ? await drainStdin()
       : await fs.readFile(args['--input'], 'utf-8')
     : css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `
 
   let previous = {
@@ -341,7 +341,7 @@ export async function handle(args: Result<ReturnType<typeof options>>) {
           if (files.length === 1 && files[0] === args['--output']) return
 
           using I = new Instrumentation()
-          DEBUG && I.start('[@tailwindcss/cli] (watcher)')
+          DEBUG && I.start('[@tailwindxss/cli] (watcher)')
 
           // Re-compile the input
           let start = process.hrtime.bigint()
@@ -361,7 +361,7 @@ export async function handle(args: Result<ReturnType<typeof options>>) {
                 ? await drainStdin()
                 : await fs.readFile(args['--input'], 'utf-8')
               : css`
-                  @import 'tailwindcss';
+                  @import 'tailwindxss';
                 `
             clearRequireCache(resolvedFullRebuildPaths)
 
@@ -453,7 +453,7 @@ export async function handle(args: Result<ReturnType<typeof options>>) {
           // E.g.:
           // ```css
           // /* input.css — known full rebuild path */
-          // @import 'tailwindcss';
+          // @import 'tailwindxss';
           // @config "./tailwind.config.js";
           // ```
           //
@@ -545,7 +545,7 @@ export async function handle(args: Result<ReturnType<typeof options>>) {
           ? await drainStdin()
           : await fs.readFile(args['--input'], 'utf-8')
         : css`
-            @import 'tailwindcss';
+            @import 'tailwindxss';
           `
 
       ;[compiler, scanner] = await createCompiler(input, I)

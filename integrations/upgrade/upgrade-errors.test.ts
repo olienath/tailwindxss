@@ -9,10 +9,10 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           },
           "devDependencies": {
-            "@tailwindcss/cli": "workspace:^"
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -57,7 +57,7 @@ test(
       })
     }).rejects.toThrowErrorMatchingInlineSnapshot(`
       "Command failed: pnpm exec upgrade
-      ≈ tailwindcss v4.0.0
+      ≈ tailwindxss v4.0.0
 
       │ ↳ Upgrading from Tailwind CSS \`v4.0.0\` 
 
@@ -83,10 +83,10 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           },
           "devDependencies": {
-            "@tailwindcss/cli": "workspace:^",
+            "@tailwindxss/cli": "workspace:^",
             "bun": "^1.0.0"
           }
         }
@@ -129,7 +129,7 @@ test(
     await exec('git commit -m "before migration"')
 
     // Fully upgrade to v4
-    await exec('npx @tailwindcss/upgrade')
+    await exec('npx @tailwindxss/upgrade')
 
     // Undo all changes to the current repo. This will bring the repo back to a
     // v3 state, but the `node_modules` will now have v4 installed.
@@ -137,7 +137,7 @@ test(
 
     // Re-running the upgrade should result in an error
     return expect(() => {
-      return exec('npx @tailwindcss/upgrade', {}, { ignoreStdErr: true }).catch((e) => {
+      return exec('npx @tailwindxss/upgrade', {}, { ignoreStdErr: true }).catch((e) => {
         // Replacing the current version with a hardcoded `v4` to make it stable
         // when we release new minor/patch versions.
         return Promise.reject(
@@ -145,8 +145,8 @@ test(
         )
       })
     }).rejects.toThrowErrorMatchingInlineSnapshot(`
-      "Command failed: npx @tailwindcss/upgrade
-      ≈ tailwindcss v4.0.0
+      "Command failed: npx @tailwindxss/upgrade
+      ≈ tailwindxss v4.0.0
 
       │ ↳ Upgrading from Tailwind CSS \`v4.0.0\` 
 
@@ -172,10 +172,10 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           },
           "devDependencies": {
-            "@tailwindcss/cli": "workspace:^"
+            "@tailwindxss/cli": "workspace:^"
           }
         }
       `,
@@ -218,7 +218,7 @@ test(
     await exec('git commit -m "before migration"')
 
     // Fully upgrade to v4
-    await exec('npx @tailwindcss/upgrade')
+    await exec('npx @tailwindxss/upgrade')
 
     // Undo all changes to the current repo. This will bring the repo back to a
     // v3 state, but the `node_modules` will now have v4 installed.
@@ -226,7 +226,7 @@ test(
 
     // Re-running the upgrade should result in an error
     return expect(() => {
-      return exec('npx @tailwindcss/upgrade', {}, { ignoreStdErr: true }).catch((e) => {
+      return exec('npx @tailwindxss/upgrade', {}, { ignoreStdErr: true }).catch((e) => {
         // Replacing the current version with a hardcoded `v4` to make it stable
         // when we release new minor/patch versions.
         return Promise.reject(
@@ -234,8 +234,8 @@ test(
         )
       })
     }).rejects.toThrowErrorMatchingInlineSnapshot(`
-      "Command failed: npx @tailwindcss/upgrade
-      ≈ tailwindcss v4.0.0
+      "Command failed: npx @tailwindxss/upgrade
+      ≈ tailwindxss v4.0.0
 
       │ ↳ Upgrading from Tailwind CSS \`v4.0.0\` 
 

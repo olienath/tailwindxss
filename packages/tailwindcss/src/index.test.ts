@@ -125,7 +125,7 @@ describe('compiling CSS', () => {
       await run(
         ['font-mono'],
         css`
-          @import 'tailwindcss' prefix(tw);
+          @import 'tailwindxss' prefix(tw);
           @tailwind utilities;
         `,
         {
@@ -134,7 +134,7 @@ describe('compiling CSS', () => {
               path: '',
               base: '',
               content: fs.readFileSync(
-                path.resolve(__dirname, '..', id === 'tailwindcss' ? 'index.css' : id),
+                path.resolve(__dirname, '..', id === 'tailwindxss' ? 'index.css' : id),
                 'utf-8',
               ),
             }
@@ -312,7 +312,7 @@ describe('@apply', () => {
     return expect(
       await compileCss(
         css`
-          @import 'tailwindcss';
+          @import 'tailwindxss';
 
           .foo {
             @apply p-2;
@@ -733,7 +733,7 @@ describe('@apply', () => {
     `)
   })
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/16935
+  // https://github.com/olienath/tailwindxss/issues/16935
   it('should not swallow @utility declarations when @apply is used in nested rules', async () => {
     expect(
       await run(
@@ -770,7 +770,7 @@ describe('@apply', () => {
     `)
   })
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/17924
+  // https://github.com/olienath/tailwindxss/issues/17924
   it('should correctly apply nested usages of @apply when one @utility applies another', async () => {
     expect(
       await run(
@@ -850,13 +850,13 @@ describe('@apply', () => {
     `)
   })
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/18400
+  // https://github.com/olienath/tailwindxss/issues/18400
   it('should ignore the design systems `important` flag when using @apply', async () => {
     expect(
       await run(
         ['flex'],
         css`
-          @import 'tailwindcss/utilities' important;
+          @import 'tailwindxss/utilities' important;
           .flex-explicitly-important {
             @apply flex!;
           }
@@ -1492,7 +1492,7 @@ describe('sorting', () => {
     `)
   })
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/16973
+  // https://github.com/olienath/tailwindxss/issues/16973
   it('should not take undefined values into account when sorting', async () => {
     expect(
       await run(
@@ -1645,7 +1645,7 @@ describe('Parsing theme values from CSS', () => {
     `)
   })
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/19786
+  // https://github.com/olienath/tailwindxss/issues/19786
   test('out-of-range escaped CSS variable candidates do not crash the build', async () => {
     // Shouldn't crash
     await run([
@@ -2273,7 +2273,7 @@ describe('Parsing theme values from CSS', () => {
     `)
   })
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/16374
+  // https://github.com/olienath/tailwindxss/issues/16374
   test('custom properties in keyframes preserved', async () => {
     expect(
       await run(
@@ -2442,7 +2442,7 @@ describe('Parsing theme values from CSS', () => {
     `)
   })
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/17332
+  // https://github.com/olienath/tailwindxss/issues/17332
   test('extracts keyframe names followed by comma', async () => {
     expect(
       await run(
@@ -2745,12 +2745,12 @@ describe('Parsing theme values from CSS', () => {
     `)
   })
 
-  test('`@import "tailwindcss" theme(static)` will always generate theme values, regardless of whether they were used or not', async () => {
+  test('`@import "tailwindxss" theme(static)` will always generate theme values, regardless of whether they were used or not', async () => {
     expect(
       await run(
         ['bg-tomato'],
         css`
-          @import 'tailwindcss' theme(static);
+          @import 'tailwindxss' theme(static);
         `,
         {
           async loadStylesheet() {
@@ -2837,12 +2837,12 @@ describe('Parsing theme values from CSS', () => {
     `)
   })
 
-  test('`@import "tailwindcss" theme(inline)` theme values added as `inline` are not wrapped in `var(…)` when used as utility values', async () => {
+  test('`@import "tailwindxss" theme(inline)` theme values added as `inline` are not wrapped in `var(…)` when used as utility values', async () => {
     expect(
       await run(
         ['bg-tomato'],
         css`
-          @import 'tailwindcss' theme(inline);
+          @import 'tailwindxss' theme(inline);
         `,
         {
           async loadStylesheet() {
@@ -5172,7 +5172,7 @@ describe('@custom-variant', () => {
     `)
   })
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/19618
+  // https://github.com/olienath/tailwindxss/issues/19618
   test('@custom-variant can use a @variant that eventually uses another @custom-variant', async () => {
     expect(
       await run(
@@ -5233,7 +5233,7 @@ describe('@custom-variant', () => {
     `)
   })
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/19618#issuecomment-3830775912
+  // https://github.com/olienath/tailwindxss/issues/19618#issuecomment-3830775912
   test('@custom-variant can use existing @slot @variants', async () => {
     expect(
       await run(
@@ -5403,7 +5403,7 @@ describe('@utility', () => {
     )
   })
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/19505
+  // https://github.com/olienath/tailwindxss/issues/19505
   test('@utility name cannot contain multiple `/` characters', async () => {
     expect(
       await run(
@@ -7211,7 +7211,7 @@ describe('feature detection', () => {
   test('using `@import`', async () => {
     let compiler = await compile(
       css`
-        @import 'tailwindcss/preflight';
+        @import 'tailwindxss/preflight';
       `,
       { loadStylesheet: async (_, base) => ({ base, path: '', content: '' }) },
     )
@@ -7222,7 +7222,7 @@ describe('feature detection', () => {
   test('using `@reference`', async () => {
     let compiler = await compile(
       css`
-        @reference 'tailwindcss/preflight';
+        @reference 'tailwindxss/preflight';
       `,
       { loadStylesheet: async (_, base) => ({ base, path: '', content: '' }) },
     )
@@ -7296,7 +7296,7 @@ describe('feature detection', () => {
   test('`@tailwind utilities` is ignored inside `@reference`', async () => {
     let compiler = await compile(
       css`
-        @reference "tailwindcss/utilities";
+        @reference "tailwindxss/utilities";
       `,
       {
         async loadStylesheet(_id, base) {

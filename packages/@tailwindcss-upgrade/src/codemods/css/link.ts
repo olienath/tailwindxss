@@ -1,4 +1,4 @@
-import { normalizePath } from '@tailwindcss/node'
+import { normalizePath } from '@tailwindxss/node'
 import path from 'node:path'
 import postcss from 'postcss'
 import { DefaultMap } from '../../../../tailwindcss/src/utils/default-map'

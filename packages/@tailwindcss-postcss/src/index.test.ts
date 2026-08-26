@@ -5,13 +5,13 @@ import path from 'path'
 import postcss from 'postcss'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { pretty } from '../../tailwindcss/src/test-utils/run'
-import tailwindcss from './index'
+import tailwindxss from './index'
 
 // We give this file path to PostCSS for processing.
 // This file doesn't exist, but the path is used to resolve imports.
 // We place it in packages/ because Vitest runs in the monorepo root,
 // and packages/tailwindcss must be a sub-folder for
-// @import 'tailwindcss' to work.
+// @import 'tailwindxss' to work.
 function inputCssFilePath() {
   // Including the current test name to ensure that the cache is invalidated per
   // test otherwise the cache will be used across tests.
@@ -30,12 +30,12 @@ async function run(plugin: any, from: string, input: string): Promise<string> {
   return ast.toString()
 }
 
-test("`@import 'tailwindcss'` is replaced with the generated CSS", async () => {
+test("`@import 'tailwindxss'` is replaced with the generated CSS", async () => {
   let processor = postcss([
-    tailwindcss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
+    tailwindxss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
   ])
 
-  let result = await processor.process(`@import 'tailwindcss'`, { from: inputCssFilePath() })
+  let result = await processor.process(`@import 'tailwindxss'`, { from: inputCssFilePath() })
 
   expect(pretty(result.css)).toMatchSnapshot()
 
@@ -63,7 +63,7 @@ test("`@import 'tailwindcss'` is replaced with the generated CSS", async () => {
 
 test('output is optimized by Lightning CSS', async () => {
   let processor = postcss([
-    tailwindcss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
+    tailwindxss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
   ])
 
   let result = await processor.process(
@@ -100,12 +100,12 @@ test('output is optimized by Lightning CSS', async () => {
 
 test('@apply can be used without emitting the theme in the CSS file', async () => {
   let processor = postcss([
-    tailwindcss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
+    tailwindxss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
   ])
 
   let result = await processor.process(
     css`
-      @reference 'tailwindcss/theme.css';
+      @reference 'tailwindxss/theme.css';
       .foo {
         @apply text-red-500;
       }
@@ -138,9 +138,9 @@ describe('processing without specifying a base path', () => {
     using spy = vi.spyOn(process, 'cwd')
     spy.mockReturnValue(dir)
 
-    let processor = postcss([tailwindcss({ optimize: { minify: false } })])
+    let processor = postcss([tailwindxss({ optimize: { minify: false } })])
 
-    let result = await processor.process(`@import "tailwindcss"`, { from: inputCssFilePath() })
+    let result = await processor.process(`@import "tailwindxss"`, { from: inputCssFilePath() })
 
     expect(result.css).toContain(
       ".md\\:\\[\\&\\:hover\\]\\:content-\\[\\'testing_default_base_path\\'\\]",
@@ -159,10 +159,10 @@ test('fallback to `base` directory when `result.opts.from` is not provided', asy
   using _ = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
   let processor = postcss([
-    tailwindcss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
+    tailwindxss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
   ])
 
-  let result = await processor.process(`@import 'tailwindcss'`)
+  let result = await processor.process(`@import 'tailwindxss'`)
 
   expect(result.css.length).toBeGreaterThan(0)
 })
@@ -170,12 +170,12 @@ test('fallback to `base` directory when `result.opts.from` is not provided', asy
 describe('plugins', () => {
   test('local CJS plugin', async () => {
     let processor = postcss([
-      tailwindcss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
+      tailwindxss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
     ])
 
     let result = await processor.process(
       css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @plugin './plugin.js';
       `,
       { from: inputCssFilePath() },
@@ -202,12 +202,12 @@ describe('plugins', () => {
 
   test('local CJS plugin from `@import`-ed file', async () => {
     let processor = postcss([
-      tailwindcss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
+      tailwindxss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
     ])
 
     let result = await processor.process(
       css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @import '../example-project/src/relative-import.css';
       `,
       { from: `${__dirname}/fixtures/another-project/input.css` },
@@ -234,12 +234,12 @@ describe('plugins', () => {
 
   test('published CJS plugin', async () => {
     let processor = postcss([
-      tailwindcss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
+      tailwindxss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
     ])
 
     let result = await processor.process(
       css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @plugin 'internal-example-plugin';
       `,
       { from: inputCssFilePath() },
@@ -267,7 +267,7 @@ describe('plugins', () => {
 
 test('bail early when Tailwind is not used', async () => {
   let processor = postcss([
-    tailwindcss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
+    tailwindxss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
   ])
 
   let result = await processor.process(
@@ -294,12 +294,12 @@ test('bail early when Tailwind is not used', async () => {
 
 test('handle CSS when only using a `@reference` (we should not bail early)', async () => {
   let processor = postcss([
-    tailwindcss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
+    tailwindxss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
   ])
 
   let result = await processor.process(
     css`
-      @reference "tailwindcss/theme.css";
+      @reference "tailwindxss/theme.css";
 
       .foo {
         @variant md {
@@ -323,7 +323,7 @@ test('handle CSS when only using a `@reference` (we should not bail early)', asy
 
 test('handle CSS when using a `@variant` using variants that do not rely on the `@theme`', async () => {
   let processor = postcss([
-    tailwindcss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
+    tailwindxss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
   ])
 
   let result = await processor.process(
@@ -356,7 +356,7 @@ test('runs `Once` plugins in the right order', async () => {
         before = root.toString()
       },
     },
-    tailwindcss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
+    tailwindxss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
     {
       postcssPlugin: 'after',
       Once(root) {
@@ -430,7 +430,7 @@ describe('concurrent builds', () => {
     let from = path.join(dir, 'index.css')
     let input = (await readFile(path.join(dir, 'index.css'))).toString()
 
-    let plugin = tailwindcss({ optimize: { minify: false } })
+    let plugin = tailwindxss({ optimize: { minify: false } })
 
     let result = await run(plugin, from, input)
 
@@ -464,7 +464,7 @@ test('rebuilds when the input CSS changes even if the `from` file on disk did no
   await writeFile(path.join(dir, 'index.css'), '')
 
   let from = path.join(dir, 'index.css')
-  let plugin = tailwindcss({ base: dir, optimize: { minify: false } })
+  let plugin = tailwindxss({ base: dir, optimize: { minify: false } })
 
   let first = await run(
     plugin,
@@ -495,7 +495,7 @@ test('rebuilds when the input CSS changes even if the `from` file on disk did no
 
 test('does not register the input file as a dependency, even if it is passed in as relative path', async () => {
   let processor = postcss([
-    tailwindcss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
+    tailwindxss({ base: `${__dirname}/fixtures/example-project`, optimize: { minify: false } }),
   ])
 
   let result = await processor.process(`@tailwind utilities`, { from: './input.css' })

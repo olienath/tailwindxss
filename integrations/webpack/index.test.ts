@@ -15,8 +15,8 @@ test(
             "webpack": "^5",
             "webpack-cli": "^5",
             "mini-css-extract-plugin": "^2",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
@@ -24,7 +24,7 @@ test(
         /** @type {import('postcss-load-config').Config} */
         module.exports = {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
@@ -51,8 +51,8 @@ test(
         <div class="flex"></div>
       `,
       'src/index.css': css`
-        @import 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
       'src/unrelated.module.css': css`
         .module {

@@ -16,15 +16,15 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
       'project-a/postcss.config.js': js`
         module.exports = {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
@@ -45,7 +45,7 @@ test(
         }
       `,
       'project-a/src/index.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @config '../tailwind.config.js';
         @source '../../project-b/src/**/*.html';
         @plugin '../plugin.js';
@@ -95,8 +95,8 @@ test(
             "postcss": "^8",
             "postcss-cli": "^10",
             "postcss-import": "^16",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
@@ -104,7 +104,7 @@ test(
         module.exports = {
           plugins: {
             'postcss-import': {},
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
@@ -125,7 +125,7 @@ test(
         }
       `,
       'project-a/src/index.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @config '../tailwind.config.js';
         @source '../../project-b/src/**/*.html';
         @plugin '../plugin.js';
@@ -174,15 +174,15 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
       'project-a/postcss.config.mjs': js`
-        import tailwindcss from '@tailwindcss/postcss'
+        import tailwindxss from '@tailwindxss/postcss'
         export default {
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         }
       `,
       'project-a/index.html': html`
@@ -202,7 +202,7 @@ test(
         }
       `,
       'project-a/src/index.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @config '../tailwind.config.js';
         @source '../../project-b/src/**/*.html';
         @plugin '../plugin.js';
@@ -251,15 +251,15 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
       'project-a/postcss.config.cjs': js`
-        let tailwindcss = require('@tailwindcss/postcss')
+        let tailwindxss = require('@tailwindxss/postcss')
         module.exports = {
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         }
       `,
       'project-a/index.html': html`
@@ -279,7 +279,7 @@ test(
         }
       `,
       'project-a/src/index.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @config '../tailwind.config.js';
         @source '../../project-b/src/**/*.html';
         @plugin '../plugin.js';
@@ -332,28 +332,28 @@ test(
         {
           "type": "commonjs",
           "dependencies": {
-            "@tailwindcss/postcss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^",
             "plugin-cjs": "workspace:*",
             "plugin-cts": "workspace:*",
             "plugin-esm": "workspace:*",
             "plugin-mts": "workspace:*",
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^"
+            "tailwindxss": "workspace:^"
           }
         }
       `,
       'project-cjs/postcss.config.cjs': js`
-        let tailwindcss = require('@tailwindcss/postcss')
+        let tailwindxss = require('@tailwindxss/postcss')
         module.exports = {
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         }
       `,
       'project-cjs/index.html': html`
         <div class="cjs esm cts mts"></div>
       `,
       'project-cjs/src/index.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @plugin 'plugin-cjs';
         @plugin 'plugin-esm';
         @plugin 'plugin-cts';
@@ -364,28 +364,28 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/postcss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^",
             "plugin-cjs": "workspace:*",
             "plugin-cts": "workspace:*",
             "plugin-esm": "workspace:*",
             "plugin-mts": "workspace:*",
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^"
+            "tailwindxss": "workspace:^"
           }
         }
       `,
       'project-esm/postcss.config.mjs': js`
-        import tailwindcss from '@tailwindcss/postcss'
+        import tailwindxss from '@tailwindxss/postcss'
         export default {
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         }
       `,
       'project-esm/index.html': html`
         <div class="cjs esm cts mts"></div>
       `,
       'project-esm/src/index.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @plugin 'plugin-cjs';
         @plugin 'plugin-esm';
         @plugin 'plugin-cts';
@@ -499,15 +499,15 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
       'project-a/postcss.config.js': js`
         module.exports = {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
@@ -528,7 +528,7 @@ test(
         }
       `,
       'project-a/src/index.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @import './custom-theme.css';
         @config '../tailwind.config.js';
         @source '../../project-b/src/**/*.html';
@@ -624,7 +624,7 @@ test(
     await fs.write(
       'project-a/src/index.css',
       css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @import './custom-theme.css';
         @config '../tailwind.config.js';
         @source '../../project-b/src/**/*.html';
@@ -645,15 +645,15 @@ test(
           "devDependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
       'postcss.config.js': js`
         module.exports = {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
@@ -662,8 +662,8 @@ test(
       `,
       'src/index.css': css` @import './tailwind.css'; `,
       'src/tailwind.css': css`
-        @reference 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
     },
   },
@@ -688,8 +688,8 @@ test(
     await fs.write(
       'src/tailwind.css',
       css`
-        @reference 'tailwindcss/does-not-exist';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/does-not-exist';
+        @import 'tailwindxss/utilities';
       `,
     )
 
@@ -713,8 +713,8 @@ test(
     await fs.write(
       'src/tailwind.css',
       css`
-        @reference 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
     )
 
@@ -736,8 +736,8 @@ test(
     await fs.write(
       'src/tailwind.css',
       css`
-        @reference 'tailwindcss/does-not-exist';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/does-not-exist';
+        @import 'tailwindxss/utilities';
       `,
     )
 
@@ -766,8 +766,8 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^11",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
@@ -775,7 +775,7 @@ test(
         module.exports = {
           map: { inline: true },
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
@@ -783,7 +783,7 @@ test(
         <div class="flex"></div>
       `,
       'src/index.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         @source not inline("inline");
         /*  */
       `,
@@ -831,8 +831,8 @@ test(
           "dependencies": {
             "postcss": "^8",
             "postcss-cli": "^10",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/postcss": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/postcss": "workspace:^"
           }
         }
       `,
@@ -840,7 +840,7 @@ test(
       'postcss.config.js': js`
         module.exports = {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
@@ -849,7 +849,7 @@ test(
 
       'project-a/src/index.css': css`
         /* Run auto-content detection in ../../project-b */
-        @import 'tailwindcss/utilities' source('../../project-b');
+        @import 'tailwindxss/utilities' source('../../project-b');
 
         /* Explicitly using node_modules in the @source allows git ignored folders */
         @source '../../project-c';

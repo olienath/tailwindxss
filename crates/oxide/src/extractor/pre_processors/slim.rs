@@ -264,7 +264,7 @@ mod tests {
         Slim::test_extract_contains(input, vec!["text-black", "bg-green-300", "bg-red-300"]);
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/17081
+    // https://github.com/olienath/tailwindxss/issues/17081
     // https://github.com/slim-template/slim?tab=readme-ov-file#verbatim-text-with-trailing-white-space-
     #[test]
     fn test_single_quotes_to_enforce_trailing_whitespace() {
@@ -290,7 +290,7 @@ mod tests {
         Slim::test_extract_contains(input, vec!["text-red-500", "text-3xl"]);
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/17277
+    // https://github.com/olienath/tailwindxss/issues/17277
     #[test]
     fn test_class_shorthand_followed_by_parens() {
         let input = r#"
@@ -361,7 +361,7 @@ mod tests {
         Slim::test_extract_contains(input, vec!["flex", "items-center"]);
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/17542
+    // https://github.com/olienath/tailwindxss/issues/17542
     #[test]
     fn test_embedded_ruby_percent_w_extraction() {
         let input = r#"
@@ -382,7 +382,7 @@ mod tests {
         Slim::test_extract_contains(input, vec!["bg-blue-500", "bg-green-500", "w-10", "h-10"]);
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/20386
+    // https://github.com/olienath/tailwindxss/issues/20386
     #[test]
     fn test_embedded_ruby_percent_w_delimiters() {
         for (input, expected) in [

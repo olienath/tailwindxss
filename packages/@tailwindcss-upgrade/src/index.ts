@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { Scanner } from '@tailwindcss/oxide'
+import { Scanner } from '@tailwindxss/oxide'
 import { globby, isGitIgnored } from 'globby'
 import fs from 'node:fs/promises'
 import path from 'node:path'
@@ -35,7 +35,7 @@ const flags = args(options)
 
 if (flags['--help']) {
   help({
-    usage: ['npx @tailwindcss/upgrade'],
+    usage: ['npx @tailwindxss/upgrade'],
     options,
   })
   process.exit(0)
@@ -273,14 +273,14 @@ async function run() {
     {
       let pkgManager = pkg(base)
       let dependencies = [
-        'tailwindcss',
-        '@tailwindcss/cli',
-        '@tailwindcss/postcss',
-        '@tailwindcss/vite',
-        '@tailwindcss/node',
-        '@tailwindcss/oxide',
+        'tailwindxss',
+        '@tailwindxss/cli',
+        '@tailwindxss/postcss',
+        '@tailwindxss/vite',
+        '@tailwindxss/node',
+        '@tailwindxss/oxide',
         'prettier-plugin-tailwindcss',
-      ].filter((dependency) => dependency === 'tailwindcss' || pkgManager.has(dependency))
+      ].filter((dependency) => dependency === 'tailwindxss' || pkgManager.has(dependency))
       try {
         await pkgManager.add(dependencies.map((dependency) => `${dependency}@latest`))
         for (let dependency of dependencies) {

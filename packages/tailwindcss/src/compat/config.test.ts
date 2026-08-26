@@ -226,7 +226,7 @@ test('Config files can affect the theme', async () => {
   `)
 })
 
-// https://github.com/tailwindlabs/tailwindcss/issues/19091
+// https://github.com/olienath/tailwindxss/issues/19091
 test('Accessing a default color if a sub-color exists via CSS should work as expected', async () => {
   expect(
     await compileCss(

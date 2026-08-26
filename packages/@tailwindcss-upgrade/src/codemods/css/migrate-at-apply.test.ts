@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import dedent from 'dedent'
 import postcss from 'postcss'
 import { expect, it, vi } from 'vitest'
@@ -12,7 +12,7 @@ const css = dedent
 async function migrate(input: string, config: Config = {}) {
   let designSystem = await __unstable__loadDesignSystem(
     css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       /* TODO(perf): Only here to speed up the tests */
       @theme {
@@ -85,7 +85,7 @@ it(
           migrateAtApply({
             designSystem: await __unstable__loadDesignSystem(
               css`
-                @import 'tailwindcss' prefix(tw);
+                @import 'tailwindxss' prefix(tw);
 
                 /* TODO(perf): Only here to speed up the tests */
                 @theme {

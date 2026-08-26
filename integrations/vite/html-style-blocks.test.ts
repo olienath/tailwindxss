@@ -8,20 +8,20 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "tailwindcss": "workspace:^"
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
-            "@tailwindcss/vite": "workspace:^",
+            "@tailwindxss/vite": "workspace:^",
             "vite": "^7"
           }
         }
       `,
       'vite.config.ts': ts`
         import { defineConfig } from 'vite'
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
 
         export default defineConfig({
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         })
       `,
       'index.html': html`

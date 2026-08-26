@@ -1,4 +1,4 @@
-import { Scanner } from '@tailwindcss/oxide'
+import { Scanner } from '@tailwindxss/oxide'
 import { bench } from 'vitest'
 import { compile } from '.'
 

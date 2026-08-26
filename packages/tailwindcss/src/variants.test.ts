@@ -1829,7 +1829,7 @@ test('not', async () => {
     "
   `)
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/20058
+  // https://github.com/olienath/tailwindxss/issues/20058
   expect(
     await run(
       ['not-has-a:flex', 'not-has-b:flex', 'not-has-c:flex', 'not-has-d:flex'],

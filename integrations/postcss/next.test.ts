@@ -13,15 +13,15 @@ test(
             "next": "^14"
           },
           "devDependencies": {
-            "@tailwindcss/postcss": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/postcss": "workspace:^",
+            "tailwindxss": "workspace:^"
           }
         }
       `,
       'postcss.config.mjs': js`
         export default {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
@@ -52,8 +52,8 @@ test(
         }
       `,
       'app/globals.css': css`
-        @reference 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
     },
   },
@@ -98,15 +98,15 @@ describe.each(['turbo', 'webpack'])('%s', (bundler) => {
               "next": "^14"
             },
             "devDependencies": {
-              "@tailwindcss/postcss": "workspace:^",
-              "tailwindcss": "workspace:^"
+              "@tailwindxss/postcss": "workspace:^",
+              "tailwindxss": "workspace:^"
             }
           }
         `,
         'postcss.config.mjs': js`
           export default {
             plugins: {
-              '@tailwindcss/postcss': {},
+              '@tailwindxss/postcss': {},
             },
           }
         `,
@@ -135,8 +135,8 @@ describe.each(['turbo', 'webpack'])('%s', (bundler) => {
           }
         `,
         'app/globals.css': css`
-          @reference 'tailwindcss/theme';
-          @import 'tailwindcss/utilities';
+          @reference 'tailwindxss/theme';
+          @import 'tailwindxss/utilities';
         `,
       },
     },
@@ -194,15 +194,15 @@ test(
             "next": "^14"
           },
           "devDependencies": {
-            "@tailwindcss/postcss": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/postcss": "workspace:^",
+            "tailwindxss": "workspace:^"
           }
         }
       `,
       'postcss.config.mjs': js`
         export default {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
@@ -239,7 +239,7 @@ test(
         }
       `,
       'app/globals.css': css`
-        @import 'tailwindcss/utilities' source(none);
+        @import 'tailwindxss/utilities' source(none);
         @source './**/*.{js,ts,jsx,tsx,mdx}';
       `,
     },
@@ -272,15 +272,15 @@ test(
             "next": "^14"
           },
           "devDependencies": {
-            "@tailwindcss/postcss": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/postcss": "workspace:^",
+            "tailwindxss": "workspace:^"
           }
         }
       `,
       'postcss.config.mjs': js`
         export default {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
@@ -307,8 +307,8 @@ test(
         }
       `,
       'app/globals.css': css`
-        @import 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
     },
   },
@@ -370,8 +370,8 @@ test(
             "@ducanh2912/next-pwa": "^10.2.9"
           },
           "devDependencies": {
-            "@tailwindcss/postcss": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/postcss": "workspace:^",
+            "tailwindxss": "workspace:^"
           }
         }
       `,
@@ -383,7 +383,7 @@ test(
       'postcss.config.mjs': js`
         export default {
           plugins: {
-            '@tailwindcss/postcss': {},
+            '@tailwindxss/postcss': {},
           },
         }
       `,
@@ -423,8 +423,8 @@ test(
         }
       `,
       'app/globals.css': css`
-        @import 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
     },
   },

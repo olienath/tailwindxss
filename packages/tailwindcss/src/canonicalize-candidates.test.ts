@@ -103,7 +103,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
     let preparedExpected = expected.split(/\s+/g).map(prepare)
 
     if (strategy === 'prefix') {
-      input = input.replace("@import 'tailwindcss';", "@import 'tailwindcss' prefix(tw);")
+      input = input.replace("@import 'tailwindxss';", "@import 'tailwindxss' prefix(tw);")
     }
 
     let designSystem = await designSystems.get(__dirname).get(input)
@@ -132,7 +132,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       ['bg-gradient-to-tl', 'bg-linear-to-tl'],
     ])(testName, { timeout }, async (candidate, expected) => {
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `
 
       await expectCanonicalization(input, candidate, expected)
@@ -166,7 +166,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
 
     test.each(deprecated)(testName, { timeout }, async (candidate, expected) => {
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `
 
       await expectCanonicalization(input, candidate, expected)
@@ -191,7 +191,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
         { timeout },
         async (candidate, expected) => {
           let input = css`
-            @import 'tailwindcss';
+            @import 'tailwindxss';
 
             ${customImplementations}
           `
@@ -296,7 +296,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       ['[--foo:calc(0*1rem)]', '[--foo:calc(0*1rem)]'],
     ])(testName, { timeout }, async (candidate, expected) => {
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `
 
       await expectCanonicalization(input, candidate, expected)
@@ -352,7 +352,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       ['[grid-template-columns:repeat(2,minmax(0,1fr))]', 'grid-cols-2'],
     ])(testName, { timeout }, async (candidate, expected) => {
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
 
         @theme {
           --*: initial;
@@ -488,7 +488,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       ['-mt-[calc(-1*calc(-1*var(--my-var)))]', '-mt-(--my-var)'], // Move `-` out
     ])(testName, { timeout }, async (candidate, expected) => {
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @theme {
           --color-white: #fff;
         }
@@ -504,7 +504,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       let expected = 'custom'
 
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @theme {
           --*: initial;
         }
@@ -524,7 +524,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
         let expected = 'custom-value'
 
         let input = css`
-          @import 'tailwindcss';
+          @import 'tailwindxss';
           @theme {
             --*: initial;
           }
@@ -545,7 +545,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
         let expected = 'example-4'
 
         let input = css`
-          @import 'tailwindcss';
+          @import 'tailwindxss';
           @theme {
             --*: initial;
           }
@@ -569,7 +569,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       'migrate custom @utility from arbitrary values to bare values and named values (based on theme)',
       async (candidate, expected) => {
         let input = css`
-          @import 'tailwindcss';
+          @import 'tailwindxss';
           @theme {
             --*: initial;
             --example-a: 8;
@@ -590,7 +590,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
         ['text-[CanvasText]', 'text-canvas'],
       ])(`migrate arbitrary value to theme value ${testName}`, async (candidate, expected) => {
         let input = css`
-          @import 'tailwindcss';
+          @import 'tailwindxss';
           ${theme} {
             --*: initial;
             --color-canvas: CanvasText;
@@ -616,7 +616,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
         { timeout },
         async (candidate, expected) => {
           let input = css`
-            @import 'tailwindcss';
+            @import 'tailwindxss';
             ${theme} {
               --*: initial;
               --breakpoint-md: 48rem;
@@ -636,7 +636,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
         let candidate = 'font-[foo,bar,baz]'
         let expected = 'font-example'
         let input = css`
-          @import 'tailwindcss';
+          @import 'tailwindxss';
           @theme {
             --*: initial;
             --font-example: foo, bar, baz;
@@ -678,7 +678,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       ['w-[256px]', 'w-128', '2px'],
     ])(`${testName} (spacing = \`%s\`)`, { timeout }, async (candidate, expected, spacing) => {
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
 
         @theme {
           --*: initial;
@@ -692,7 +692,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
 
   describe('bare values', () => {
     let input = css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
       @theme {
         --*: initial;
         --spacing: 0.25rem;
@@ -718,7 +718,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
 
   describe('arbitrary variants', () => {
     let input = css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
       @theme {
         --*: initial;
         --breakpoint-lg: 64rem;
@@ -759,7 +759,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       let candidate = '[&:hover]:flex'
       let expected = '[&:hover]:flex'
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @theme {
           --*: initial;
         }
@@ -774,7 +774,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       let candidate = '[&:hover]:flex'
       let expected = 'hover:flex'
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @theme {
           --*: initial;
         }
@@ -790,7 +790,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       let candidate = '[&:hover]:flex'
       let expected = 'hover:flex'
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @theme {
           --*: initial;
         }
@@ -808,7 +808,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       let candidate = '[&.macos]:flex'
       let expected = 'is-macos:flex'
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @theme {
           --*: initial;
         }
@@ -822,7 +822,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       let candidate = '[@media(prefers-reduced-transparency:reduce)]:flex'
       let expected = 'transparency-safe:flex'
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @theme {
           --*: initial;
         }
@@ -839,7 +839,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
 
   describe('drop unnecessary data types', () => {
     let input = css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
       @theme {
         --*: initial;
         --color-red-500: red;
@@ -953,13 +953,13 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       ],
     ])(testName, { timeout }, async (candidate, expected) => {
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `
       await expectCanonicalization(input, candidate, expected)
     })
   })
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/20365
+  // https://github.com/olienath/tailwindxss/issues/20365
   describe('media query and container query variants', () => {
     test.each([
       // Breakpoints (`--breakpoint-lg: 64rem`, `--breakpoint-md: 48rem`)
@@ -991,7 +991,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       ['@min-md:flex', '@min-md:flex'],
     ])(testName, { timeout }, async (candidate, expected) => {
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `
 
       await expectCanonicalization(input, candidate, expected)
@@ -1010,7 +1010,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       ['@max-[28rem]:flex', '@max-md:flex'],
     ])(`${testName} (no rem option)`, { timeout }, async (candidate, expected) => {
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `
 
       await expectCanonicalization(input, candidate, expected, {
@@ -1126,7 +1126,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       ['[&:has([data-slot=description])]:flex', 'has-data-[slot=description]:flex'],
     ])(testName, { timeout }, async (candidate, expected) => {
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `
       await expectCanonicalization(input, candidate, expected)
     })
@@ -1134,7 +1134,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
 
   describe('optimize modifier', () => {
     let input = css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
       @theme {
         --*: initial;
         --color-red-500: red;
@@ -1215,7 +1215,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       ['[font-size:14px] [line-height:1.625]', 'text-sm/relaxed'],
     ])(testName, { timeout }, async (candidates, expected) => {
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `
       await expectCanonicalization(input, candidates, expected)
     })
@@ -1249,13 +1249,13 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
       ).map((classes) => [classes.join(' ').padEnd(40, ' '), 'text-[15px]/[28.5px]']),
     ])(testName, { timeout }, async (candidates, expected) => {
       let input = css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `
       await expectCanonicalization(input, candidates.trim(), expected)
     })
   })
 
-  // https://github.com/tailwindlabs/tailwindcss-intellisense/issues/1558
+  // https://github.com/olienath/tailwindxss-intellisense/issues/1558
   test.each([
     ['tracking-[-0.05em]', 'tracking-tighter'],
     ['tracking-[-0.025em]', 'tracking-tight'],
@@ -1274,7 +1274,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
   ])(testName, { timeout }, async (candidate, expected) => {
     await expectCanonicalization(
       css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         @theme {
           --tracking-tighter: -0.05em;
           --tracking-tight: -0.025em;
@@ -1307,31 +1307,31 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
     ['m-[min(100%,--spacing(6))]', 'm-[min(100%,--spacing(6))]'],
   ])(testName, async (candidate, expected) => {
     let input = css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
     `
 
     await expectCanonicalization(input, candidate, expected)
   })
 
-  // https://github.com/tailwindlabs/tailwindcss-intellisense/issues/1573
+  // https://github.com/olienath/tailwindxss-intellisense/issues/1573
   test.each([
     ['-mt-[0.04in]', 'mt-[-0.04in]'],
     ['mt-[-0.04in]', 'mt-[-0.04in]'],
     ['-mt-[-0.04in]', 'mt-[0.04in]'],
   ])(testName, { timeout }, async (candidate, expected) => {
     let input = css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
     `
 
     await expectCanonicalization(input, candidate, expected)
   })
 
-  // https://github.com/tailwindlabs/tailwindcss-intellisense/issues/1591
+  // https://github.com/olienath/tailwindxss-intellisense/issues/1591
   test.each([
     ['w-[calc(100%/3.5)]', 'w-[calc(100%/3.5)]'], // Not w-[28.571428571428573%]
   ])(testName, { timeout }, async (candidate, expected) => {
     let input = css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
     `
 
     await expectCanonicalization(input, candidate, expected)
@@ -1412,11 +1412,11 @@ describe('options', () => {
 })
 
 describe('regressions', () => {
-  // https://github.com/schoero/eslint-plugin-better-tailwindcss/issues/321
+  // https://github.com/schoero/eslint-plugin-better-tailwindxss/issues/321
   {
     test('a subset of classes should be canonicalizable', { timeout }, async () => {
       let designSystem = await designSystems.get(__dirname).get(css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `)
 
       let options: CanonicalizeOptions = {
@@ -1432,7 +1432,7 @@ describe('regressions', () => {
 
     test('collapse canonicalization is not affected by previous calls', { timeout }, async () => {
       let designSystem = await designSystems.get(__dirname).get(css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `)
 
       let options: CanonicalizeOptions = {
@@ -1457,13 +1457,13 @@ describe('regressions', () => {
     })
   }
 
-  // https://github.com/tailwindlabs/tailwindcss/pull/19727
+  // https://github.com/olienath/tailwindxss/pull/19727
   test(
     'collapse does not crash when utilities with no standard properties are present',
     { timeout },
     async () => {
       let designSystem = await designSystems.get(__dirname).get(css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `)
 
       let options: CanonicalizeOptions = {
@@ -1497,7 +1497,7 @@ describe('regressions', () => {
     },
   )
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/19835
+  // https://github.com/olienath/tailwindxss/issues/19835
   test.each([
     // Arbitrary values should be collapsed to another arbitrary value
     [
@@ -1515,7 +1515,7 @@ describe('regressions', () => {
     { timeout },
     async (candidates, expected) => {
       let designSystem = await designSystems.get(__dirname).get(css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `)
 
       let options: CanonicalizeOptions = {
@@ -1528,14 +1528,14 @@ describe('regressions', () => {
     },
   )
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/20051
+  // https://github.com/olienath/tailwindxss/issues/20051
   test(
     'does not crash when plugin matchComponents rejects speculative values during collapse',
     { timeout },
     async () => {
       let designSystem = await __unstable__loadDesignSystem(
         css`
-          @import 'tailwindcss';
+          @import 'tailwindxss';
           @plugin "./plugin.js";
         `,
         {
@@ -1575,10 +1575,10 @@ describe('regressions', () => {
     },
   )
 
-  // https://github.com/tailwindlabs/tailwindcss-intellisense/issues/1579
+  // https://github.com/olienath/tailwindxss-intellisense/issues/1579
   test('does not suggest invalid alternative when canonicalizing calc expressions', async () => {
     let designSystem = await designSystems.get(__dirname).get(css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
     `)
 
     let options: CanonicalizeOptions = {
@@ -1590,10 +1590,10 @@ describe('regressions', () => {
     expect(designSystem.canonicalizeCandidates(['px-[calc(1rem+0px)]'], options)).toEqual(['px-4'])
   })
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/20295
+  // https://github.com/olienath/tailwindxss/issues/20295
   test('canonicalizations work when casing of arbitrary values is different', async () => {
     let designSystem = await designSystems.get(__dirname).get(css`
-      @import 'tailwindcss';
+      @import 'tailwindxss';
       @theme {
         --color-brand-purple: #3f3cbb;
       }
@@ -1616,7 +1616,7 @@ describe('regressions', () => {
     ])
   })
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/20365
+  // https://github.com/olienath/tailwindxss/issues/20365
   test('canonicalizes min/max media query and container query variants', async () => {
     let designSystem = await __unstable__loadDesignSystem(
       css`
@@ -1639,7 +1639,7 @@ describe('regressions', () => {
     ])
   })
 
-  // https://github.com/tailwindlabs/tailwindcss-intellisense/issues/1610
+  // https://github.com/olienath/tailwindxss-intellisense/issues/1610
   test('does not merge utilities whose theme variables resolve to CSS-wide keywords', async () => {
     let designSystem = await __unstable__loadDesignSystem(
       css`

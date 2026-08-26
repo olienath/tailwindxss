@@ -8,8 +8,8 @@ const WORKSPACE = {
         "@solidjs/start": "^1",
         "solid-js": "^1",
         "vinxi": "^0",
-        "@tailwindcss/vite": "workspace:^",
-        "tailwindcss": "workspace:^"
+        "@tailwindxss/vite": "workspace:^",
+        "tailwindxss": "workspace:^"
       }
     }
   `,
@@ -23,11 +23,11 @@ const WORKSPACE = {
   `,
   'app.config.js': ts`
     import { defineConfig } from '@solidjs/start/config'
-    import tailwindcss from '@tailwindcss/vite'
+    import tailwindxss from '@tailwindxss/vite'
 
     export default defineConfig({
       vite: {
-        plugins: [tailwindcss()],
+        plugins: [tailwindxss()],
       },
     })
   `,
@@ -61,7 +61,7 @@ const WORKSPACE = {
       return <h1 class="underline">Hello world!</h1>
     }
   `,
-  'src/app.css': css`@import 'tailwindcss';`,
+  'src/app.css': css`@import 'tailwindxss';`,
 }
 
 test(

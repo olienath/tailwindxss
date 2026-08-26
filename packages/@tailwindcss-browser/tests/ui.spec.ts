@@ -39,7 +39,7 @@ test('custom css', async ({ page }) => {
   await server.render({
     page,
     head: html`
-      <style data-css type="text/tailwindcss">
+      <style data-css type="text/tailwindxss">
         .foo {
           @apply bg-red;
         }
@@ -65,7 +65,7 @@ test('changes to `@theme`', async ({ page }) => {
   await server.render({
     page,
     head: html`
-      <style data-css type="text/tailwindcss">
+      <style data-css type="text/tailwindxss">
         @theme {
           --color-primary: #ff0000;
         }
@@ -125,8 +125,8 @@ async function createServer() {
           <meta http-equiv="X-UA-Compatible" content="IE=edge" />
           <meta name="viewport" content="width=device-width, initial-scale=1.0" />
           <title>Document</title>
-          <script src="/tailwindcss.js"></script>
-          <style type="text/tailwindcss">
+          <script src="/tailwindxss.js"></script>
+          <style type="text/tailwindxss">
             @theme {
               --color-red: #ff0000;
               --color-green: #00ff00;
@@ -153,8 +153,8 @@ async function createServer() {
   const router = createRouter()
 
   router.get(
-    '/tailwindcss.js',
-    defineEventHandler(() => readFile(require.resolve('@tailwindcss/browser'))),
+    '/tailwindxss.js',
+    defineEventHandler(() => readFile(require.resolve('@tailwindxss/browser'))),
   )
 
   app.use(router)

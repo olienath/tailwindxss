@@ -1,3 +1,3 @@
-# `@tailwindcss/oxide-linux-arm64-gnu`
+# `@tailwindxss/oxide-linux-arm64-gnu`
 
-This is the **aarch64-unknown-linux-gnu** binary for `@tailwindcss/oxide`
+This is the **aarch64-unknown-linux-gnu** binary for `@tailwindxss/oxide`

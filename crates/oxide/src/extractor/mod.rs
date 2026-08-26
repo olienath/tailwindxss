@@ -575,7 +575,7 @@ mod tests {
             (r#"%w[flex]"#, vec!["flex"]),
             (r#"%w[flex items-center]"#, vec!["flex", "items-center"]),
             (r#"%w[[color:red]]"#, vec!["[color:red]"]),
-            // See: https://github.com/tailwindlabs/tailwindcss/issues/13778
+            // See: https://github.com/olienath/tailwindxss/issues/13778
             (
                 r#"def call = tag.span "Foo", class: %w[rounded-full h-0.75 w-0.75]"#,
                 vec![
@@ -620,7 +620,7 @@ mod tests {
         }
     }
 
-    // Pug syntax, see: https://github.com/tailwindlabs/tailwindcss/issues/14005
+    // Pug syntax, see: https://github.com/olienath/tailwindxss/issues/14005
     #[test]
     fn test_pug_syntax() {
         for (input, expected) in [
@@ -648,7 +648,7 @@ mod tests {
         }
     }
 
-    // Slim syntax, see: https://github.com/tailwindlabs/tailwindcss/issues/16790
+    // Slim syntax, see: https://github.com/olienath/tailwindxss/issues/16790
     #[test]
     fn test_slim_syntax() {
         for (input, expected) in [
@@ -668,7 +668,7 @@ mod tests {
         }
     }
 
-    // C# syntax, see: https://github.com/tailwindlabs/tailwindcss/issues/16189#issue-2826350984
+    // C# syntax, see: https://github.com/olienath/tailwindxss/issues/16189#issue-2826350984
     #[test]
     fn test_csharp_syntax() {
         for (input, expected) in [
@@ -686,7 +686,7 @@ mod tests {
         }
     }
 
-    // Clojure syntax, see: https://github.com/tailwindlabs/tailwindcss/issues/16189#issuecomment-2642438176
+    // Clojure syntax, see: https://github.com/olienath/tailwindxss/issues/16189#issuecomment-2642438176
     #[test]
     fn test_clojure_syntax() {
         for (input, expected) in [
@@ -708,7 +708,7 @@ mod tests {
         }
     }
 
-    // Gleam syntax, see: https://github.com/tailwindlabs/tailwindcss/issues/15632#issuecomment-2617431021
+    // Gleam syntax, see: https://github.com/olienath/tailwindxss/issues/15632#issuecomment-2617431021
     #[test]
     fn test_gleam_syntax() {
         for (input, expected) in [
@@ -784,7 +784,7 @@ mod tests {
         }
     }
 
-    // See: https://github.com/tailwindlabs/tailwindcss/issues/16750
+    // See: https://github.com/olienath/tailwindxss/issues/16750
     #[test]
     fn test_js_tuple_syntax() {
         for (input, expected) in [
@@ -817,7 +817,7 @@ mod tests {
         }
     }
 
-    // See: https://github.com/tailwindlabs/tailwindcss/issues/16801
+    // See: https://github.com/olienath/tailwindxss/issues/16801
     #[test]
     fn test_angular_binding_syntax() {
         for (input, expected) in [
@@ -893,7 +893,7 @@ mod tests {
         );
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/16999
+    // https://github.com/olienath/tailwindxss/issues/16999
     #[test]
     fn test_twig_syntax() {
         assert_extract_candidates_contains(
@@ -908,7 +908,7 @@ mod tests {
         );
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/20233
+    // https://github.com/olienath/tailwindxss/issues/20233
     #[test]
     fn test_template_toolkit_syntax() {
         assert_extract_candidates_contains(
@@ -920,7 +920,7 @@ mod tests {
         );
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/17050
+    // https://github.com/olienath/tailwindxss/issues/17050
     #[test]
     fn test_haml_syntax() {
         for (input, expected) in [
@@ -969,7 +969,7 @@ mod tests {
         }
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/17088
+    // https://github.com/olienath/tailwindxss/issues/17088
     #[test]
     fn test_fluid_template_syntax() {
         let input = r#"
@@ -995,7 +995,7 @@ mod tests {
         );
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/16982
+    // https://github.com/olienath/tailwindxss/issues/16982
     #[test]
     fn test_arbitrary_container_queries_syntax() {
         assert_extract_sorted_candidates(
@@ -1010,7 +1010,7 @@ mod tests {
         );
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/17023
+    // https://github.com/olienath/tailwindxss/issues/17023
     #[test]
     fn test_js_embedded_in_php_syntax() {
         // Escaped single quotes
@@ -1044,7 +1044,7 @@ mod tests {
         );
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/16978
+    // https://github.com/olienath/tailwindxss/issues/16978
     #[test]
     fn test_classes_containing_number_followed_by_dash_or_underscore() {
         assert_extract_sorted_candidates(
@@ -1053,7 +1053,7 @@ mod tests {
         );
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/16983
+    // https://github.com/olienath/tailwindxss/issues/16983
     #[test]
     fn test_arbitrary_variable_with_data_type() {
         assert_extract_sorted_candidates(
@@ -1066,7 +1066,7 @@ mod tests {
         );
     }
 
-    // See: https://github.com/tailwindlabs/tailwindcss/issues/18092
+    // See: https://github.com/olienath/tailwindxss/issues/18092
     #[test]
     fn test_leptos_rs_view_class_colon_syntax() {
         for (input, expected) in [

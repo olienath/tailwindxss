@@ -11,8 +11,8 @@ import { writeFileSafely } from '../../utils/write-file-safely'
 // module.exports = {
 //   plugins: {
 //     'postcss-import': {},
-//     'tailwindcss/nesting': 'postcss-nesting',
-//     tailwindcss: {},
+//     'tailwindxss/nesting': 'postcss-nesting',
+//     tailwindxss: {},
 //     autoprefixer: {},
 //   }
 // }
@@ -104,8 +104,8 @@ export async function migratePostCSSConfig(base: string) {
 
     if (location !== null) {
       try {
-        await pkg(base).add(['@tailwindcss/postcss@latest'], location)
-        success(`Installed package: ${highlight('@tailwindcss/postcss')}`, { prefix: '↳ ' })
+        await pkg(base).add(['@tailwindxss/postcss@latest'], location)
+        success(`Installed package: ${highlight('@tailwindxss/postcss')}`, { prefix: '↳ ' })
       } catch {}
     }
   }
@@ -171,11 +171,11 @@ async function migratePostCSSJSConfig(configPath: string): Promise<{
 
     if (isTailwindCSSPlugin(line)) {
       didAddPostcssClient = true
-      newLines.push(line.replace('tailwindcss:', `'@tailwindcss/postcss':`))
+      newLines.push(line.replace('tailwindcss:', `'@tailwindxss/postcss':`))
     } else if (isAutoprefixerPlugin(line)) {
       didRemoveAutoprefixer = true
     } else if (isPostCSSImportPlugin(line)) {
-      // Check that there are no unknown plugins before the tailwindcss plugin
+      // Check that there are no unknown plugins before the tailwindxss plugin
       let hasUnknownPluginsBeforeTailwindCSS = false
       for (let j = i + 1; j < lines.length; j++) {
         let nextLine = lines[j]
@@ -195,10 +195,10 @@ async function migratePostCSSJSConfig(configPath: string): Promise<{
         newLines.push(line)
       }
     } else if (isTailwindCSSNestingPlugin(line)) {
-      // Check if the following rule is the tailwindcss plugin
+      // Check if the following rule is the tailwindxss plugin
       let nextLine = lines[i + 1]
       if (isTailwindCSSPlugin(nextLine)) {
-        // Since this plugin is bundled with `tailwindcss`, we don't need to
+        // Since this plugin is bundled with `tailwindxss`, we don't need to
         // clean up a package when deleting this line.
       } else {
         newLines.push(line)
@@ -245,11 +245,11 @@ async function migratePostCSSJsonConfig(json: any): Promise<{
 
     if (isTailwindCSSPlugin(plugin, options)) {
       didAddPostcssClient = true
-      newPlugins.push(['@tailwindcss/postcss', options])
+      newPlugins.push(['@tailwindxss/postcss', options])
     } else if (isAutoprefixerPlugin(plugin, options)) {
       didRemoveAutoprefixer = true
     } else if (isPostCSSImportPlugin(plugin, options)) {
-      // Check that there are no unknown plugins before the tailwindcss plugin
+      // Check that there are no unknown plugins before the tailwindxss plugin
       let hasUnknownPluginsBeforeTailwindCSS = false
       for (let j = i + 1; j < plugins.length; j++) {
         let [nextPlugin, nextOptions] = plugins[j]
@@ -269,10 +269,10 @@ async function migratePostCSSJsonConfig(json: any): Promise<{
         newPlugins.push([plugin, options])
       }
     } else if (isTailwindCSSNestingPlugin(plugin, options)) {
-      // Check if the following rule is the tailwindcss plugin
+      // Check if the following rule is the tailwindxss plugin
       let [nextPlugin, nextOptions] = plugins[i + 1]
       if (isTailwindCSSPlugin(nextPlugin, nextOptions)) {
-        // Since this plugin is bundled with `tailwindcss`, we don't need to
+        // Since this plugin is bundled with `tailwindxss`, we don't need to
         // clean up a package when deleting this line.
       } else {
         newPlugins.push([plugin, options])

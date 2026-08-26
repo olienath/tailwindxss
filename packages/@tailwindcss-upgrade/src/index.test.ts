@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import dedent from 'dedent'
 import path from 'node:path'
 import postcss from 'postcss'
@@ -13,7 +13,7 @@ const css = dedent
 
 let designSystem = await __unstable__loadDesignSystem(
   css`
-    @import 'tailwindcss';
+    @import 'tailwindxss';
   `,
   { base: __dirname },
 )
@@ -96,7 +96,7 @@ it('should migrate a stylesheet', async () => {
       config,
     ),
   ).toMatchInlineSnapshot(`
-    "@import 'tailwindcss';
+    "@import 'tailwindxss';
 
     /*
       The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -164,7 +164,7 @@ it('should migrate a stylesheet (with imports)', async () => {
       config,
     ),
   ).toMatchInlineSnapshot(`
-    "@import 'tailwindcss';
+    "@import 'tailwindxss';
     @import './my-base.css' layer(base);
     @import './my-components.css' layer(components);
     @import './my-utilities.css' layer(utilities);
@@ -209,7 +209,7 @@ it('should migrate a stylesheet (with preceding rules that should be wrapped in 
     "@charset "UTF-8";
     @layer foo, bar, baz;
     /**! My license comment */
-    @import 'tailwindcss';
+    @import 'tailwindxss';
 
     /*
       The default border color has changed to \`currentcolor\` in Tailwind CSS v4,

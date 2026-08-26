@@ -17,7 +17,7 @@ const ROOT_PNPM_WORKSPACE = Yaml.parse(
   await fs.readFile(path.join(REPO_ROOT, 'pnpm-workspace.yaml'), 'utf8'),
 )
 const PUBLIC_PACKAGES = (await fs.readdir(path.join(REPO_ROOT, 'dist'))).map((name) =>
-  name.replace('tailwindcss-', '@tailwindcss/').replace('.tgz', ''),
+  name.replace('tailwindxss-', '@tailwindxss/').replace('.tgz', ''),
 )
 
 interface SpawnedProcess {
@@ -138,7 +138,7 @@ export function test(
               let upgradeBin = path.join(
                 base,
                 'node_modules',
-                '@tailwindcss',
+                '@tailwindxss',
                 'upgrade',
                 'dist',
                 'index.mjs',
@@ -154,7 +154,7 @@ export function test(
 
               let parent = path.dirname(base)
               if (parent === base) {
-                throw new Error(`Unable to resolve @tailwindcss/upgrade from ${cwd}`)
+                throw new Error(`Unable to resolve @tailwindxss/upgrade from ${cwd}`)
               }
             }
           }
@@ -597,24 +597,24 @@ function overwriteVersionsInPnpmWorkspace(content: string): string {
   }
 
   // Inject transitive dependency overwrite. This is necessary because
-  // @tailwindcss/vite internally depends on a specific version of
-  // @tailwindcss/oxide and we instead want to resolve it to the locally built
+  // @tailwindxss/vite internally depends on a specific version of
+  // @tailwindxss/oxide and we instead want to resolve it to the locally built
   // version.
   //
   // As of pnpm v10, the `pnpm.overrides` field in `package.json` is no longer
   // read. Overrides have to be defined in `pnpm-workspace.yaml` instead.
   workspace.overrides ||= {}
   for (let pkg of PUBLIC_PACKAGES) {
-    if (pkg === 'tailwindcss') {
-      // We want to be explicit about the `tailwindcss` package so our tests can
+    if (pkg === 'tailwindxss') {
+      // We want to be explicit about the `tailwindxss` package so our tests can
       // also import v3 without conflicting v4 tarballs.
-      workspace.overrides['@tailwindcss/node>tailwindcss'] = resolveVersion(pkg)
-      workspace.overrides['@tailwindcss/upgrade>tailwindcss'] = resolveVersion(pkg)
-      workspace.overrides['@tailwindcss/cli>tailwindcss'] = resolveVersion(pkg)
-      workspace.overrides['@tailwindcss/postcss>tailwindcss'] = resolveVersion(pkg)
-      workspace.overrides['@tailwindcss/turbopack>tailwindcss'] = resolveVersion(pkg)
-      workspace.overrides['@tailwindcss/vite>tailwindcss'] = resolveVersion(pkg)
-      workspace.overrides['@tailwindcss/webpack>tailwindcss'] = resolveVersion(pkg)
+      workspace.overrides['@tailwindxss/node>tailwindxss'] = resolveVersion(pkg)
+      workspace.overrides['@tailwindxss/upgrade>tailwindxss'] = resolveVersion(pkg)
+      workspace.overrides['@tailwindxss/cli>tailwindxss'] = resolveVersion(pkg)
+      workspace.overrides['@tailwindxss/postcss>tailwindxss'] = resolveVersion(pkg)
+      workspace.overrides['@tailwindxss/turbopack>tailwindxss'] = resolveVersion(pkg)
+      workspace.overrides['@tailwindxss/vite>tailwindxss'] = resolveVersion(pkg)
+      workspace.overrides['@tailwindxss/webpack>tailwindxss'] = resolveVersion(pkg)
     } else {
       workspace.overrides[pkg] = resolveVersion(pkg)
     }
@@ -629,7 +629,7 @@ function resolveVersion(dependency: string) {
 }
 
 export function stripTailwindComment(content: string) {
-  return content.replace(/\/\*! tailwindcss .*? \*\//g, '').trim()
+  return content.replace(/\/\*! tailwindxss .*? \*\//g, '').trim()
 }
 
 export let svg = dedent

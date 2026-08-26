@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import { describe, expect, test, vi } from 'vitest'
 import { DefaultMap } from '../../../../tailwindcss/src/utils/default-map'
 import * as versions from '../../utils/version'
@@ -25,7 +25,7 @@ describe.each([['default'], ['with-variant'], ['important'], ['prefix']])('%s', 
 
   // Basic input with minimal design system to keep the tests fast
   let input = css`
-    @import 'tailwindcss' ${strategy === 'prefix' ? 'prefix(tw)' : ''};
+    @import 'tailwindxss' ${strategy === 'prefix' ? 'prefix(tw)' : ''};
     @theme {
       --*: initial;
       --spacing: 0.25rem;

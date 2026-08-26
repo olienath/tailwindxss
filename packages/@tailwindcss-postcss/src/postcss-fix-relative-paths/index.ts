@@ -1,4 +1,4 @@
-import { normalizePath } from '@tailwindcss/node'
+import { normalizePath } from '@tailwindxss/node'
 import path from 'node:path'
 import type { AtRule, Plugin } from 'postcss'
 
@@ -66,7 +66,7 @@ export default function fixRelativePathsPlugin(): Plugin {
   }
 
   return {
-    postcssPlugin: 'tailwindcss-postcss-fix-relative-paths',
+    postcssPlugin: 'tailwindxss-postcss-fix-relative-paths',
     Once(root) {
       root.walkAtRules(/source|plugin|config/, fixRelativePath)
     },

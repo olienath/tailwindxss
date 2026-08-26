@@ -8,12 +8,12 @@
     "start": "next start"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "workspace:^",
+    "@tailwindxss/postcss": "workspace:^",
     "fast-glob": "^3.3.3",
     "next": "16.2.7",
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "tailwindcss": "workspace:^"
+    "tailwindxss": "workspace:^"
   },
   "devDependencies": {
     "@types/node": "catalog:",

@@ -8,8 +8,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "lightningcss": "^1",
@@ -18,11 +18,11 @@ test(
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
           css: {
             devSourcemap: true,
           },
@@ -37,7 +37,7 @@ test(
         </body>
       `,
       'src/index.css': css`
-        @import 'tailwindcss/utilities';
+        @import 'tailwindxss/utilities';
         /*  */
       `,
     },
@@ -92,7 +92,7 @@ test(
   },
 )
 
-// https://github.com/tailwindlabs/tailwindcss/issues/19930
+// https://github.com/olienath/tailwindxss/issues/19930
 test(
   'production build without Tailwind roots should not result in source map warnings',
   {
@@ -101,8 +101,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "vite": "^7"
@@ -111,11 +111,11 @@ test(
       `,
       'vite.config.ts': ts`
         import { defineConfig } from 'vite'
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
 
         export default defineConfig({
           plugins: [
-            tailwindcss(),
+            tailwindxss(),
             {
               name: 'inspect-source-map-chain',
               enforce: 'pre',

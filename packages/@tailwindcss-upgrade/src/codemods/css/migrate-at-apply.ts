@@ -48,7 +48,7 @@ export function migrateAtApply({
   }
 
   return {
-    postcssPlugin: '@tailwindcss/upgrade/migrate-at-apply',
+    postcssPlugin: '@tailwindxss/upgrade/migrate-at-apply',
     async OnceExit(root) {
       let migrations: (() => void)[] = []
       root.walkAtRules('apply', (atRule) => {

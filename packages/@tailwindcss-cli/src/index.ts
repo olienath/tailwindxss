@@ -10,14 +10,14 @@ const sharedOptions = {
   '--help': { type: 'boolean', description: 'Display usage information', alias: '-h' },
 } satisfies Arg
 
-function buildUsage(command = 'tailwindcss') {
+function buildUsage(command = 'tailwindxss') {
   return `${command} [--input input.css] [--output output.css] [--watch] [--poll=ms] [options…]`
 }
 
 function rootHelp({ invalid }: { invalid?: string } = {}) {
   help({
     invalid,
-    usage: [buildUsage('tailwindcss'), buildUsage('tailwindcss build'), canonicalize.usage()],
+    usage: [buildUsage('tailwindxss'), buildUsage('tailwindxss build'), canonicalize.usage()],
     commands: {
       build: 'Build your CSS',
       canonicalize: 'Canonicalize candidate lists',
@@ -36,7 +36,7 @@ async function run() {
 
     if ((process.stdout.isTTY && argv.length === 1) || flags['--help']) {
       help({
-        usage: [buildUsage('tailwindcss build')],
+        usage: [buildUsage('tailwindxss build')],
         options: { ...build.options(), ...sharedOptions },
       })
       process.exit(0)

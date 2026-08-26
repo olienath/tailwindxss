@@ -8,17 +8,17 @@ const cwd = path.join(__dirname, '..')
 
 let originalLockfile = await fs.readFile(path.join(cwd, '../../pnpm-lock.yaml'), 'utf-8')
 
-console.log('Overwriting dependencies for @tailwindcss/upgrade')
+console.log('Overwriting dependencies for @tailwindxss/upgrade')
 
 // Apply package patches
 let json = JSON.parse(await fs.readFile('package.json', 'utf-8'))
 json.pnpm = {
   overrides: {
-    '@tailwindcss/upgrade>tailwindcss': 'file:../../dist/tailwindcss.tgz',
-    '@tailwindcss/upgrade>@tailwindcss/node': 'file:../../dist/tailwindcss-node.tgz',
+    '@tailwindxss/upgrade>tailwindxss': 'file:../../dist/tailwindxss.tgz',
+    '@tailwindxss/upgrade>@tailwindxss/node': 'file:../../dist/tailwindxss-node.tgz',
   },
 }
-json.devDependencies['@tailwindcss/upgrade'] = 'file:../../dist/tailwindcss-upgrade.tgz'
+json.devDependencies['@tailwindxss/upgrade'] = 'file:../../dist/tailwindxss-upgrade.tgz'
 await fs.writeFile('package.json', JSON.stringify(json, null, 2))
 
 try {
@@ -27,12 +27,12 @@ try {
   console.error(error.stdout?.toString() ?? error)
 }
 
-execSync('npx @tailwindcss/upgrade --force', { cwd, stdio: 'inherit' })
+execSync('npx @tailwindxss/upgrade --force', { cwd, stdio: 'inherit' })
 
 // Undo package patches
 json = JSON.parse(await fs.readFile('package.json', 'utf-8'))
 delete json.pnpm
-delete json.devDependencies['@tailwindcss/upgrade']
+delete json.devDependencies['@tailwindxss/upgrade']
 await fs.writeFile('package.json', JSON.stringify(json, null, 2))
 
 // Restore original lockfile (to avoid unnecessary changes in git diff)

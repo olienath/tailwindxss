@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem, compile } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem, compile } from '@tailwindxss/node'
 import fs from 'node:fs/promises'
 import path, { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -34,7 +34,7 @@ export async function prepareConfig(
 
     // We create a relative path from the current file to the config file. This is
     // required so that the base for Tailwind CSS can bet inside the
-    // @tailwindcss-upgrade package and we can require `tailwindcss` properly.
+    // @tailwindxss-upgrade package and we can require `tailwindxss` properly.
     let relative = path.relative(__dirname, configFilePath)
 
     // If the path points to a file in the same directory, `path.relative` will
@@ -48,7 +48,7 @@ export async function prepareConfig(
 
     let newPrefix = userConfig.prefix ? migratePrefixValue(userConfig.prefix) : null
     let input = css`
-      @import 'tailwindcss' ${newPrefix ? `prefix(${newPrefix})` : ''};
+      @import 'tailwindxss' ${newPrefix ? `prefix(${newPrefix})` : ''};
       @config '${relative}';
     `
 
@@ -74,7 +74,7 @@ async function createResolvedUserConfig(fullConfigPath: string): Promise<Config>
   let [noopDesignSystem, unresolvedUserConfig] = await Promise.all([
     __unstable__loadDesignSystem(
       css`
-        @import 'tailwindcss';
+        @import 'tailwindxss';
       `,
       { base: __dirname },
     ),

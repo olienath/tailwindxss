@@ -1,14 +1,14 @@
 {
-  "name": "@tailwindcss/cli",
+  "name": "@tailwindxss/cli",
   "version": "4.3.3",
   "description": "A utility-first CSS framework for rapidly building custom user interfaces.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tailwindlabs/tailwindcss.git",
+    "url": "https://github.com/olienath/tailwindxss.git",
     "directory": "packages/@tailwindcss-cli"
   },
-  "bugs": "https://github.com/tailwindlabs/tailwindcss/issues",
+  "bugs": "https://github.com/olienath/tailwindxss/issues",
   "homepage": "https://tailwindcss.com",
   "scripts": {
     "lint": "tsc --noEmit",
@@ -16,7 +16,7 @@
     "dev": "pnpm run build -- --watch"
   },
   "bin": {
-    "tailwindcss": "./dist/index.mjs"
+    "tailwindxss": "./dist/index.mjs"
   },
   "exports": {
     "./package.json": "./package.json"
@@ -30,11 +30,11 @@
   },
   "dependencies": {
     "@parcel/watcher": "catalog:",
-    "@tailwindcss/node": "workspace:*",
-    "@tailwindcss/oxide": "workspace:*",
+    "@tailwindxss/node": "workspace:*",
+    "@tailwindxss/oxide": "workspace:*",
     "enhanced-resolve": "catalog:",
     "mri": "^1.2.0",
     "picocolors": "^1.1.1",
-    "tailwindcss": "workspace:*"
+    "tailwindxss": "workspace:*"
   }
 }

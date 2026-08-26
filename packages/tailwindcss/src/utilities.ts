@@ -6848,7 +6848,7 @@ export function isValidFunctionalUtilityName(name: string): boolean {
   // We might want to revisit this for Tailwind CSS v5, but for now we have to
   // make it backwards compatible.
   //
-  // PR: https://github.com/tailwindlabs/tailwindcss/pull/19696
+  // PR: https://github.com/olienath/tailwindxss/pull/19696
   //
   if (value.length === 0) {
     return true

@@ -10,12 +10,12 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.ts': ts`
-        import { type Config } from 'tailwindcss'
+        import { type Config } from 'tailwindxss'
         import defaultTheme from 'tailwindcss/defaultTheme'
 
         module.exports = {
@@ -175,7 +175,7 @@ test(
       <div class="text-superRed/superOpaque leading-superLoose"></div>
 
       --- src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @source '../node_modules/my-external-lib/**/*.{html}';
 
@@ -330,7 +330,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -339,7 +339,7 @@ test(
         src/ignored
       `,
       'tailwind.config.ts': ts`
-        import { type Config } from 'tailwindcss'
+        import { type Config } from 'tailwindxss'
 
         module.exports = {
           content: [
@@ -383,7 +383,7 @@ test(
       src/ignored
 
       --- src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @source './ignored/do-not-migrate-me.html';
       @source '../node_modules/my-external-lib/template.html';
@@ -430,12 +430,12 @@ test(
           "dependencies": {
             "tailwindcss": "^3",
             "@tailwindcss/typography": "^0.5.15",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.ts': ts`
-        import { type Config } from 'tailwindcss'
+        import { type Config } from 'tailwindxss'
         import typography from '@tailwindcss/typography'
         import customPlugin from './custom-plugin'
 
@@ -489,7 +489,7 @@ test(
     expect(await fs.dumpFiles('src/**/*.css')).toMatchInlineSnapshot(`
       "
       --- src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @plugin '@tailwindcss/typography';
       @plugin '../custom-plugin' {
@@ -561,12 +561,12 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.ts': ts`
-        import { type Config } from 'tailwindcss'
+        import { type Config } from 'tailwindxss'
 
         export default {
           theme: {
@@ -591,7 +591,7 @@ test(
     expect(await fs.dumpFiles('src/**/*.{css,ts}')).toMatchInlineSnapshot(`
       "
       --- src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @theme {
         --color-gray-50: oklch(98.5% 0 none);
@@ -643,12 +643,12 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.ts': ts`
-        import { type Config } from 'tailwindcss'
+        import { type Config } from 'tailwindxss'
 
         export default {
           theme: {
@@ -677,7 +677,7 @@ test(
     expect(await fs.dumpFiles('src/**/*.css')).toMatchInlineSnapshot(`
       "
       --- src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @config '../tailwind.config.ts';
 
@@ -704,7 +704,7 @@ test(
     expect(await fs.dumpFiles('tailwind.config.ts')).toMatchInlineSnapshot(`
       "
       --- tailwind.config.ts ---
-      import { type Config } from 'tailwindcss'
+      import { type Config } from 'tailwindxss'
 
       export default {
         theme: {
@@ -731,12 +731,12 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.ts': ts`
-        import { type Config } from 'tailwindcss'
+        import { type Config } from 'tailwindxss'
 
         export default {
           plugins: [function complexConfig() {}],
@@ -755,7 +755,7 @@ test(
     expect(await fs.dumpFiles('src/**/*.css')).toMatchInlineSnapshot(`
       "
       --- src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @config '../tailwind.config.ts';
 
@@ -782,7 +782,7 @@ test(
     expect(await fs.dumpFiles('tailwind.config.ts')).toMatchInlineSnapshot(`
       "
       --- tailwind.config.ts ---
-      import { type Config } from 'tailwindcss'
+      import { type Config } from 'tailwindxss'
 
       export default {
         plugins: [function complexConfig() {}],
@@ -800,12 +800,12 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.ts': ts`
-        import { type Config } from 'tailwindcss'
+        import { type Config } from 'tailwindxss'
 
         export default {
           theme: {
@@ -829,7 +829,7 @@ test(
     expect(await fs.dumpFiles('src/**/*.css')).toMatchInlineSnapshot(`
       "
       --- src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @config '../tailwind.config.ts';
 
@@ -856,7 +856,7 @@ test(
     expect(await fs.dumpFiles('tailwind.config.ts')).toMatchInlineSnapshot(`
       "
       --- tailwind.config.ts ---
-      import { type Config } from 'tailwindcss'
+      import { type Config } from 'tailwindxss'
 
       export default {
         theme: {
@@ -879,7 +879,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -939,7 +939,7 @@ test(
     expect(await fs.dumpFiles('project-{a,b}/**/*.{css,ts}')).toMatchInlineSnapshot(`
       "
       --- project-a/src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @theme {
         --color-primary: red;
@@ -964,7 +964,7 @@ test(
       }
 
       --- project-b/src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @theme {
         --color-primary: blue;
@@ -1000,7 +1000,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -1039,7 +1039,7 @@ test(
     expect(await fs.dumpFiles('frontend/**/*.css')).toMatchInlineSnapshot(`
       "
       --- frontend/src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @source '../../backend/mails/**/*.blade.php';
 
@@ -1077,7 +1077,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -1124,7 +1124,7 @@ test(
     expect(await fs.dumpFiles('src/*.css')).toMatchInlineSnapshot(`
       "
       --- src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @custom-variant aria-baz (&[aria-qux="true"]);
       @custom-variant aria-asc (&[aria-sort="ascending"]);
@@ -1160,7 +1160,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -1199,7 +1199,7 @@ test(
     expect(await fs.dumpFiles('src/*.css')).toMatchInlineSnapshot(`
       "
       --- src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @custom-variant data-bar (&[data-baz]);
       @custom-variant data-checked (&[data-ui~="checked"]);
@@ -1234,7 +1234,7 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
@@ -1275,7 +1275,7 @@ test(
     expect(await fs.dumpFiles('src/*.css')).toMatchInlineSnapshot(`
       "
       --- src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @custom-variant supports-foo {
         @supports (bar: var(--foo)) {
@@ -1324,12 +1324,12 @@ describe('border compatibility', () => {
           {
             "dependencies": {
               "tailwindcss": "^3",
-              "@tailwindcss/upgrade": "workspace:^"
+              "@tailwindxss/upgrade": "workspace:^"
             }
           }
         `,
         'tailwind.config.ts': ts`
-          import { type Config } from 'tailwindcss'
+          import { type Config } from 'tailwindxss'
 
           // Empty / default config
           export default {
@@ -1351,7 +1351,7 @@ describe('border compatibility', () => {
       expect(await fs.dumpFiles('src/**/*.css')).toMatchInlineSnapshot(`
         "
         --- src/input.css ---
-        @import 'tailwindcss';
+        @import 'tailwindxss';
 
         /*
           The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -1383,12 +1383,12 @@ describe('border compatibility', () => {
           {
             "dependencies": {
               "tailwindcss": "^3",
-              "@tailwindcss/upgrade": "workspace:^"
+              "@tailwindxss/upgrade": "workspace:^"
             }
           }
         `,
         'tailwind.config.ts': ts`
-          import { type Config } from 'tailwindcss'
+          import { type Config } from 'tailwindxss'
 
           export default {
             theme: {
@@ -1413,7 +1413,7 @@ describe('border compatibility', () => {
       expect(await fs.dumpFiles('src/**/*.css')).toMatchInlineSnapshot(`
         "
         --- src/input.css ---
-        @import 'tailwindcss';
+        @import 'tailwindxss';
 
         /*
           The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -1445,12 +1445,12 @@ describe('border compatibility', () => {
           {
             "dependencies": {
               "tailwindcss": "^3",
-              "@tailwindcss/upgrade": "workspace:^"
+              "@tailwindxss/upgrade": "workspace:^"
             }
           }
         `,
         'tailwind.config.ts': ts`
-          import { type Config } from 'tailwindcss'
+          import { type Config } from 'tailwindxss'
 
           export default {
             theme: {
@@ -1475,26 +1475,26 @@ describe('border compatibility', () => {
       expect(await fs.dumpFiles('src/**/*.css')).toMatchInlineSnapshot(`
         "
         --- src/input.css ---
-        @import 'tailwindcss';
+        @import 'tailwindxss';
         "
       `)
     },
   )
 
   test(
-    'migrate border compatibility in the file that uses the `@import "tailwindcss"` import',
+    'migrate border compatibility in the file that uses the `@import "tailwindxss"` import',
     {
       fs: {
         'package.json': json`
           {
             "dependencies": {
               "tailwindcss": "^3",
-              "@tailwindcss/upgrade": "workspace:^"
+              "@tailwindxss/upgrade": "workspace:^"
             }
           }
         `,
         'tailwind.config.ts': ts`
-          import { type Config } from 'tailwindcss'
+          import { type Config } from 'tailwindxss'
 
           export default {
             theme: {},
@@ -1517,7 +1517,7 @@ describe('border compatibility', () => {
         @import './tailwind.css';
 
         --- src/tailwind.css ---
-        @import 'tailwindcss';
+        @import 'tailwindxss';
 
         /*
           The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -1542,19 +1542,19 @@ describe('border compatibility', () => {
   )
 
   test(
-    'migrate border compatibility in the file that uses the `@import "tailwindcss/preflight"` import',
+    'migrate border compatibility in the file that uses the `@import "tailwindxss/preflight"` import',
     {
       fs: {
         'package.json': json`
           {
             "dependencies": {
               "tailwindcss": "^3",
-              "@tailwindcss/upgrade": "workspace:^"
+              "@tailwindxss/upgrade": "workspace:^"
             }
           }
         `,
         'tailwind.config.ts': ts`
-          import { type Config } from 'tailwindcss'
+          import { type Config } from 'tailwindxss'
 
           export default {
             theme: {},
@@ -1585,8 +1585,8 @@ describe('border compatibility', () => {
       expect(await fs.dumpFiles('src/**/*.css')).toMatchInlineSnapshot(`
         "
         --- src/base.css ---
-        @import 'tailwindcss/theme' layer(theme);
-        @import 'tailwindcss/preflight' layer(base);
+        @import 'tailwindxss/theme' layer(theme);
+        @import 'tailwindxss/preflight' layer(base);
 
         /*
           The default border color has changed to \`currentcolor\` in Tailwind CSS v4,
@@ -1619,7 +1619,7 @@ describe('border compatibility', () => {
         }
 
         --- src/utilities.css ---
-        @import 'tailwindcss/utilities' layer(utilities);
+        @import 'tailwindxss/utilities' layer(utilities);
         "
       `)
     },
@@ -1633,12 +1633,12 @@ describe('border compatibility', () => {
           {
             "dependencies": {
               "tailwindcss": "^3",
-              "@tailwindcss/upgrade": "workspace:^"
+              "@tailwindxss/upgrade": "workspace:^"
             }
           }
         `,
         'tailwind.config.ts': ts`
-          import { type Config } from 'tailwindcss'
+          import { type Config } from 'tailwindxss'
 
           export default {
             content: ['./src/**/*.html'],
@@ -1698,7 +1698,7 @@ describe('border compatibility', () => {
         ></div>
 
         --- src/input.css ---
-        @import 'tailwindcss';
+        @import 'tailwindxss';
 
         @theme {
           --spacing-100: 100px;
@@ -1745,12 +1745,12 @@ describe('border compatibility', () => {
           {
             "dependencies": {
               "tailwindcss": "^3",
-              "@tailwindcss/upgrade": "workspace:^"
+              "@tailwindxss/upgrade": "workspace:^"
             }
           }
         `,
         'tailwind.config.ts': ts`
-          import { type Config } from 'tailwindcss'
+          import { type Config } from 'tailwindxss'
 
           export default {
             content: ['./src/**/*.html'],
@@ -1808,7 +1808,7 @@ describe('border compatibility', () => {
         ></div>
 
         --- src/input.css ---
-        @import 'tailwindcss';
+        @import 'tailwindxss';
 
         @theme {
           --spacing-*: initial;
@@ -1859,12 +1859,12 @@ describe('border compatibility', () => {
           {
             "dependencies": {
               "tailwindcss": "^3",
-              "@tailwindcss/upgrade": "workspace:^"
+              "@tailwindxss/upgrade": "workspace:^"
             }
           }
         `,
         'tailwind.config.ts': ts`
-          import { type Config } from 'tailwindcss'
+          import { type Config } from 'tailwindxss'
 
           export default {
             content: ['./src/**/*.html'],
@@ -1903,7 +1903,7 @@ describe('border compatibility', () => {
         <div class="container"></div>
 
         --- src/input.css ---
-        @import 'tailwindcss';
+        @import 'tailwindxss';
 
         @utility container {
           margin-inline: auto;
@@ -1954,12 +1954,12 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.ts': ts`
-        import { type Config } from 'tailwindcss'
+        import { type Config } from 'tailwindxss'
         import defaultTheme from 'tailwindcss/defaultTheme'
 
         module.exports = {
@@ -1998,7 +1998,7 @@ test(
     expect(await fs.dumpFiles('src/**/*.css')).toMatchInlineSnapshot(`
       "
       --- src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @custom-variant dark (&:where(.dark, .dark *));
 
@@ -2040,12 +2040,12 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.ts': ts`
-        import { type Config } from 'tailwindcss'
+        import { type Config } from 'tailwindxss'
         import defaultTheme from 'tailwindcss/defaultTheme'
 
         module.exports = {
@@ -2069,7 +2069,7 @@ test(
     expect(await fs.dumpFiles('src/**/*.css')).toMatchInlineSnapshot(`
       "
       --- src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @config '../tailwind.config.ts';
 
@@ -2095,7 +2095,7 @@ test(
 
     expect((await fs.dumpFiles('tailwind.config.ts')).trim()).toMatchInlineSnapshot(`
       "--- tailwind.config.ts ---
-      import { type Config } from 'tailwindcss'
+      import { type Config } from 'tailwindxss'
       import defaultTheme from 'tailwindcss/defaultTheme'
 
       module.exports = {
@@ -2117,12 +2117,12 @@ test(
         {
           "dependencies": {
             "tailwindcss": "^3",
-            "@tailwindcss/upgrade": "workspace:^"
+            "@tailwindxss/upgrade": "workspace:^"
           }
         }
       `,
       'tailwind.config.ts': ts`
-        import { type Config } from 'tailwindcss'
+        import { type Config } from 'tailwindxss'
         import defaultTheme from 'tailwindcss/defaultTheme'
 
         module.exports = {
@@ -2146,7 +2146,7 @@ test(
     expect(await fs.dumpFiles('src/**/*.css')).toMatchInlineSnapshot(`
       "
       --- src/input.css ---
-      @import 'tailwindcss';
+      @import 'tailwindxss';
 
       @config '../tailwind.config.ts';
 
@@ -2172,7 +2172,7 @@ test(
 
     expect((await fs.dumpFiles('tailwind.config.ts')).trim()).toMatchInlineSnapshot(`
       "--- tailwind.config.ts ---
-      import { type Config } from 'tailwindcss'
+      import { type Config } from 'tailwindxss'
       import defaultTheme from 'tailwindcss/defaultTheme'
 
       module.exports = {

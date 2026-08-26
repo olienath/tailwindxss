@@ -86,7 +86,7 @@ export function migrateConfig(
   }
 
   return {
-    postcssPlugin: '@tailwindcss/upgrade/migrate-config',
+    postcssPlugin: '@tailwindxss/upgrade/migrate-config',
     OnceExit: migrate,
   }
 }

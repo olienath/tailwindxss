@@ -1,7 +1,7 @@
 import { candidate, css, fetchStyles, js, json, jsx, retryAssertion, test } from '../utils'
 
 test(
-  '@tailwindcss/turbopack loader (dev)',
+  '@tailwindxss/turbopack loader (dev)',
   {
     timeout: 120_000,
     fs: {
@@ -11,8 +11,8 @@ test(
             "next": "^16.2.7",
             "react": "^19.2.7",
             "react-dom": "^19.2.7",
-            "tailwindcss": "workspace:^",
-            "@tailwindcss/turbopack": "workspace:^"
+            "tailwindxss": "workspace:^",
+            "@tailwindxss/turbopack": "workspace:^"
           }
         }
       `,
@@ -21,7 +21,7 @@ test(
           turbopack: {
             rules: {
               '*.css': {
-                loaders: ['@tailwindcss/turbopack'],
+                loaders: ['@tailwindxss/turbopack'],
                 as: '*.css',
               },
             },
@@ -44,7 +44,7 @@ test(
           return <div className="flex">Hello, Next.js!</div>
         }
       `,
-      'app/globals.css': css` @import 'tailwindcss'; `,
+      'app/globals.css': css` @import 'tailwindxss'; `,
     },
   },
   async ({ fs, spawn, expect }) => {

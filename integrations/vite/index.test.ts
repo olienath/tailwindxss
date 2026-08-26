@@ -30,8 +30,8 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           {
             "type": "module",
             "dependencies": {
-              "@tailwindcss/vite": "workspace:^",
-              "tailwindcss": "workspace:^"
+              "@tailwindxss/vite": "workspace:^",
+              "tailwindxss": "workspace:^"
             },
             "devDependencies": {
               ${transformer === 'lightningcss' ? `"lightningcss": "^1",` : ''}
@@ -40,13 +40,13 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           }
         `,
         'project-a/vite.config.ts': ts`
-          import tailwindcss from '@tailwindcss/vite'
+          import tailwindxss from '@tailwindxss/vite'
           import { defineConfig } from 'vite'
 
           export default defineConfig({
             css: ${transformer === 'postcss' ? '{}' : "{ transformer: 'lightningcss' }"},
             build: { cssMinify: false },
-            plugins: [tailwindcss()],
+            plugins: [tailwindxss()],
           })
         `,
         'project-a/index.html': html`
@@ -63,8 +63,8 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           }
         `,
         'project-a/src/index.css': css`
-          @reference 'tailwindcss/theme';
-          @import 'tailwindcss/utilities';
+          @reference 'tailwindxss/theme';
+          @import 'tailwindxss/utilities';
           @config '../tailwind.config.js';
           @source '../../project-b/src/**/*.html';
         `,
@@ -107,8 +107,8 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           {
             "type": "module",
             "dependencies": {
-              "@tailwindcss/vite": "workspace:^",
-              "tailwindcss": "workspace:^"
+              "@tailwindxss/vite": "workspace:^",
+              "tailwindxss": "workspace:^"
             },
             "devDependencies": {
               ${transformer === 'lightningcss' ? `"lightningcss": "^1",` : ''}
@@ -117,13 +117,13 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           }
         `,
         'project-a/vite.config.ts': ts`
-          import tailwindcss from '@tailwindcss/vite'
+          import tailwindxss from '@tailwindxss/vite'
           import { defineConfig } from 'vite'
 
           export default defineConfig({
             css: ${transformer === 'postcss' ? '{}' : "{ transformer: 'lightningcss' }"},
             build: { cssMinify: false },
-            plugins: [tailwindcss()],
+            plugins: [tailwindxss()],
           })
         `,
         'project-a/index.html': html`
@@ -148,8 +148,8 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           }
         `,
         'project-a/src/index.css': css`
-          @reference 'tailwindcss/theme';
-          @import 'tailwindcss/utilities';
+          @reference 'tailwindxss/theme';
+          @import 'tailwindxss/utilities';
           @import './imported.css';
           @config '../tailwind.config.js';
           @source '../../project-b/src/**/*.html';
@@ -294,7 +294,7 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
     },
   )
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/20346
+  // https://github.com/olienath/tailwindxss/issues/20346
   test(
     'dev mode + symlinked `@source` files pick up changes to the real file',
     {
@@ -310,9 +310,9 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           {
             "type": "module",
             "dependencies": {
-              "@tailwindcss/vite": "workspace:^",
+              "@tailwindxss/vite": "workspace:^",
               "repro-package": "workspace:*",
-              "tailwindcss": "workspace:^"
+              "tailwindxss": "workspace:^"
             },
             "devDependencies": {
               ${transformer === 'lightningcss' ? `"lightningcss": "^1",` : ''}
@@ -321,13 +321,13 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           }
         `,
         'project-a/vite.config.ts': ts`
-          import tailwindcss from '@tailwindcss/vite'
+          import tailwindxss from '@tailwindxss/vite'
           import { defineConfig } from 'vite'
 
           export default defineConfig({
             css: ${transformer === 'postcss' ? '{}' : "{ transformer: 'lightningcss' }"},
             build: { cssMinify: false },
-            plugins: [tailwindcss()],
+            plugins: [tailwindxss()],
           })
         `,
         'project-a/index.html': html`
@@ -345,8 +345,8 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
         // The real file (in `packages/repro-package`) has to be watched
         // instead.
         'project-a/src/index.css': css`
-          @reference 'tailwindcss/theme';
-          @import 'tailwindcss/utilities';
+          @reference 'tailwindxss/theme';
+          @import 'tailwindxss/utilities';
           @source '../node_modules/repro-package/source.html';
         `,
         'packages/repro-package/package.json': json`
@@ -415,8 +415,8 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           {
             "type": "module",
             "dependencies": {
-              "@tailwindcss/vite": "workspace:^",
-              "tailwindcss": "workspace:^"
+              "@tailwindxss/vite": "workspace:^",
+              "tailwindxss": "workspace:^"
             },
             "devDependencies": {
               ${transformer === 'lightningcss' ? `"lightningcss": "^1",` : ''}
@@ -425,12 +425,12 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           }
         `,
         'project-a/vite.config.ts': ts`
-          import tailwindcss from '@tailwindcss/vite'
+          import tailwindxss from '@tailwindxss/vite'
           import { defineConfig } from 'vite'
 
           export default defineConfig({
             build: { cssMinify: false },
-            plugins: [tailwindcss()],
+            plugins: [tailwindxss()],
           })
         `,
         'project-a/index.html': html`
@@ -447,8 +447,8 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           }
         `,
         'project-a/src/index.css': css`
-          @reference 'tailwindcss/theme';
-          @import 'tailwindcss/utilities';
+          @reference 'tailwindxss/theme';
+          @import 'tailwindxss/utilities';
           @import './custom-theme.css';
           @config '../tailwind.config.js';
           @source '../../project-b/src/**/*.html';
@@ -597,8 +597,8 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
             {
               "type": "module",
               "dependencies": {
-                "@tailwindcss/vite": "workspace:^",
-                "tailwindcss": "workspace:^"
+                "@tailwindxss/vite": "workspace:^",
+                "tailwindxss": "workspace:^"
               },
               "devDependencies": {
                 ${transformer === 'lightningcss' ? `"lightningcss": "^1",` : ''}
@@ -609,13 +609,13 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
             'project-a/vite.config.ts': ts`
               import fs from 'node:fs'
               import path from 'node:path'
-              import tailwindcss from '@tailwindcss/vite'
+              import tailwindxss from '@tailwindxss/vite'
               import { defineConfig } from 'vite'
 
               export default defineConfig({
                 css: ${transformer === 'postcss' ? '{}' : "{ transformer: 'lightningcss' }"},
                 build: { cssMinify: false },
-                plugins: [tailwindcss()],
+                plugins: [tailwindxss()],
                 logLevel: 'info',
               })
             `,
@@ -633,7 +633,7 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
             'project-a/src/main.ts': jsx`import { classes } from './app'`,
             'project-a/src/app.ts': jsx`export let classes = "content-['project-a/src/app.ts']"`,
             'project-a/src/index.css': css`
-              @import 'tailwindcss';
+              @import 'tailwindxss';
               @source '../../project-b/**/*.php';
             `,
             'project-b/src/index.php': html`
@@ -682,7 +682,7 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
             // Reloading the page for external template changes is the
             // responsibility of the backend integration (e.g. `laravel-vite-plugin`'s `refresh` option, or `vite-plugin-full-reload`).
             //
-            // https://github.com/tailwindlabs/tailwindcss/issues/20411
+            // https://github.com/olienath/tailwindxss/issues/20411
             if (version === '^6' || version === '7.0.8') {
               await process.onStdout((m) => m.includes('page reload') && m.includes('index.php'))
             } else {
@@ -698,8 +698,8 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
     },
   )
 
-  // https://github.com/tailwindlabs/tailwindcss/issues/20320
-  // https://github.com/tailwindlabs/tailwindcss/issues/19903
+  // https://github.com/olienath/tailwindxss/issues/20320
+  // https://github.com/olienath/tailwindxss/issues/19903
   test(
     'editing scanned files that Vite can process as modules does not trigger a full reload',
     {
@@ -714,8 +714,8 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           {
             "type": "module",
             "dependencies": {
-              "@tailwindcss/vite": "workspace:^",
-              "tailwindcss": "workspace:^"
+              "@tailwindxss/vite": "workspace:^",
+              "tailwindxss": "workspace:^"
             },
             "devDependencies": {
               ${transformer === 'lightningcss' ? `"lightningcss": "^1",` : ''}
@@ -726,14 +726,14 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
         'project-a/vite.config.ts': ts`
           import fs from 'node:fs'
           import path from 'node:path'
-          import tailwindcss from '@tailwindcss/vite'
+          import tailwindxss from '@tailwindxss/vite'
           import { defineConfig } from 'vite'
 
           export default defineConfig({
             css: ${transformer === 'postcss' ? '{}' : "{ transformer: 'lightningcss' }"},
             build: { cssMinify: false },
             plugins: [
-              tailwindcss(),
+              tailwindxss(),
               {
                 // A plugin that processes a custom file type into a JS
                 // module, similar to e.g. \`.vue\` or \`.svelte\` files
@@ -805,7 +805,7 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           }
         `,
         'project-a/src/index.css': css`
-          @import 'tailwindcss';
+          @import 'tailwindxss';
           @source '../../project-b/**/*.php';
         `,
         'project-b/src/index.php': html`
@@ -845,7 +845,7 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
       // (e.g. a lazily-loaded route that hasn't been visited yet) should not
       // trigger a full reload, but new classes should still apply
       //
-      // https://github.com/tailwindlabs/tailwindcss/issues/20320
+      // https://github.com/olienath/tailwindxss/issues/20320
       {
         await fs.write(
           'project-a/src/lazy.tsx',
@@ -880,7 +880,7 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
       // (e.g. a component stylesheet that a framework plugin compiles into
       // the component) should not trigger a full reload either
       //
-      // https://github.com/tailwindlabs/tailwindcss/issues/19903
+      // https://github.com/olienath/tailwindxss/issues/19903
       {
         let updates = (await fs.read('project-a/hmr.log')).split('"type":"update"').length
 
@@ -906,7 +906,7 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
       // integration (e.g. `laravel-vite-plugin`'s `refresh` option, or
       // `vite-plugin-full-reload`).
       //
-      // https://github.com/tailwindlabs/tailwindcss/issues/20411
+      // https://github.com/olienath/tailwindxss/issues/20411
       {
         let updates = (await fs.read('project-a/hmr.log')).split('"type":"update"').length
 
@@ -940,8 +940,8 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           {
             "type": "module",
             "dependencies": {
-              "@tailwindcss/vite": "workspace:^",
-              "tailwindcss": "workspace:^"
+              "@tailwindxss/vite": "workspace:^",
+              "tailwindxss": "workspace:^"
             },
             "devDependencies": {
               ${transformer === 'lightningcss' ? `"lightningcss": "^1",` : ''}
@@ -950,13 +950,13 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           }
         `,
         'project-a/vite.config.ts': ts`
-          import tailwindcss from '@tailwindcss/vite'
+          import tailwindxss from '@tailwindxss/vite'
           import { defineConfig } from 'vite'
 
           export default defineConfig({
             css: ${transformer === 'postcss' ? '{}' : "{ transformer: 'lightningcss' }"},
             build: { cssMinify: false },
-            plugins: [tailwindcss()],
+            plugins: [tailwindxss()],
           })
         `,
         'project-a/index.html': html`
@@ -968,7 +968,7 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           </body>
         `,
         'project-a/src/index.css': css`
-          @import 'tailwindcss' source(none);
+          @import 'tailwindxss' source(none);
           @source '../../project-b/src/**/*.html';
         `,
         'project-b/src/index.html': html`
@@ -1026,8 +1026,8 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           {
             "type": "module",
             "dependencies": {
-              "@tailwindcss/vite": "workspace:^",
-              "tailwindcss": "workspace:^"
+              "@tailwindxss/vite": "workspace:^",
+              "tailwindxss": "workspace:^"
             },
             "devDependencies": {
               ${transformer === 'lightningcss' ? `"lightningcss": "^1",` : ''}
@@ -1036,13 +1036,13 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           }
         `,
         'project-a/vite.config.ts': ts`
-          import tailwindcss from '@tailwindcss/vite'
+          import tailwindxss from '@tailwindxss/vite'
           import { defineConfig } from 'vite'
 
           export default defineConfig({
             css: ${transformer === 'postcss' ? '{}' : "{ transformer: 'lightningcss' }"},
             build: { cssMinify: false },
-            plugins: [tailwindcss()],
+            plugins: [tailwindxss()],
           })
         `,
         'project-a/index.html': html`
@@ -1059,7 +1059,7 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           export default { className }
         `,
         'project-a/src/index.css': css`
-          @import 'tailwindcss' source('../app');
+          @import 'tailwindxss' source('../app');
           @source '../../project-b/src/**/*.html';
         `,
         'project-b/src/index.html': html`
@@ -1128,8 +1128,8 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           {
             "type": "module",
             "dependencies": {
-              "@tailwindcss/vite": "workspace:^",
-              "tailwindcss": "workspace:^"
+              "@tailwindxss/vite": "workspace:^",
+              "tailwindxss": "workspace:^"
             },
             "devDependencies": {
               ${transformer === 'lightningcss' ? `"lightningcss": "^1",` : ''}
@@ -1138,13 +1138,13 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           }
         `,
         'project-a/vite.config.ts': ts`
-          import tailwindcss from '@tailwindcss/vite'
+          import tailwindxss from '@tailwindxss/vite'
           import { defineConfig } from 'vite'
 
           export default defineConfig({
             css: ${transformer === 'postcss' ? '{}' : "{ transformer: 'lightningcss' }"},
             build: { cssMinify: false },
-            plugins: [tailwindcss()],
+            plugins: [tailwindxss()],
           })
         `,
         'project-a/index.html': html`
@@ -1161,7 +1161,7 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           export default { className }
         `,
         'project-a/src/index.css': css`
-          @import 'tailwindcss' source('../i-do-not-exist');
+          @import 'tailwindxss' source('../i-do-not-exist');
           @source '../../project-b/src/**/*.html';
         `,
         'project-b/src/index.html': html`
@@ -1193,8 +1193,8 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           {
             "type": "module",
             "dependencies": {
-              "@tailwindcss/vite": "workspace:^",
-              "tailwindcss": "workspace:^"
+              "@tailwindxss/vite": "workspace:^",
+              "tailwindxss": "workspace:^"
             },
             "devDependencies": {
               ${transformer === 'lightningcss' ? `"lightningcss": "^1",` : ''}
@@ -1203,13 +1203,13 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           }
         `,
         'vite.config.ts': ts`
-          import tailwindcss from '@tailwindcss/vite'
+          import tailwindxss from '@tailwindxss/vite'
           import { defineConfig } from 'vite'
 
           export default defineConfig({
             css: ${transformer === 'postcss' ? '{}' : "{ transformer: 'lightningcss' }"},
             build: { cssMinify: false },
-            plugins: [tailwindcss()],
+            plugins: [tailwindxss()],
           })
         `,
         'index.html': html`
@@ -1222,7 +1222,7 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
 
         'project-a/src/index.css': css`
           /* Run auto-content detection in ../../project-b */
-          @import 'tailwindcss/utilities' source('../../project-b');
+          @import 'tailwindxss/utilities' source('../../project-b');
 
           /* Explicitly using node_modules in the @source allows git ignored folders */
           @source '../../project-c';
@@ -1274,8 +1274,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "vite": "^7"
@@ -1283,12 +1283,12 @@ test(
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
           build: { cssMinify: false },
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         })
       `,
       'index.html': html`
@@ -1307,7 +1307,7 @@ test(
           <div class="font-bold">Tailwind Labs</div>
         </body>
       `,
-      'src/index.css': css`@import 'tailwindcss';`,
+      'src/index.css': css`@import 'tailwindxss';`,
     },
   },
   async ({ spawn, fs, expect }) => {
@@ -1329,7 +1329,7 @@ test(
 
     await retryAssertion(async () => {
       // We change the CSS file so it is no longer a valid Tailwind root.
-      await fs.write('src/index.css', css`@import 'tailwindcss';`)
+      await fs.write('src/index.css', css`@import 'tailwindxss';`)
 
       let styles = await fetchStyles(url)
       expect(styles).toContain(candidate`underline`)
@@ -1346,8 +1346,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "vite": "^7"
@@ -1355,12 +1355,12 @@ test(
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
           build: { cssMinify: false },
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         })
       `,
       'index.html': html`
@@ -1372,7 +1372,7 @@ test(
         import url from './index.css?url'
         import raw from './index.css?raw'
       `,
-      'src/index.css': css`@import 'tailwindcss';`,
+      'src/index.css': css`@import 'tailwindxss';`,
     },
   },
   async ({ spawn, expect }) => {
@@ -1396,7 +1396,7 @@ test(
         fetch(`${baseUrl}/src/index.css?url`).then((r) => r.text()),
       ])
 
-      expect(firstLine(raw)).toBe(`export default "@import 'tailwindcss';"`)
+      expect(firstLine(raw)).toBe(`export default "@import 'tailwindxss';"`)
       expect(firstLine(url)).toBe(`export default "/src/index.css"`)
     })
   },
@@ -1410,20 +1410,20 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^",
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^",
             "plotly.js": "^3",
             "vite": "^7"
           }
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
           build: { cssMinify: false },
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         })
       `,
       'index.html': html`
@@ -1465,8 +1465,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "vite": "^7"
@@ -1474,12 +1474,12 @@ test(
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
           build: { cssMinify: false },
-          plugins: [tailwindcss({ optimize: false })],
+          plugins: [tailwindxss({ optimize: false })],
         })
       `,
       'index.html': html`
@@ -1491,8 +1491,8 @@ test(
         </body>
       `,
       'src/index.css': css`
-        @reference 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
     },
   },
@@ -1520,8 +1520,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "vite": "^7"
@@ -1529,12 +1529,12 @@ test(
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
           build: { cssMinify: false },
-          plugins: [tailwindcss({ optimize: { minify: false } })],
+          plugins: [tailwindxss({ optimize: { minify: false } })],
         })
       `,
       'index.html': html`
@@ -1546,8 +1546,8 @@ test(
         </body>
       `,
       'src/index.css': css`
-        @reference 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
     },
   },
@@ -1576,8 +1576,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "vite": "^7"
@@ -1585,11 +1585,11 @@ test(
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
           builder: {},
           environments: {
             server: {
@@ -1612,8 +1612,8 @@ test(
         console.log(a)
       `,
       'src/index.css': css`
-        @reference 'tailwindcss/theme';
-        @import 'tailwindcss/utilities';
+        @reference 'tailwindxss/theme';
+        @import 'tailwindxss/utilities';
       `,
     },
   },
@@ -1628,7 +1628,7 @@ test(
   },
 )
 
-// https://github.com/tailwindlabs/tailwindcss/issues/17532
+// https://github.com/olienath/tailwindxss/issues/17532
 test(
   'deleting a file should not crash Vite',
   {
@@ -1637,8 +1637,8 @@ test(
         {
           "type": "module",
           "dependencies": {
-            "@tailwindcss/vite": "workspace:^",
-            "tailwindcss": "workspace:^"
+            "@tailwindxss/vite": "workspace:^",
+            "tailwindxss": "workspace:^"
           },
           "devDependencies": {
             "vite": "6.2.5"
@@ -1646,11 +1646,11 @@ test(
         }
       `,
       'vite.config.ts': ts`
-        import tailwindcss from '@tailwindcss/vite'
+        import tailwindxss from '@tailwindxss/vite'
         import { defineConfig } from 'vite'
 
         export default defineConfig({
-          plugins: [tailwindcss()],
+          plugins: [tailwindxss()],
         })
       `,
       'index.html': html`
@@ -1659,7 +1659,7 @@ test(
           <script type="module" src="./src/main.js"></script>
         </body>
       `,
-      'src/index.css': css`@import 'tailwindcss';`,
+      'src/index.css': css`@import 'tailwindxss';`,
       'src/main.js': js`
         import iconUrl from './assets/icon.svg?url'
         import './index.css'

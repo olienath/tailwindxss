@@ -152,7 +152,7 @@ mod tests {
         Pug::test_extract_contains(input, vec!["flex", "items-center"]);
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/17313
+    // https://github.com/olienath/tailwindxss/issues/17313
     #[test]
     fn test_class_shorthand_followed_by_parens() {
         let input = r#"

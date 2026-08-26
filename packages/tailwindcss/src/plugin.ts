@@ -34,7 +34,7 @@ createPlugin.withOptions = function <T>(
 
 export default createPlugin
 
-// v3 compatible types previously exported via `tailwindcss/types/config`
+// v3 compatible types previously exported via `tailwindxss/types/config`
 export type {
   Config,
   PluginAPI,

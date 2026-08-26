@@ -1132,7 +1132,7 @@ test('left', async () => {
         '-left-4',
         'left-[4px]',
 
-        // https://github.com/tailwindlabs/tailwindcss/issues/20010
+        // https://github.com/olienath/tailwindxss/issues/20010
         '-left-[(var(--my-var1)+var(--my-var2))]',
       ],
       css`
@@ -1712,7 +1712,7 @@ test('row', async () => {
       'row-span-[var(--my-variable)]/foo',
 
       // Candidates matching Object.prototype properties should not crash or
-      // produce output (see: https://github.com/tailwindlabs/tailwindcss/issues/19721)
+      // produce output (see: https://github.com/olienath/tailwindxss/issues/19721)
       'row-constructor',
       'row-hasOwnProperty',
       'row-toString',

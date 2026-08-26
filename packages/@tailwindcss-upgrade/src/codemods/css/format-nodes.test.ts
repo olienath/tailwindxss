@@ -5,7 +5,7 @@ import { sortBuckets } from './sort-buckets'
 
 function markPretty(): Plugin {
   return {
-    postcssPlugin: '@tailwindcss/upgrade/mark-pretty',
+    postcssPlugin: '@tailwindxss/upgrade/mark-pretty',
     OnceExit(root) {
       root.walkAtRules('tw-format', (atRule) => {
         atRule.raws.tailwind_pretty = true

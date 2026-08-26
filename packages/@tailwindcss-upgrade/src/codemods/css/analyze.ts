@@ -21,7 +21,7 @@ export async function analyze(stylesheets: Stylesheet[], { base }: { base: strin
       }
     } catch {
       // If the file is not part of the current working directory (which can
-      // happen if you import `tailwindcss` and it's loading a shared file from
+      // happen if you import `tailwindxss` and it's loading a shared file from
       // pnpm) then this will throw.
       return null
     }
@@ -197,7 +197,7 @@ export async function analyze(stylesheets: Stylesheet[], { base }: { base: strin
       })
       if (sheet.isTailwindRoot) continue
 
-      // If an `@tailwind` at-rule, or `@import "tailwindcss"` is present,
+      // If an `@tailwind` at-rule, or `@import "tailwindxss"` is present,
       // then we can assume it's a file where Tailwind CSS might be configured.
       //
       // However, if 2 or more stylesheets exist with these rules that share a
@@ -206,8 +206,8 @@ export async function analyze(stylesheets: Stylesheet[], { base }: { base: strin
       sheet.root.walkAtRules((node) => {
         if (
           node.name === 'tailwind' ||
-          (node.name === 'import' && node.params.match(/^["']tailwindcss["']/)) ||
-          (node.name === 'import' && node.params.match(/^["']tailwindcss\/.*?["']$/))
+          (node.name === 'import' && node.params.match(/^["']tailwindxss["']/)) ||
+          (node.name === 'import' && node.params.match(/^["']tailwindxss\/.*?["']$/))
         ) {
           sheet.isTailwindRoot = true
           tailwindRootLeafs.add(sheet)

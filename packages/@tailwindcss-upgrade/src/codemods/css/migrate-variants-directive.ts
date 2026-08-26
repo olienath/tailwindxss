@@ -29,7 +29,7 @@ export function migrateVariantsDirective(): Plugin {
   }
 
   return {
-    postcssPlugin: '@tailwindcss/upgrade/migrate-variants-directive',
+    postcssPlugin: '@tailwindxss/upgrade/migrate-variants-directive',
     OnceExit: migrate,
   }
 }

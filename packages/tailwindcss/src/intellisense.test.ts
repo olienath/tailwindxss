@@ -188,7 +188,7 @@ test('Can produce AST per candidate using `candidatesToAst`', async () => {
 
 test('Utilities do not show wrapping selector in intellisense', async () => {
   let input = css`
-    @import 'tailwindcss/utilities';
+    @import 'tailwindxss/utilities';
     @config './config.js';
   `
 
@@ -225,7 +225,7 @@ test('Utilities do not show wrapping selector in intellisense', async () => {
 
 test('Utilities, when marked as important, show as important in intellisense', async () => {
   let input = css`
-    @import 'tailwindcss/utilities' important;
+    @import 'tailwindxss/utilities' important;
   `
 
   let design = await __unstable__loadDesignSystem(input, {
@@ -254,7 +254,7 @@ test('Utilities, when marked as important, show as important in intellisense', a
 
 test('Static utilities from plugins are listed in hovers and completions', async () => {
   let input = css`
-    @import 'tailwindcss/utilities';
+    @import 'tailwindxss/utilities';
     @plugin "./plugin.js";
   `
 
@@ -291,7 +291,7 @@ test('Static utilities from plugins are listed in hovers and completions', async
 
 test('Functional utilities from plugins are listed in hovers and completions', async () => {
   let input = css`
-    @import 'tailwindcss/utilities';
+    @import 'tailwindxss/utilities';
     @plugin "./plugin.js";
   `
 
@@ -433,7 +433,7 @@ test('Functional utilities from plugins are listed in hovers and completions', a
 
 test('Custom at-rule variants do not show up as a value under `group`', async () => {
   let input = css`
-    @import 'tailwindcss/utilities';
+    @import 'tailwindxss/utilities';
     @custom-variant variant-1 (@media foo);
     @custom-variant variant-2 {
       @media bar {
@@ -490,7 +490,7 @@ test('Custom at-rule variants do not show up as a value under `group`', async ()
 
 test('Custom functional @utility', async () => {
   let input = css`
-    @import 'tailwindcss/utilities';
+    @import 'tailwindxss/utilities';
 
     @theme reference {
       --text-xs: 0.75rem;
@@ -576,7 +576,7 @@ test('Custom functional @utility', async () => {
 
 test('Custom utilities sharing a root with built-in utilities should merge suggestions', async () => {
   let input = css`
-    @import 'tailwindcss/utilities';
+    @import 'tailwindxss/utilities';
     @theme {
       --font-sans: sans-serif;
     }
@@ -609,7 +609,7 @@ test('Custom utilities sharing a root with built-in utilities should merge sugge
 
 test('Theme keys with underscores are suggested with underscores', async () => {
   let input = css`
-    @import 'tailwindcss/utilities';
+    @import 'tailwindxss/utilities';
 
     @theme {
       /* Disable the spacing scale */
@@ -713,7 +713,7 @@ test('Custom @utility and existing utility with names matching theme keys dont g
 
 test('matchVariant', async () => {
   let input = css`
-    @import 'tailwindcss/utilities';
+    @import 'tailwindxss/utilities';
     @plugin "./plugin.js";
   `
 
@@ -750,7 +750,7 @@ test('matchVariant', async () => {
 
 test('matchUtilities discards internal only helpers from suggestions when using the theme function', async () => {
   let input = css`
-    @import 'tailwindcss/utilities';
+    @import 'tailwindxss/utilities';
     @plugin "./plugin.js";
 
     @theme {

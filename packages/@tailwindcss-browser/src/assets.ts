@@ -1,7 +1,7 @@
-import index from 'tailwindcss/index.css'
-import preflight from 'tailwindcss/preflight.css'
-import theme from 'tailwindcss/theme.css'
-import utilities from 'tailwindcss/utilities.css'
+import index from 'tailwindxss/index.css'
+import preflight from 'tailwindxss/preflight.css'
+import theme from 'tailwindxss/theme.css'
+import utilities from 'tailwindxss/utilities.css'
 
 export const css = {
   index,

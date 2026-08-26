@@ -107,7 +107,7 @@ mod tests {
         }
     }
 
-    // https://github.com/tailwindlabs/tailwindcss/issues/19458
+    // https://github.com/olienath/tailwindxss/issues/19458
     #[test]
     fn test_extraction_in_add_class_and_remove_class_works() {
         // Inside normal HTML

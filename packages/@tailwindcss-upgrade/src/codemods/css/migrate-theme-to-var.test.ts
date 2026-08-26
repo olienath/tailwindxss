@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import dedent from 'dedent'
 import postcss from 'postcss'
 import { expect, it } from 'vitest'
@@ -12,7 +12,7 @@ async function migrate(input: string) {
   return postcss()
     .use(
       migrateThemeToVar({
-        designSystem: await __unstable__loadDesignSystem(`@import 'tailwindcss';`, {
+        designSystem: await __unstable__loadDesignSystem(`@import 'tailwindxss';`, {
           base: __dirname,
         }),
       }),

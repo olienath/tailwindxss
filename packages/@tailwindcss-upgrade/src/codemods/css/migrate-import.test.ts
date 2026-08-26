@@ -50,9 +50,9 @@ it('prints relative file imports as relative paths', async () => {
       @import './fixtures/test' layer(utilities) supports(display: grid) screen and
         (min-width: 600px);
 
-      @import 'tailwindcss';
-      @import 'tailwindcss/theme.css';
-      @import 'tailwindcss/theme';
+      @import 'tailwindxss';
+      @import 'tailwindxss/theme.css';
+      @import 'tailwindxss/theme';
     `),
   ).toMatchInlineSnapshot(`
     "@import url('https://example.com');
@@ -90,8 +90,8 @@ it('prints relative file imports as relative paths', async () => {
     @import './fixtures/test.css' layer(utilities) supports(display: grid) screen and
       (min-width: 600px);
 
-    @import 'tailwindcss';
-    @import 'tailwindcss/theme.css';
-    @import 'tailwindcss/theme';"
+    @import 'tailwindxss';
+    @import 'tailwindxss/theme.css';
+    @import 'tailwindxss/theme';"
   `)
 })

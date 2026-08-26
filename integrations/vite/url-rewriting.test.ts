@@ -12,21 +12,21 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           {
             "type": "module",
             "dependencies": {
-              "tailwindcss": "workspace:^"
+              "tailwindxss": "workspace:^"
             },
             "devDependencies": {
               ${transformer === 'lightningcss' ? `"lightningcss": "^1",` : ''}
-              "@tailwindcss/vite": "workspace:^",
+              "@tailwindxss/vite": "workspace:^",
               "vite": "^7"
             }
           }
         `,
         'vite.config.ts': ts`
-          import tailwindcss from '@tailwindcss/vite'
+          import tailwindxss from '@tailwindxss/vite'
           import { defineConfig } from 'vite'
 
           export default defineConfig({
-            plugins: [tailwindcss()],
+            plugins: [tailwindxss()],
             build: {
               assetsInlineLimit: 256,
               cssMinify: false,
@@ -46,7 +46,7 @@ describe.each(['postcss', 'lightningcss'])('%s', (transformer) => {
           </html>
         `,
         'src/app.css': css`
-          @reference 'tailwindcss';
+          @reference 'tailwindxss';
           @import './dir-1/bar.css';
           @import './dir-1/dir-2/baz.css';
           @import './dir-1/dir-2/vector.css';

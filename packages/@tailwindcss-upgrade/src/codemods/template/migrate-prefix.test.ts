@@ -1,4 +1,4 @@
-import { __unstable__loadDesignSystem } from '@tailwindcss/node'
+import { __unstable__loadDesignSystem } from '@tailwindxss/node'
 import { describe, expect, test, vi } from 'vitest'
 import * as versions from '../../utils/version'
 import { migratePrefix } from './migrate-prefix'
@@ -29,7 +29,7 @@ describe('for projects with configured prefix', () => {
     ['tw-peer', 'tw:peer'],
     ['tw-peer/foo', 'tw:peer/foo'],
   ])('%s => %s', async (candidate, result) => {
-    let designSystem = await __unstable__loadDesignSystem('@import "tailwindcss" prefix(tw);', {
+    let designSystem = await __unstable__loadDesignSystem('@import "tailwindxss" prefix(tw);', {
       base: __dirname,
     })
 
@@ -38,7 +38,7 @@ describe('for projects with configured prefix', () => {
 })
 
 test('can handle complex prefix separators', async () => {
-  let designSystem = await __unstable__loadDesignSystem('@import "tailwindcss" prefix(tw);', {
+  let designSystem = await __unstable__loadDesignSystem('@import "tailwindxss" prefix(tw);', {
     base: __dirname,
   })
 
@@ -47,7 +47,7 @@ test('can handle complex prefix separators', async () => {
 
 describe('for projects without configured prefix', () => {
   test('ignores candidates with prefixes', async () => {
-    let designSystem = await __unstable__loadDesignSystem('@import "tailwindcss";', {
+    let designSystem = await __unstable__loadDesignSystem('@import "tailwindxss";', {
       base: __dirname,
     })
 

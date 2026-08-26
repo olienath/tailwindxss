@@ -10,13 +10,13 @@ const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
 const root = path.resolve(__dirname, '..')
 const version = process.argv[2] || null
 
-// The known workspace is: @tailwindcss/oxide
+// The known workspace is: @tailwindxss/oxide
 // All the workspaces in `crates/node/npm/*` should always be in sync with
-// `@tailwindcss/oxide`. You can think of them as one big package, but they are
+// `@tailwindxss/oxide`. You can think of them as one big package, but they are
 // split into multiple packages because they are OS specific.
 const syncedWorkspaces = new Map([
   [
-    '@tailwindcss/oxide',
+    '@tailwindxss/oxide',
     [
       'crates/node/npm/android-arm-eabi',
       'crates/node/npm/android-arm64',
@@ -33,7 +33,7 @@ const syncedWorkspaces = new Map([
       'crates/node/npm/win32-x64-msvc',
     ],
   ],
-  ['@tailwindcss/cli', ['packages/@tailwindcss-standalone']],
+  ['@tailwindxss/cli', ['packages/@tailwindcss-standalone']],
 ])
 
 const inverseSyncedWorkspaces = new Map()

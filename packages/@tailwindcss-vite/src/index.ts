@@ -6,9 +6,9 @@ import {
   normalizePath,
   optimize,
   toSourceMap,
-} from '@tailwindcss/node'
-import { clearRequireCache } from '@tailwindcss/node/require-cache'
-import { Scanner } from '@tailwindcss/oxide'
+} from '@tailwindxss/node'
+import { clearRequireCache } from '@tailwindxss/node/require-cache'
+import { Scanner } from '@tailwindxss/oxide'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import type { Environment, InternalResolveOptions, Plugin, ResolvedConfig } from 'vite'
@@ -64,7 +64,7 @@ function createCustomResolver(
   }
 }
 
-export default function tailwindcss(opts: PluginOptions = {}): Plugin[] {
+export default function tailwindxss(opts: PluginOptions = {}): Plugin[] {
   let config: ResolvedConfig | null = null
   let rootsByEnv = new DefaultMap<string, Map<string, Root>>((env: string) => new Map())
 
@@ -177,7 +177,7 @@ export default function tailwindcss(opts: PluginOptions = {}): Plugin[] {
   return [
     {
       // Step 1: Scan source files for candidates
-      name: '@tailwindcss/vite:scan',
+      name: '@tailwindxss/vite:scan',
       enforce: 'pre',
 
       async configResolved(_config) {
@@ -203,7 +203,7 @@ export default function tailwindcss(opts: PluginOptions = {}): Plugin[] {
 
     {
       // Step 2 (serve mode): Generate CSS
-      name: '@tailwindcss/vite:generate:serve',
+      name: '@tailwindxss/vite:generate:serve',
       apply: 'serve',
       enforce: 'pre',
       transform: {
@@ -217,7 +217,7 @@ export default function tailwindcss(opts: PluginOptions = {}): Plugin[] {
           if (!isPotentialCssRootFile(id)) return
 
           using I = new Instrumentation()
-          DEBUG && I.start('[@tailwindcss/vite] Generate CSS (serve)')
+          DEBUG && I.start('[@tailwindxss/vite] Generate CSS (serve)')
 
           let roots = rootsByEnv.get(this.environment?.name ?? 'default')
           let root = roots.get(id)
@@ -232,7 +232,7 @@ export default function tailwindcss(opts: PluginOptions = {}): Plugin[] {
             return
           }
 
-          DEBUG && I.end('[@tailwindcss/vite] Generate CSS (serve)')
+          DEBUG && I.end('[@tailwindxss/vite] Generate CSS (serve)')
           return result
         },
       },
@@ -240,7 +240,7 @@ export default function tailwindcss(opts: PluginOptions = {}): Plugin[] {
 
     {
       // Step 2 (full build): Generate CSS
-      name: '@tailwindcss/vite:generate:build',
+      name: '@tailwindxss/vite:generate:build',
       apply: 'build',
       enforce: 'pre',
       transform: {
@@ -254,7 +254,7 @@ export default function tailwindcss(opts: PluginOptions = {}): Plugin[] {
           if (!isPotentialCssRootFile(id)) return
 
           using I = new Instrumentation()
-          DEBUG && I.start('[@tailwindcss/vite] Generate CSS (build)')
+          DEBUG && I.start('[@tailwindxss/vite] Generate CSS (build)')
 
           let roots = rootsByEnv.get(this.environment?.name ?? 'default')
           let root = roots.get(id)
@@ -268,15 +268,15 @@ export default function tailwindcss(opts: PluginOptions = {}): Plugin[] {
             roots.delete(id)
             return
           }
-          DEBUG && I.end('[@tailwindcss/vite] Generate CSS (build)')
+          DEBUG && I.end('[@tailwindxss/vite] Generate CSS (build)')
 
           if (shouldOptimize) {
-            DEBUG && I.start('[@tailwindcss/vite] Optimize CSS')
+            DEBUG && I.start('[@tailwindxss/vite] Optimize CSS')
             result = optimize(result.code, {
               minify,
               map: result.map,
             })
-            DEBUG && I.end('[@tailwindcss/vite] Optimize CSS')
+            DEBUG && I.end('[@tailwindxss/vite] Optimize CSS')
           }
 
           return result
@@ -381,7 +381,7 @@ class Root {
       // Scanning `.svg` file containing a `#` or `?` in the path will
       // crash Vite. We work around this for now by ignoring updates to them.
       //
-      // https://github.com/tailwindlabs/tailwindcss/issues/16877
+      // https://github.com/olienath/tailwindxss/issues/16877
       if (/[#?].*\.svg$/.test(file)) {
         return
       }

@@ -75,7 +75,7 @@ for (let { target, name } of builds) {
 
     plugins: [
       {
-        name: 'tailwindcss-plugin',
+        name: 'tailwindxss-plugin',
         setup(build) {
           build.onLoad({ filter: /tailwindcss-oxide\.wasi\.cjs$/ }, async (args) => {
             return { contents: '' }
